@@ -30,7 +30,7 @@ export const SITE = {
 export const HERO = {
   youtubeId: 'M1qSkwZNcvs',
   poster: 'https://i.ytimg.com/vi/M1qSkwZNcvs/maxresdefault.jpg',
-  posterSmall: 'https://i.ytimg.com/vi/M1qSkwZNcvs/sddefault.jpg',
+  posterWebp: 'https://i.ytimg.com/vi_webp/M1qSkwZNcvs/maxresdefault.webp',
   credit: 'Show en Trilenium Casino · TL Producciones',
   videoWebm: '',
   videoMp4: '',

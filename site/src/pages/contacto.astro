@@ -9,7 +9,7 @@ import { SITE, waLink, WA_DEFAULT_ES } from '../data/site';
   title="Contacto y Cotización · Tributo a Luis Miguel | Luis Rubén Daniele"
   description="Consultá disponibilidad y pedí una cotización del show tributo a Luis Miguel para tu evento en Buenos Aires o toda Argentina."
   alternate={{ es: '/contacto', en: '/en/contact' }}
-  hideFab
+  hideMobileBar
 >
   <PageHero eyebrow="Contacto" titulo="Contanos sobre tu evento." texto="Un minuto, sin registro. Recibís la propuesta directamente por WhatsApp." />
   <section class="section">
@@ -19,7 +19,8 @@ import { SITE, waLink, WA_DEFAULT_ES } from '../data/site';
         <div class="card">
           <p class="eyebrow">Directo</p>
           <ul class="direct">
-            <li><Icons name="whatsapp" /><div><strong>WhatsApp</strong><br /><a href={waLink(WA_DEFAULT_ES, 'contacto')} target="_blank" rel="noopener" data-track="whatsapp_click">{SITE.phoneDisplay}</a></div></li>
+            <li><Icons name="whatsapp" /><div><strong>WhatsApp</strong><br /><a href={waLink(WA_DEFAULT_ES, 'contacto')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="contact">{SITE.phoneDisplay}</a></div></li>
+            <li><Icons name="phone" /><div><strong>Teléfono</strong><br /><a href={`tel:${SITE.phoneTel}`} data-track="call_click" data-place="contact">Llamar al {SITE.phoneDisplay}</a></div></li>
             <li><Icons name="instagram" /><div><strong>Instagram</strong><br /><a href={SITE.instagram} target="_blank" rel="noopener">{SITE.instagramHandle}</a></div></li>
             <li><Icons name="facebook" /><div><strong>Facebook</strong><br /><a href={SITE.facebook} target="_blank" rel="noopener">Doble Tributo a Luis Miguel por Luis Rubén</a></div></li>
           </ul>

@@ -18,11 +18,13 @@ const es = lang !== 'en';
 <style>
   .mbar { display: none; }
   @media (max-width: 767px) {
-    .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; display: grid; grid-template-columns: 1.7fr 1fr; padding-bottom: env(safe-area-inset-bottom, 0px); background: rgba(11, 11, 15, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); transition: transform 0.45s var(--ease), visibility 0.45s; }
+    .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; display: grid; grid-template-columns: 1.7fr 1fr; padding-bottom: env(safe-area-inset-bottom, 0px); background: rgba(11, 11, 15, 0.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); transition: transform 0.45s var(--ease), visibility 0.45s; }
     :global(.js) .mbar:not(.is-on) { transform: translateY(105%); visibility: hidden; }
     :global(html.menu-open) .mbar { display: none; }
     .mbar-cell { display: flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 58px; font-weight: 600; font-size: 0.98rem; text-decoration: none; }
+    .mbar-cell:focus-visible { outline-offset: -4px; border-radius: 0; }
     .mbar-wa { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: #15120a; }
+    .mbar-wa:focus-visible { outline-color: #15120a; }
     .mbar-wa :global(.icon) { width: 20px; height: 20px; }
     .mbar-call { color: var(--ivory); border-left: 1px solid var(--line); }
     .mbar-call :global(.icon) { width: 18px; height: 18px; color: var(--gold-2); }
@@ -35,6 +37,7 @@ const es = lang !== 'en';
   if (bar) {
     if (!anchor || !('IntersectionObserver' in window)) bar.classList.add('is-on');
     // Visible siempre que el CTA del hero no esté en pantalla (antes o después), para que nunca falte un CTA.
-    else new IntersectionObserver(([e]) => bar.classList.toggle('is-on', !e.isIntersecting), { threshold: 0.6 }).observe(anchor);
+    // Se mide el botón dorado y se descuenta el header fijo (77px) para que no quede un tramo sin CTA.
+    else new IntersectionObserver(([e]) => bar.classList.toggle('is-on', !e.isIntersecting), { rootMargin: '-77px 0px 0px 0px', threshold: 0.5 }).observe(anchor.querySelector('.btn') ?? anchor);
   }
 </script>

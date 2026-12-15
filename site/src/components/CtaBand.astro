@@ -17,7 +17,7 @@ const texto = Astro.props.texto ?? (es ? `${SITE.responseSla}. Contanos tipo de 
     <div class="cta-actions">
       <div class="btn-row">
         <a class="btn btn--lg" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'cta')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="cta"><Icons name="whatsapp" />{es ? 'Consultar fecha' : 'Check your date'}</a>
-        <a class="btn btn--ghost" href={es ? '/contacto' : '/en/contact'}>{es ? 'Pedir cotización en 1 minuto' : 'Request a quote'}</a>
+        <a class="btn btn--ghost" href={es ? '/contacto' : '/en/contact'} data-track="quote_link" data-place="cta">{es ? 'Pedir cotización en 1 minuto' : 'Request a quote'}</a>
       </div>
       <p class="cta-note">{(es ? CTA_NOTE.es : CTA_NOTE.en).map((n) => <span>{n}</span>)}</p>
     </div>

@@ -1,6 +1,6 @@
 ---
 import Icons from './Icons.astro';
-import { SITE } from '../data/site';
+import { SITE, waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../data/site';
 interface Props { lang?: 'es' | 'en'; tipoInicial?: string }
 const { lang = 'es', tipoInicial = '' } = Astro.props;
 const es = lang === 'es';
@@ -33,11 +33,15 @@ const t = es
   <div class="field"><label for="f-mensaje">{t.mensaje}</label><textarea id="f-mensaje" name="mensaje" placeholder={t.ph}></textarea></div>
   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
   <div class="btn-row">
-    <button class="btn btn--lg" type="submit" data-track="form_submit" data-place="contact-form"><Icons name="whatsapp" />{t.enviar}</button>
+    <button class="btn btn--lg" type="submit"><Icons name="whatsapp" />{t.enviar}</button>
   </div>
   <p class="small muted" style="margin:0">{t.nota}</p>
   <p class="form-error small" role="alert" hidden></p>
 </form>
+<noscript>
+  <p>{es ? 'El formulario necesita JavaScript. Escribinos directo por WhatsApp:' : 'The form needs JavaScript. Message us directly on WhatsApp:'}</p>
+  <p><a class="btn btn--lg" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'form-nojs')} target="_blank" rel="noopener"><Icons name="whatsapp" />{es ? 'Consultar fecha' : 'Check your date'}</a></p>
+</noscript>
 
 <script>
   const form = document.querySelector<HTMLFormElement>('.contact-form');
@@ -45,14 +49,18 @@ const t = es
     const d = new Date(`${iso}T12:00:00`);
     return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(es ? 'es-AR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
   };
-  // Si se llega desde la mini-consulta sin JS (o con un link), completar los campos con los parámetros de la URL.
+  // Enlaces con parámetros (?tipo=…&fecha=…&ciudad=…) completan los campos. Un tipo desconocido no se aplica.
   if (form) {
     const q = new URLSearchParams(location.search);
     for (const k of ['tipo', 'fecha', 'ciudad']) {
       const el = form.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | null;
       const v = q.get(k);
-      if (el && v) el.value = v;
+      if (!el || !v) continue;
+      if (el instanceof HTMLSelectElement && ![...el.options].some((o) => o.value === v)) continue;
+      el.value = v;
     }
+    const fecha = form.querySelector<HTMLInputElement>('input[type=date]');
+    if (fecha) { const n = new Date(); fecha.min = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; }
   }
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -71,6 +79,8 @@ const t = es
     if (form.action && form.action !== window.location.href && !form.action.endsWith('#')) {
       fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }).catch(() => {});
     }
-    window.open(url, '_blank', 'noopener');
+    document.dispatchEvent(new CustomEvent('lrd:track', { detail: { name: 'form_submit', place: 'contact-form' } }));
+    const w = window.open(url, '_blank');
+    if (w) w.opener = null; else location.href = url;
   });
 </script>

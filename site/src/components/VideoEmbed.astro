@@ -6,7 +6,7 @@ const thumb = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const play = lang === 'en' ? 'Play' : 'Reproducir';
 ---
 <div class="video-frame lite-yt" data-id={id} data-title={title} style={`--thumb:url('${thumb}')`}>
-  <button type="button" class="lite-yt-btn" aria-label={`${play}: ${title}`}>
+  <button type="button" class="lite-yt-btn" aria-label={`${play}: ${title}`} data-track="video_play" data-place={id}>
     <img src={thumb} alt="" width="480" height="360" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
     <span class="lite-yt-play" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="currentColor" width="30" height="30"><path d="M8 5.5v13l11-6.5z" /></svg>
@@ -27,7 +27,7 @@ const play = lang === 'en' ? 'Play' : 'Reproducir';
   document.querySelectorAll<HTMLElement>('.lite-yt').forEach((el) => {
     el.querySelector('button')?.addEventListener('click', () => {
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1&playsinline=1&rel=0`;
       iframe.title = el.dataset.title || 'Video';
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.setAttribute('allowfullscreen', '');

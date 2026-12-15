@@ -47,7 +47,7 @@ const jsonLd = prox.map((f) => ({
               <span class:list={['tag', { 'tag--wine': f.estado === 'agotado' }]}>{f.estado === 'agotado' ? 'Agotado' : f.formato}</span>
             </div>
             <div class="btn-row">
-              <a class="btn btn--sm" href={f.url} target="_blank" rel="noopener" data-track="ticket_click">{f.urlTexto} <Icons name="arrow" /></a>
+              <a class="btn btn--ghost btn--sm" href={f.url} target="_blank" rel="noopener" data-track="ticket_click" data-place="agenda">{f.urlTexto} <Icons name="arrow" /></a>
               <a class="btn btn--ghost btn--sm" href={`/agenda/${f.fecha}.ics`} download data-track="ics_download"><Icons name="calendar" />Agregar al calendario</a>
             </div>
           </li>

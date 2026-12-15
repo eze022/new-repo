@@ -14,11 +14,11 @@ interface Props {
   image?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   alternate?: { es?: string; en?: string };
-  hideFab?: boolean;
+  hideMobileBar?: boolean;
   overHero?: boolean;
   preloadImage?: string;
 }
-const { title, description, lang = 'es', image = '/og.jpg', jsonLd, alternate, hideFab = false, overHero = false, preloadImage } = Astro.props;
+const { title, description, lang = 'es', image = '/og.jpg', jsonLd, alternate, hideMobileBar = false, overHero = false, preloadImage } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
 const canonical = new URL(path, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
@@ -64,7 +64,7 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
     <link rel="preload" as="font" type="font/woff2" crossorigin href={cormorantUrl} />
     <link rel="preload" as="font" type="font/woff2" crossorigin href={interUrl} />
     <link rel="preconnect" href="https://i.ytimg.com" />
-    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} type={preloadImage.endsWith('.webp') ? 'image/webp' : undefined} fetchpriority="high" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={`${SITE.name} · ${SITE.tagline}`} />
     <meta property="og:title" content={title} />
@@ -82,7 +82,7 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={es ? 'Luis Rubén Daniele, doble tributo a Luis Miguel' : 'Luis Rubén Daniele, Luis Miguel tribute artist'} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; } .qq, .contact-form { display: none !important; }</style></noscript>
   </head>
   <body class:list={{ 'has-hero': overHero }}>
     <Header lang={lang} alternate={alternate} />
@@ -90,7 +90,7 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
       <slot />
     </main>
     <Footer lang={lang} />
-    {!hideFab && <MobileBar lang={lang} />}
+    {!hideMobileBar && <MobileBar lang={lang} />}
     <script>
       // Animaciones de aparición al hacer scroll (respetan prefers-reduced-motion vía CSS; sin JS todo es visible).
       const io = new IntersectionObserver((entries) => {
@@ -103,13 +103,20 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
       // Eventos de conversión (listos para Plausible / GA4 cuando se instale analítica).
+      // Los formularios avisan con el evento 'lrd:track' recién cuando la consulta es válida y se abre WhatsApp.
+      const send = (name: string, place: string) => {
+        const w = window as unknown as { plausible?: (n: string, o?: unknown) => void; gtag?: (...a: unknown[]) => void };
+        const props = { path: location.pathname, place };
+        w.plausible?.(name, { props });
+        w.gtag?.('event', name, props);
+      };
       document.addEventListener('click', (ev) => {
         const t = (ev.target as HTMLElement).closest<HTMLElement>('[data-track]');
-        if (!t) return;
-        const w = window as unknown as { plausible?: (n: string, o?: unknown) => void; gtag?: (...a: unknown[]) => void };
-        const props = { path: location.pathname, place: t.dataset.place || '' };
-        w.plausible?.(t.dataset.track!, { props });
-        w.gtag?.('event', t.dataset.track, props);
+        if (t) send(t.dataset.track!, t.dataset.place || '');
+      });
+      document.addEventListener('lrd:track', (ev) => {
+        const d = (ev as CustomEvent<{ name: string; place: string }>).detail;
+        if (d?.name) send(d.name, d.place || '');
       });
     </script>
   </body>

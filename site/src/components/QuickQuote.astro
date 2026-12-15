@@ -1,13 +1,15 @@
 ---
-// Mini-consulta de 3 campos: arma un mensaje de WhatsApp ya completo. Sin JS, envía los datos a la página de contacto.
+// Mini-consulta de 3 campos: arma un mensaje de WhatsApp ya completo. Necesita JS; sin JS se oculta
+// (regla en Base.astro) y queda el botón dorado de al lado, que es un enlace directo.
 import Icons from './Icons.astro';
 import { SITE } from '../data/site';
 interface Props { lang?: 'es' | 'en' }
 const { lang = 'es' } = Astro.props;
 const es = lang !== 'en';
-const tipos = es
-  ? ['Cena show', 'Evento corporativo', 'Casamiento', 'Fiesta de 15', 'Cumpleaños / aniversario', 'Casino / teatro']
-  : ['Dinner show', 'Corporate event', 'Wedding', 'Quinceañera', 'Birthday / anniversary', 'Casino / theatre'];
+// [opción visible, cómo se nombra dentro del mensaje]
+const tipos: [string, string][] = es
+  ? [['Cena show', 'una cena show'], ['Evento corporativo', 'un evento corporativo'], ['Casamiento', 'un casamiento'], ['Fiesta de 15', 'una fiesta de 15'], ['Cumpleaños / aniversario', 'un cumpleaños o aniversario'], ['Casino / teatro', 'una fecha en casino o teatro']]
+  : [['Dinner show', 'a dinner show'], ['Corporate event', 'a corporate event'], ['Wedding', 'a wedding'], ['Quinceañera', 'a quinceañera'], ['Birthday / anniversary', 'a birthday or anniversary'], ['Casino / theatre', 'a casino or theatre date']];
 const t = es
   ? { titulo: 'Consultá tu fecha', tipo: 'Tipo de evento', fecha: 'Fecha', ciudad: 'Ciudad', elegir: 'Elegí una opción', ph: 'Ej.: Pilar', enviar: 'Ver disponibilidad', nota: 'Se abre WhatsApp con tu consulta escrita.' }
   : { titulo: 'Check your date', tipo: 'Event type', fecha: 'Date', ciudad: 'City', elegir: 'Choose an option', ph: 'e.g. Buenos Aires', enviar: 'Check availability', nota: 'Opens WhatsApp with your request pre-filled.' };
@@ -18,7 +20,7 @@ const t = es
     <label for="qq-tipo">{t.tipo}</label>
     <select id="qq-tipo" name="tipo" required>
       <option value="" disabled selected>{t.elegir}</option>
-      {tipos.map((x) => <option value={x}>{x}</option>)}
+      {tipos.map(([x, frase]) => <option value={x} data-frase={frase}>{x}</option>)}
     </select>
   </div>
   <div class="qq-row">
@@ -31,24 +33,32 @@ const t = es
       <input id="qq-ciudad" name="ciudad" type="text" autocomplete="address-level2" placeholder={t.ph} />
     </div>
   </div>
-  <button class="btn qq-submit" type="submit" data-track="quote_start" data-place="hero-form"><Icons name="whatsapp" />{t.enviar}</button>
+  <button class="btn qq-submit" type="submit"><Icons name="whatsapp" />{t.enviar}</button>
   <p class="qq-note">{t.nota}</p>
 </form>
 
 <style>
-  .qq { display: grid; gap: 1.1rem; padding: clamp(1.4rem, 2.5vw, 1.9rem); border-radius: 18px; background: linear-gradient(180deg, rgba(26, 26, 34, 0.72), rgba(14, 14, 19, 0.82)); border: 1px solid var(--line); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(243, 237, 226, 0.06); }
+  .qq { display: grid; gap: 1.1rem; padding: clamp(1.4rem, 2.5vw, 1.9rem); border-radius: 18px; background: linear-gradient(180deg, rgba(26, 26, 34, 0.78), rgba(14, 14, 19, 0.88)); border: 1px solid var(--line); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(243, 237, 226, 0.06); }
   .qq .eyebrow { margin: 0; }
   .qq-row { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.1rem; }
   .qq-field { display: grid; gap: 0.2rem; min-width: 0; }
-  .qq-field label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ivory-3); }
+  .qq-field label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ivory-2); }
   .qq-field input, .qq-field select { width: 100%; min-height: 44px; padding: 0.45rem 0; background: transparent; border: 0; border-bottom: 1px solid rgba(243, 237, 226, 0.28); border-radius: 0; color: var(--ivory); font: inherit; font-size: 1rem; color-scheme: dark; transition: border-color 0.3s var(--ease); }
   .qq-field input::placeholder { color: rgba(243, 237, 226, 0.6); }
   .qq-field input:focus, .qq-field select:focus { outline: none; border-bottom-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
+  .qq-field input:focus-visible, .qq-field select:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .qq-field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23C9A961' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.2rem center; padding-right: 1.6rem; cursor: pointer; }
   .qq-field select option { background: var(--card); color: var(--ivory); }
   .qq-submit { width: 100%; margin-top: 0.2rem; }
   .qq-note { margin: 0; font-size: 0.8rem; color: var(--ivory-3); text-align: center; }
   @media (max-width: 420px) { .qq-row { grid-template-columns: 1fr; } }
+  /* Tablet: la tarjeta ocupa el ancho y los tres campos van en una fila. */
+  @media (min-width: 641px) and (max-width: 1040px) {
+    .qq { grid-template-columns: 1.25fr 1fr 1fr; column-gap: 1.5rem; }
+    .qq .eyebrow, .qq-submit, .qq-note { grid-column: 1 / -1; }
+    .qq-row { display: contents; }
+  }
+  @media (min-width: 1041px) and (max-height: 820px) { .qq { gap: 0.8rem; padding: 1.25rem 1.5rem; } }
 </style>
 
 <script>
@@ -59,19 +69,28 @@ const t = es
   document.querySelectorAll<HTMLFormElement>('.qq').forEach((form) => {
     const fecha = form.querySelector<HTMLInputElement>('input[type=date]');
     if (fecha) { const n = new Date(); fecha.min = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; }
+    let last = 0;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
+      if (Date.now() - last < 1500) return; // doble toque
+      last = Date.now();
       const es = form.dataset.lang !== 'en';
       const fd = new FormData(form);
       const g = (k: string) => String(fd.get(k) || '').trim();
-      const tipo = g('tipo').toLowerCase();
-      const cuando = g('fecha') ? (es ? `el ${fmt(g('fecha'), true)}` : `on ${fmt(g('fecha'), false)}`) : (es ? 'con fecha a definir' : 'on a date to be confirmed');
+      const sel = form.querySelector<HTMLSelectElement>('select');
+      const frase = sel?.selectedOptions[0]?.dataset.frase || (es ? 'un evento' : 'an event');
+      const dia = g('fecha');
+      const cuando = dia ? (es ? ` el ${fmt(dia, true)}` : ` on ${fmt(dia, false)}`) : '';
       const donde = g('ciudad') ? (es ? ` en ${g('ciudad')}` : ` in ${g('ciudad')}`) : '';
       const text = es
-        ? `Hola Luis Rubén, quiero consultar disponibilidad del show para un evento (${tipo}) ${cuando}${donde}. ¿Me pasás disponibilidad y cotización?`
-        : `Hi Luis Rubén, I'd like to check availability for your show for an event (${tipo}) ${cuando}${donde}. Could you send me availability and a quote?`;
-      window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}&utm_source=hero-form`, '_blank', 'noopener');
+        ? `Hola Luis Rubén, quiero consultar por el show para ${frase}${cuando}${donde}.${dia ? ' ¿Tenés esa fecha libre y me pasás una cotización?' : ' Todavía no tengo la fecha definida. ¿Me pasás disponibilidad y una cotización?'}`
+        : `Hi Luis Rubén, I'm planning ${frase}${cuando}${donde}.${dia ? ' Is that date free, and could you send me a quote?' : ' The date is not set yet. Could you send me your availability and a quote?'}`;
+      const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}&utm_source=hero-form`;
+      document.dispatchEvent(new CustomEvent('lrd:track', { detail: { name: 'quote_start', place: 'hero-form' } }));
+      // Si el navegador bloquea la pestaña nueva (navegadores dentro de apps), se abre en la misma.
+      const w = window.open(url, '_blank');
+      if (w) w.opener = null; else location.href = url;
     });
   });
 </script>

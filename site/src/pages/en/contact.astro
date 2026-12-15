@@ -5,14 +5,15 @@ import ContactForm from '../../components/ContactForm.astro';
 import Icons from '../../components/Icons.astro';
 import { SITE, waLink, WA_DEFAULT_EN } from '../../data/site';
 ---
-<Base lang="en" title="Contact & Booking · Luis Miguel Tribute | Luis Rubén Daniele" description="Check availability and request a quote for the Luis Miguel tribute show for your event in Argentina or abroad." alternate={{ es: '/contacto', en: '/en/contact' }} hideFab>
+<Base lang="en" title="Contact & Booking · Luis Miguel Tribute | Luis Rubén Daniele" description="Check availability and request a quote for the Luis Miguel tribute show for your event in Argentina or abroad." alternate={{ es: '/contacto', en: '/en/contact' }} hideMobileBar>
   <PageHero eyebrow="Contact" titulo="Tell us about your event." texto="One minute, no sign-up. You get a proposal directly on WhatsApp." />
   <section class="section"><div class="container two">
     <div><ContactForm lang="en" /></div>
     <aside class="reveal sticky-aside"><div class="card">
       <p class="eyebrow">Direct</p>
       <ul class="direct">
-        <li><Icons name="whatsapp" /><div><strong>WhatsApp</strong><br /><a href={waLink(WA_DEFAULT_EN, 'contact-en')} target="_blank" rel="noopener" data-track="whatsapp_click">{SITE.phoneDisplay}</a></div></li>
+        <li><Icons name="whatsapp" /><div><strong>WhatsApp</strong><br /><a href={waLink(WA_DEFAULT_EN, 'contact-en')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="contact">{SITE.phoneDisplay}</a></div></li>
+        <li><Icons name="phone" /><div><strong>Phone</strong><br /><a href={`tel:${SITE.phoneTel}`} data-track="call_click" data-place="contact">Call {SITE.phoneDisplay}</a></div></li>
         <li><Icons name="instagram" /><div><strong>Instagram</strong><br /><a href={SITE.instagram} target="_blank" rel="noopener">{SITE.instagramHandle}</a></div></li>
       </ul>
       <hr class="rule" style="margin:1.5rem 0" />
