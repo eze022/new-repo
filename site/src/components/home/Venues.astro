@@ -63,7 +63,11 @@ const t = es
     .venues-lead span + span::before { content: ' '; }
     .vq-track { animation-duration: 46s; }
   }
-  @media (max-width: 700px) and (prefers-reduced-motion: reduce) { .venues { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+    .venues { grid-template-columns: 1fr; }
+    .vq ul { flex-direction: column; row-gap: 0.15rem; }
+    .vq li::after { display: none; }
+  }
 </style>
 
 <script>
