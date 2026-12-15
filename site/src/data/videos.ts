@@ -19,6 +19,18 @@ export const VIDEOS: Video[] = [
   { id: 'l6rwdbWg01Y', titulo: 'Archivo: San Telmo, 2009', nota: 'Más de quince años atrás, el mismo personaje.', fuente: 'Archivo' },
 ];
 
+// Miniaturas públicas de YouTube de los videos de esta lista (únicas imágenes permitidas hasta tener fotos propias).
+// `hqdefault` es la miniatura del video; `hq1`, `hq2` y `hq3` son los fotogramas que genera YouTube.
+// Todas miden 480×360; los videos apaisados traen franjas negras arriba y abajo (se recortan con CSS).
+export type YtFrame = 'hqdefault' | 'hq1' | 'hq2' | 'hq3' | 'mqdefault';
+export const ytThumb = (id: string, frame: YtFrame = 'hqdefault') => `https://i.ytimg.com/vi/${id}/${frame}.jpg`;
+export const ytWatch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+export const videoById = (id: string) => {
+  const v = VIDEOS.find((x) => x.id === id);
+  if (!v) throw new Error(`Video ${id} no está en data/videos.ts`);
+  return v;
+};
+
 // Publicaciones propias de Instagram destacadas (enlazan a la publicación; sin embed para evitar cookies de Meta y cajas blancas).
 export interface IgPost { url: string; titulo: string; detalle: string; tipo: 'Reel' | 'Foto' }
 export const INSTAGRAM_POSTS: IgPost[] = [

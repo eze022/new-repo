@@ -210,7 +210,8 @@ function setup(ctx: gsap.Context) {
   // ---------------------------------------------------------------------------------------------
   // Manifiesto que se enciende palabra por palabra (opacidad 0,2 → 1 atada al scroll).
   //   <p class="manifesto" data-scrub-text>Texto largo…</p>
-  //   Opcionales: data-start="top 80%" data-end="bottom 55%"
+  //   Opcionales: data-start="top 80%" data-end="bottom 55%" · data-scrub-from="0.45" (opacidad de partida;
+  //   desde 0,45 el texto sin encender ya cumple contraste AA de texto grande sobre el fondo del sitio)
   // Accesible: aria-label con la frase completa, copia .sr-only y la capa partida con aria-hidden.
   // ---------------------------------------------------------------------------------------------
   $$('[data-scrub-text]').forEach((el) => {
@@ -226,7 +227,7 @@ function setup(ctx: gsap.Context) {
     el.append(sr, visual);
     el.setAttribute('aria-label', label);
     const split = SplitText.create(visual, { type: 'words', aria: 'none', wordsClass: 'scrub-word' });
-    gsap.fromTo(split.words, { opacity: 0.2 }, {
+    gsap.fromTo(split.words, { opacity: gsap.utils.clamp(0.1, 0.9, num(el.dataset.scrubFrom, 0.2)) }, {
       opacity: 1, ease: 'none', stagger: 0.12,
       scrollTrigger: { trigger: el, start: el.dataset.start || 'top 78%', end: el.dataset.end || 'bottom 55%', scrub: desktop ? 0.5 : true },
     });
@@ -413,7 +414,9 @@ function setup(ctx: gsap.Context) {
         (track.parentElement as HTMLElement).scrollLeft = 0;
         const left = item.getBoundingClientRect().left - track.getBoundingClientRect().left;
         const p = gsap.utils.clamp(0, 1, (left - window.innerWidth * 0.2) / d);
-        api.scrollTo(st.start + (st.end - st.start) * p);
+        // Sin animación: si el salto fuera suave, el Tab siguiente (ya fuera de la tira) quedaría fuera de pantalla.
+        const y = st.start + (st.end - st.start) * p;
+        if (api.lenis) api.lenis.scrollTo(y, { immediate: true }); else window.scrollTo({ top: y });
       });
       cleanups.push(() => {
         ScrollTrigger.removeEventListener('refreshInit', size);
@@ -431,7 +434,12 @@ function setup(ctx: gsap.Context) {
   // teclado y barra de scroll siguen siendo nativos. data-lenis-prevent deja scrollear una caja interna.
   // -----------------------------------------------------------------------------------------------
   if (desktop) {
-    import('lenis').then(safe(({ default: LenisClass }) => {
+    // Si Lenis arranca en medio de un scroll nativo suave (un clic en un enlace #ancla antes de que cargue),
+    // lo corta a mitad de camino: se espera a que la página esté quieta.
+    let lastScroll = 0;
+    on(window, 'scroll', () => { lastScroll = performance.now(); }, { passive: true });
+    const quiet = () => new Promise<void>((done) => { const check = () => { if (!alive || performance.now() - lastScroll > 180) done(); else setTimeout(check, 90); }; check(); });
+    import('lenis').then(async (mod) => { await quiet(); return mod; }).then(safe(({ default: LenisClass }) => {
       if (!alive) return;
       const lenis = new LenisClass({ lerp: 0.115, wheelMultiplier: 1, anchors: true, autoRaf: false });
       api.lenis = lenis;

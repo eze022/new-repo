@@ -1,0 +1,134 @@
+---
+// Video destacado: en escritorio la sección queda fija y el póster crece de tarjeta a pantalla completa
+// (data-pin-grow, scripts/motion.ts); en táctil, sin JS o con movimiento reducido es una tarjeta 16:9 grande.
+// El iframe de YouTube se carga recién al hacer clic (lightbox del hero). Debajo, otros registros en tira.
+// Imágenes: solo miniaturas públicas de YouTube de videos listados en data/videos.ts.
+import Icons from '../Icons.astro';
+import { SITE, HERO } from '../../data/site';
+import { VIDEOS, videoById, ytThumb, ytWatch, type YtFrame } from '../../data/videos';
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const es = lang !== 'en';
+const main = VIDEOS.find((v) => v.destacado) ?? VIDEOS[0];
+// Registros apaisados (las miniaturas de los verticales no se lucen en tira).
+// Se elige el fotograma de YouTube más limpio de cada uno (sin placas de TV ni gráfica encima).
+const clips = ([['ZRGOf8AvYNk', 'hq3'], ['gFSRsleQZos', 'hq1'], ['exrNzkIvEc8', 'hq1'], ['l6rwdbWg01Y', 'hq2']] as [string, YtFrame][]).map(([id, frame]) => ({ ...videoById(id), frame }));
+const t = es
+  ? { eyebrow: 'Videos', play: 'Ver el show', more: 'Más registros', all: 'Ver todos los videos', ig: 'Seguir en Instagram', label: 'Reproducir', note: main.nota.replace(/\.$/, '') }
+  : { eyebrow: 'Videos', play: 'Watch the show', more: 'More footage', all: 'YouTube channel', ig: 'Follow on Instagram', label: 'Play', note: 'Live show in Tigre' };
+---
+<section class="pin-grow fv" id="videos" data-pin-grow data-pin-hold="0.3" aria-labelledby="fv-title">
+  <div class="pin-grow-stage">
+    <div class="container fv-head" data-head data-grow-out>
+      <p class="eyebrow">{t.eyebrow}</p>
+      {es ? <h2 id="fv-title">Así se vive <em>el show</em>.</h2> : <h2 id="fv-title">This is how <em>the show</em> feels.</h2>}
+    </div>
+    <div class="pin-grow-media fv-media">
+      <picture>
+        <source type="image/webp" srcset={HERO.posterWebp} />
+        <img src={HERO.poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+      </picture>
+      <span class="fv-veil" aria-hidden="true"></span>
+      <a class="fv-hit" href={ytWatch(main.id)} data-lightbox={main.id} data-lightbox-title={main.titulo} data-track="video_open" data-place="home-destacado" aria-label={`${t.label}: ${main.titulo}`}>
+        <span class="fv-ring" aria-hidden="true"><Icons name="play" /></span>
+        <span class="fv-play" aria-hidden="true">{t.play}</span>
+      </a>
+    </div>
+    <div class="pin-grow-copy">
+      <div class="container fv-cap" data-grow-in>
+        <p class="fv-title" lang={es ? undefined : 'es'}>{main.titulo}</p>
+        <p class="fv-note">{t.note} · {main.fuente}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clips" aria-labelledby="clips-title">
+  <div class="container clips-grid">
+    <h3 class="eyebrow reveal" data-reveal="left" id="clips-title">{t.more}</h3>
+    <ul class="clips-strip" data-stagger="0.1">
+      {clips.map((v) => (
+        <li>
+          <a class="clip" href={ytWatch(v.id)} data-lightbox={v.id} data-lightbox-title={v.titulo} data-track="video_open" data-place={`home-clip-${v.id}`}>
+            <span class="clip-thumb">
+              <img src={ytThumb(v.id, v.frame)} alt="" width="480" height="360" loading="lazy" decoding="async" />
+              <span class="clip-play" aria-hidden="true"><Icons name="play" /></span>
+            </span>
+            <span class="clip-name" lang={es ? undefined : 'es'}><span class="sr-only">{t.label}: </span>{v.titulo}</span>
+            <span class="clip-src">{v.fuente}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="clips-links reveal">
+      <a class="section-link" href={es ? '/videos' : SITE.youtube} target={es ? undefined : '_blank'} rel={es ? undefined : 'noopener'}>{t.all} →</a>
+      <a class="section-link" href={SITE.instagram} target="_blank" rel="noopener">{t.ig} ↗</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fv { --grow-x: 25vw; --grow-y: 23vh; --grow-r: 20px; --pin-len: 250vh; background: var(--bg-deep); padding-top: clamp(4.5rem, 10vw, 8rem); }
+  .fv-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .fv-head .eyebrow { margin-bottom: 1rem; }
+  .fv-head h2 { margin: 0; }
+  .fv-media { box-shadow: 0 40px 110px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--line); }
+  .fv-media img { filter: saturate(0.82) contrast(1.06) brightness(0.86); object-position: 40% 30%; }
+  .fv-veil { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(7, 7, 10, 0.12), rgba(7, 7, 10, 0.46) 100%), linear-gradient(180deg, rgba(7, 7, 10, 0.2), rgba(7, 7, 10, 0) 30%, rgba(7, 7, 10, 0) 56%, rgba(7, 7, 10, 0.82)); }
+  .fv-veil::after { content: ''; position: absolute; inset: 0; background-image: var(--grain); opacity: 0.12; mix-blend-mode: overlay; }
+  /* Toda la tarjeta es el botón de reproducir. */
+  .fv-hit { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; color: var(--ivory); }
+  .fv-hit:focus-visible { outline-offset: -6px; border-radius: var(--radius-lg); }
+  .fv-ring { position: relative; width: clamp(76px, 8vw, 104px); height: clamp(76px, 8vw, 104px); display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--gold); background: rgba(11, 11, 15, 0.5); color: var(--gold-2); transition: background 0.4s var(--ease), color 0.4s var(--ease), scale 0.5s var(--ease); }
+  .fv-ring :global(.icon) { width: 30%; height: 30%; margin-left: 5%; }
+  .fv-ring::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid rgba(227, 201, 138, 0.3); transition: inset 0.5s var(--ease), opacity 0.5s var(--ease); }
+  .fv-hit:hover .fv-ring { background: var(--gold); color: #15120a; scale: 1.06; }
+  .fv-hit:hover .fv-ring::after { inset: -16px; opacity: 0.6; }
+  .fv-play { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; }
+  /* Fuera del modo fijo el epígrafe ya vive dentro de un contenedor; position lo deja por encima de la sombra de la tarjeta. */
+  .fv-cap { position: relative; z-index: 1; width: auto; margin: 0; padding-top: 1.1rem; }
+  .fv-title { margin: 0; font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2.3rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.012em; }
+  .fv-note { margin: 0.35rem 0 0; font-size: 0.92rem; color: var(--ivory-2); }
+
+  /* Modo fijo (escritorio): titular centrado sobre la tarjeta, epígrafe abajo a la izquierda al final. */
+  .fv:global(.is-pinned) { padding-top: 0; }
+  .fv:global(.is-pinned) .fv-head { position: absolute; left: 0; right: 0; top: var(--header-h); z-index: 2; height: calc(var(--grow-y) - var(--header-h) / 2); margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+  /* El titular se va antes de que el borde de la tarjeta lo alcance. */
+  .fv:global(.is-pinned) .fv-head { opacity: clamp(0, 1 - var(--p) * 6, 1); transform: translateY(calc(var(--p) * -240px)); }
+  .fv:global(.is-pinned) .fv-head h2 { font-size: clamp(2.2rem, min(4.4vw, 7.4vh), 3.9rem); }
+  .fv:global(.is-pinned) .fv-media { box-shadow: none; }
+  /* El botón acompaña el centro de la tarjeta, que al empezar está corrido por el header. */
+  .fv:global(.is-pinned) .fv-hit { padding-top: calc((1 - var(--p)) * var(--header-h)); }
+  .fv:global(.is-pinned) .fv-cap { position: absolute; left: 0; right: 0; bottom: clamp(2rem, 6vh, 4rem); width: min(100% - 2.5rem, var(--max)); margin-inline: auto; padding: 0; pointer-events: none; }
+  .fv:global(.is-pinned) .fv-title { font-size: clamp(2rem, 3.6vw, 3.4rem); }
+
+  /* Tira de registros */
+  .clips { background: linear-gradient(180deg, var(--bg-deep), var(--bg)); padding-block: clamp(2.25rem, 5vw, 4rem) clamp(4rem, 9vw, 7.5rem); }
+  .clips-grid { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'head links' 'strip strip'; align-items: center; gap: 1.1rem 2rem; }
+  .clips-grid .eyebrow { grid-area: head; margin: 0; }
+  .clips-links { grid-area: links; display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+  .clips-strip { grid-area: strip; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
+  /* position: relative contiene al texto .sr-only (absoluto): si no, se escapa del carrusel y ensancha la página. */
+  .clip { position: relative; display: grid; gap: 0.2rem; color: var(--ivory); }
+  .clip-thumb { position: relative; display: block; aspect-ratio: 16 / 9; margin-bottom: 0.75rem; border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line-soft); }
+  .clip-thumb img { position: absolute; left: 0; top: -16.7%; width: 100%; height: 133.4%; max-width: none; object-fit: cover; filter: grayscale(0.85) contrast(1.08) brightness(0.78); transition: filter 0.6s var(--ease), scale 0.9s var(--ease); }
+  .clip-play { position: absolute; left: 0.8rem; bottom: 0.8rem; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--gold); background: rgba(11, 11, 15, 0.6); color: var(--gold-2); transition: background 0.4s var(--ease), color 0.4s var(--ease); }
+  .clip-play :global(.icon) { width: 15px; height: 15px; margin-left: 2px; }
+  .clip:hover .clip-thumb img, .clip:focus-visible .clip-thumb img { filter: grayscale(0) contrast(1.02) brightness(0.95); scale: 1.04; }
+  .clip:hover .clip-play { background: var(--gold); color: #15120a; }
+  .clip-name { font-family: var(--serif); font-size: 1.28rem; font-weight: 500; line-height: 1.15; }
+  .clip-src { font-size: 0.82rem; color: var(--ivory-3); }
+  .clip:focus-visible { border-radius: var(--radius); }
+
+  @media (max-width: 900px) {
+    /* Carrusel nativo de borde a borde: se desliza con el dedo; con teclado, cada enlace enfocado entra en pantalla. */
+    .clips-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'strip' 'links'; }
+    .clips-strip { display: flex; gap: 1rem; margin-inline: -1.25rem; padding: 0.25rem 1.25rem 0.5rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
+    .clips-strip::-webkit-scrollbar { display: none; }
+    .clips-strip li { flex: 0 0 min(76vw, 340px); scroll-snap-align: start; }
+  }
+  @media (max-width: 640px) {
+    .fv-head { margin-bottom: 1.5rem; }
+    .fv-play { display: none; }
+  }
+</style>

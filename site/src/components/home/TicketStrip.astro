@@ -1,0 +1,207 @@
+---
+// Tarjeta-ticket "Próxima fecha": muerde el borde inferior del hero. Fecha gigante, ciudad en dos tonos,
+// borde perforado (muescas con radial-gradient) y cuenta regresiva.
+// El sitio es estático: acá se dibujan todas las fechas que eran próximas al generar el sitio y un script
+// en línea (sin dependencias) elige, con la fecha de hoy en Argentina, la primera que sigue vigente y calcula
+// "Faltan N días". Si ya no queda ninguna, muestra "Agenda abierta" con el CTA dorado.
+// Sin JS se ve la primera fecha del build, sin cuenta regresiva.
+import Icons from '../Icons.astro';
+import { proximas } from '../../data/agenda';
+import { FORMATO_AGENDA_EN } from '../../data/en';
+import { waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../../data/site';
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const es = lang !== 'en';
+const fechas = proximas();
+const MESES = es ? ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const partes = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  const dia = cap(new Date(`${iso}T12:00:00-03:00`).toLocaleDateString(es ? 'es-AR' : 'en-US', { weekday: 'long', timeZone: 'America/Argentina/Buenos_Aires' }));
+  return { d: String(d).padStart(2, '0'), m: MESES[m - 1], y, dia };
+};
+// Ciudad en dos tonos: lo que sigue a la primera coma va en itálica dorada.
+const ciudad = (c: string) => { const i = c.indexOf(','); return i < 0 ? [c, ''] : [c.slice(0, i + 1), c.slice(i + 1).trim()]; };
+const t = es
+  ? { label: 'Próxima fecha', next: 'Próxima fecha', all: 'Toda la agenda', agenda: '/agenda', hora: 'h',
+      openEyebrow: 'Agenda', openBig: 'Abierta', openTitle: 'Consultá tu fecha.', openText: 'Para eventos privados y corporativos, consultá disponibilidad directamente.', cta: 'Consultar fecha', past: 'Ver fechas recientes',
+      words: { many: ['Faltan', 'días'], tomorrow: 'Es mañana', today: 'Es hoy' } }
+  : { label: 'Next date', next: 'Next date', all: 'Full schedule (Spanish)', agenda: '/agenda', hora: 'h',
+      openEyebrow: 'Schedule', openBig: 'Open', openTitle: 'Ask about your date.', openText: 'For private and corporate events, check availability directly.', cta: 'Check your date', past: 'Recent dates (Spanish)',
+      words: { many: ['In', 'days'], tomorrow: 'Tomorrow', today: 'Today' } };
+---
+<section class="tk-strip" aria-label={t.label} data-ticket-strip data-words={JSON.stringify(t.words)}>
+  <div class="container">
+    {fechas.map((f, i) => {
+      const p = partes(f.fecha);
+      const [c1, c2] = ciudad(f.ciudad);
+      const formato = es ? f.formato : (FORMATO_AGENDA_EN[f.formato] ?? f.formato);
+      return (
+        <article class="tk reveal" data-ticket data-date={f.fecha} hidden={i > 0}>
+          <div class="tk-piece tk-stub">
+            <p class="eyebrow">{t.next}</p>
+            <time class="tk-date" datetime={f.hora ? `${f.fecha}T${f.hora}:00-03:00` : f.fecha}>
+              <span class="tk-day">{p.d}</span>
+              <span class="tk-my"><span class="tk-month">{p.m}</span><span class="tk-year">{p.y}</span></span>
+            </time>
+            <p class="tk-when">{p.dia}{f.hora && <> · {f.hora} {t.hora}</>}</p>
+          </div>
+          <div class="tk-piece tk-main">
+            <span class="tk-perf" aria-hidden="true"></span>
+            <div class="tk-info">
+              <p class="tk-kind"><span class="tag tag--wine">{formato}</span><span>{f.lugar}</span></p>
+              <h2 class="tk-city"><span class="sr-only">{t.next}: </span>{c1}{c2 && <> <em>{c2}</em></>}</h2>
+              <p class="tk-title" lang={es ? undefined : 'es'}>{f.titulo}</p>
+            </div>
+            <div class="tk-side">
+              <p class="tk-count" data-countdown hidden></p>
+              <a class="tk-link" href={f.url} target="_blank" rel="noopener" data-track="ticket_click" data-place="home-ticket">{es ? f.urlTexto : 'Event details'}<Icons name="arrow" /></a>
+              <a class="tk-all" href={t.agenda} hreflang={es ? undefined : 'es'}>{t.all}</a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+    <article class="tk tk--open reveal" data-ticket-open hidden={fechas.length > 0}>
+      <div class="tk-piece tk-stub">
+        <p class="eyebrow">{t.openEyebrow}</p>
+        <p class="tk-open-big">{t.openBig}</p>
+      </div>
+      <div class="tk-piece tk-main">
+        <span class="tk-perf" aria-hidden="true"></span>
+        <div class="tk-info">
+          <h2 class="tk-city">{t.openTitle}</h2>
+          <p class="tk-title">{t.openText}</p>
+        </div>
+        <div class="tk-side">
+          <a class="btn" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'home-ticket')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="home-ticket"><Icons name="whatsapp" />{t.cta}</a>
+          <a class="tk-all" href={t.agenda} hreflang={es ? undefined : 'es'}>{t.past}</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+{/* En línea y sin módulos: corre antes del primer pintado, así no hay salto si la fecha del build ya pasó. */}
+<script is:inline>
+(function () {
+  var strip = document.querySelector('[data-ticket-strip]');
+  if (!strip) return;
+  try {
+    // "Hoy" en Argentina, sin depender del huso del visitante.
+    var hoy = '';
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var g = function (k) { for (var i = 0; i < parts.length; i++) if (parts[i].type === k) return parts[i].value; return ''; };
+      hoy = g('year') + '-' + g('month') + '-' + g('day');
+    } catch (e) { /* sigue abajo */ }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(hoy)) { var n = new Date(); hoy = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); }
+    var dia = function (iso) { var a = iso.split('-'); return Date.UTC(+a[0], +a[1] - 1, +a[2]) / 864e5; };
+    var tickets = [].slice.call(strip.querySelectorAll('[data-ticket]'));
+    var open = strip.querySelector('[data-ticket-open]');
+    var next = null;
+    tickets.forEach(function (el) { if (!next && el.getAttribute('data-date') >= hoy) next = el; });
+    tickets.forEach(function (el) { el.hidden = el !== next; });
+    if (open) open.hidden = !!next;
+    if (!next) return;
+    var w = JSON.parse(strip.getAttribute('data-words'));
+    var faltan = Math.round(dia(next.getAttribute('data-date')) - dia(hoy));
+    var out = next.querySelector('[data-countdown]');
+    if (!out) return;
+    out.textContent = '';
+    var add = function (tag, text) { var s = document.createElement(tag); s.textContent = text; out.appendChild(s); };
+    if (faltan <= 0) add('span', w.today);
+    else if (faltan === 1) add('span', w.tomorrow);
+    else { add('span', w.many[0]); add('strong', String(faltan)); add('span', w.many[1]); }
+    out.hidden = false;
+  } catch (e) { /* queda la fecha del build, sin cuenta regresiva */ }
+})();
+</script>
+
+<style>
+  .tk-strip { --tk-over: 2.4rem; position: relative; z-index: 3; margin-top: calc(var(--tk-over) * -1); }
+  .tk { --notch: 13px; --tk-r: 16px; display: grid; grid-template-columns: minmax(260px, 0.36fr) 1fr; filter: drop-shadow(0 28px 44px rgba(0, 0, 0, 0.6)); }
+  .tk[hidden] { display: none; }
+  /* Cada pieza se dibuja con dos capas que comparten las muescas: canto dorado (::before) y relleno (::after). */
+  .tk-piece { position: relative; isolation: isolate; min-width: 0; }
+  .tk-piece::before, .tk-piece::after { content: ''; position: absolute; z-index: -1; border-radius: inherit; }
+  .tk-piece::before { inset: 0; background: linear-gradient(155deg, rgba(227, 201, 138, 0.7), rgba(201, 169, 97, 0.2) 42%, rgba(201, 169, 97, 0.38)); }
+  .tk-piece::after { background: linear-gradient(180deg, #1e1e27 0%, #121218 100%); }
+  .tk-stub { border-radius: var(--tk-r) 0 0 var(--tk-r); padding: 1.5rem 1.75rem 1.4rem clamp(1.5rem, 2.6vw, 2.25rem); display: flex; flex-direction: column; justify-content: center; }
+  .tk-stub::after { inset: 1px 0 1px 1px; background: linear-gradient(180deg, #241f17 0%, #15120d 100%); }
+  .tk-main { border-radius: 0 var(--tk-r) var(--tk-r) 0; padding: 1.5rem clamp(1.5rem, 2.6vw, 2.25rem) 1.4rem clamp(1.75rem, 3vw, 2.75rem); display: flex; align-items: center; justify-content: space-between; gap: 1.25rem clamp(1.25rem, 3vw, 3rem); }
+  .tk-main::after { inset: 1px 1px 1px 0; }
+  /* Muescas: semicírculos recortados arriba y abajo de la línea de corte. */
+  .tk-stub::before { -webkit-mask: radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000) bottom / 100% 51% no-repeat; mask: radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000) bottom / 100% 51% no-repeat; }
+  .tk-stub::after { -webkit-mask: radial-gradient(circle calc(var(--notch) + 1px) at 100% -1px, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle calc(var(--notch) + 1px) at 100% calc(100% + 1px), transparent 97%, #000) bottom / 100% 51% no-repeat; mask: radial-gradient(circle calc(var(--notch) + 1px) at 100% -1px, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle calc(var(--notch) + 1px) at 100% calc(100% + 1px), transparent 97%, #000) bottom / 100% 51% no-repeat; }
+  .tk-main::before { -webkit-mask: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000) bottom / 100% 51% no-repeat; mask: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000) bottom / 100% 51% no-repeat; }
+  .tk-main::after { -webkit-mask: radial-gradient(circle calc(var(--notch) + 1px) at 0 -1px, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle calc(var(--notch) + 1px) at 0 calc(100% + 1px), transparent 97%, #000) bottom / 100% 51% no-repeat; mask: radial-gradient(circle calc(var(--notch) + 1px) at 0 -1px, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle calc(var(--notch) + 1px) at 0 calc(100% + 1px), transparent 97%, #000) bottom / 100% 51% no-repeat; }
+  /* Línea de corte punteada entre las dos piezas. */
+  .tk-perf { position: absolute; left: -0.5px; top: calc(var(--notch) + 7px); bottom: calc(var(--notch) + 7px); width: 1px; background: repeating-linear-gradient(180deg, rgba(227, 201, 138, 0.55) 0 5px, transparent 5px 11px); }
+
+  .tk-stub .eyebrow { margin-bottom: 0.55rem; white-space: nowrap; }
+  .tk-date { display: flex; align-items: center; gap: 0.85rem; }
+  .tk-day { font-family: var(--serif); font-weight: 500; font-size: clamp(4.4rem, 6.4vw, 5.6rem); line-height: 0.82; letter-spacing: -0.03em; font-variant-numeric: lining-nums; color: var(--gold-2); }
+  .tk-my { display: flex; flex-direction: column; gap: 0.3rem; padding-left: 0.85rem; border-left: 1px solid var(--line); }
+  .tk-month { font-family: var(--serif); font-size: 1.9rem; font-weight: 500; line-height: 0.9; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ivory); }
+  .tk-year { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.22em; color: var(--ivory-3); font-variant-numeric: lining-nums; }
+  .tk-when { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--ivory-2); }
+  .tk-open-big { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(3.2rem, 5vw, 4.4rem); line-height: 0.95; letter-spacing: -0.02em; color: var(--gold-2); }
+
+  .tk-info { min-width: 0; }
+  .tk-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.8rem; margin: 0 0 0.6rem; font-size: 0.9rem; color: var(--ivory-2); }
+  .tk-city { margin: 0; font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 500; line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+  .tk-title { margin: 0.55rem 0 0; font-size: 0.95rem; color: var(--ivory-3); }
+  .tk--open .tk-title { max-width: 44ch; color: var(--ivory-2); }
+  .tk-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 0.55rem; }
+
+  /* Cuenta regresiva (la escribe el script). */
+  .tk-count { display: inline-flex; align-items: baseline; gap: 0.45rem; margin: 0; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-2); white-space: nowrap; }
+  .tk-count[hidden] { display: none; }
+  .tk-count::before { content: ''; align-self: center; flex: none; width: 6px; height: 6px; margin-right: 0.35rem; border-radius: 50%; background: var(--gold-2); box-shadow: 0 0 0 4px rgba(227, 201, 138, 0.16); }
+  .tk-count :global(strong) { font-family: var(--serif); font-size: 2rem; font-weight: 500; line-height: 0.8; letter-spacing: 0; font-variant-numeric: lining-nums; color: var(--ivory); }
+
+  /* Botón con esquinas tipo corchete: al pasar el mouse los corchetes se cierran en un marco. */
+  .tk-link { position: relative; display: inline-flex; align-items: center; gap: 0.7rem; min-height: 46px; padding: 0 1.3rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory); white-space: nowrap; transition: color 0.3s var(--ease), background 0.4s var(--ease); }
+  .tk-link::before { content: ''; position: absolute; inset: 0; border: 1px solid var(--gold); pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) 0 0 no-repeat, linear-gradient(#000 0 0) 100% 0 no-repeat, linear-gradient(#000 0 0) 0 100% no-repeat, linear-gradient(#000 0 0) 100% 100% no-repeat; mask: linear-gradient(#000 0 0) 0 0 no-repeat, linear-gradient(#000 0 0) 100% 0 no-repeat, linear-gradient(#000 0 0) 0 100% no-repeat, linear-gradient(#000 0 0) 100% 100% no-repeat;
+    -webkit-mask-size: 11px 11px; mask-size: 11px 11px; transition: -webkit-mask-size 0.5s var(--ease), mask-size 0.5s var(--ease); }
+  .tk-link:hover, .tk-link:focus-visible { color: var(--gold-2); background: rgba(201, 169, 97, 0.07); }
+  .tk-link:hover::before, .tk-link:focus-visible::before { -webkit-mask-size: 51% 51%; mask-size: 51% 51%; }
+  .tk-link :global(.icon) { width: 15px; height: 15px; color: var(--gold-2); transition: translate 0.4s var(--ease); }
+  .tk-link:hover :global(.icon) { translate: 3px 0; }
+  .tk-all { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: -0.6rem; font-size: 0.86rem; color: var(--ivory-2); text-decoration: underline; text-decoration-color: rgba(201, 169, 97, 0.45); text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+  .tk-all:hover { color: var(--ivory); text-decoration-color: var(--gold-2); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Si el ticket asoma en la primera pantalla, entra con el resto del hero. */
+    .tk { animation: tk-in 1s var(--ease) calc(var(--intro-d, 0s) + 1.15s) backwards; }
+    .tk-count::before { animation: tk-pulse 2.4s ease-out 1.6s 3; }
+  }
+  @keyframes tk-in { from { opacity: 0; transform: translateY(26px); } }
+  @keyframes tk-pulse { 0% { box-shadow: 0 0 0 0 rgba(227, 201, 138, 0.5); } 100% { box-shadow: 0 0 0 10px rgba(227, 201, 138, 0); } }
+
+  @media (max-width: 1040px) {
+    .tk { grid-template-columns: minmax(230px, 0.4fr) 1fr; }
+    .tk-stub .eyebrow { gap: 0.6rem; letter-spacing: 0.2em; }
+    .tk-stub .eyebrow::before { width: 20px; }
+    .tk-main { flex-direction: column; align-items: flex-start; justify-content: center; }
+    .tk-side { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+    .tk-all { margin-bottom: 0; }
+  }
+  @media (max-width: 700px) {
+    /* En columna: las muescas pasan a los costados y la línea de corte queda horizontal. */
+    .tk-strip { --tk-over: 1.5rem; }
+    .tk { grid-template-columns: 1fr; }
+    .tk-stub { border-radius: var(--tk-r) var(--tk-r) 0 0; padding: 1.4rem 1.4rem 1.5rem; }
+    .tk-stub::after { inset: 1px 1px 0 1px; }
+    .tk-main { border-radius: 0 0 var(--tk-r) var(--tk-r); padding: 1.5rem 1.4rem 1.4rem; }
+    .tk-main::after { inset: 0 1px 1px 1px; }
+    .tk-stub::before { -webkit-mask: radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000) right / 51% 100% no-repeat; }
+    .tk-stub::after { -webkit-mask: radial-gradient(circle calc(var(--notch) + 1px) at -1px 100%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle calc(var(--notch) + 1px) at calc(100% + 1px) 100%, transparent 97%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle calc(var(--notch) + 1px) at -1px 100%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle calc(var(--notch) + 1px) at calc(100% + 1px) 100%, transparent 97%, #000) right / 51% 100% no-repeat; }
+    .tk-main::before { -webkit-mask: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000) right / 51% 100% no-repeat; }
+    .tk-main::after { -webkit-mask: radial-gradient(circle calc(var(--notch) + 1px) at -1px 0, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle calc(var(--notch) + 1px) at calc(100% + 1px) 0, transparent 97%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle calc(var(--notch) + 1px) at -1px 0, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle calc(var(--notch) + 1px) at calc(100% + 1px) 0, transparent 97%, #000) right / 51% 100% no-repeat; }
+    .tk-perf { left: calc(var(--notch) + 7px); right: calc(var(--notch) + 7px); top: -0.5px; bottom: auto; width: auto; height: 1px; background: repeating-linear-gradient(90deg, rgba(227, 201, 138, 0.55) 0 5px, transparent 5px 11px); }
+    .tk-day { font-size: 4.6rem; }
+    .tk-side { width: 100%; justify-content: space-between; }
+  }
+</style>

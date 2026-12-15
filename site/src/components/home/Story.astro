@@ -1,0 +1,63 @@
+---
+// Adelanto de la historia: el año en que empezó todo, gigante y en filete, un fotograma de archivo y
+// el enlace a la biografía. Los datos (1994, aeropuerto de Brasil, Mendoza, más de 25 años) salen de
+// data/site.ts y data/contenido.ts (TIMELINE).
+import Icons from '../Icons.astro';
+import { SITE } from '../../data/site';
+import { videoById, ytThumb } from '../../data/videos';
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const es = lang !== 'en';
+const archivo = videoById('l6rwdbWg01Y');
+---
+<section class="section story" id={es ? 'historia' : 'about'}>
+  <p class="story-year" aria-hidden="true"><span data-parallax="-14">{SITE.careerStart}</span></p>
+  <div class="container story-grid">
+    <div class="story-head" data-head>
+      <p class="eyebrow">{es ? 'La historia' : 'About'}</p>
+      {es ? <h2>Empezó con una confusión en un aeropuerto. Siguió por <em>más de 25 años</em>.</h2> : <h2>It started with a case of mistaken identity. It went on for <em>more than 25 years</em>.</h2>}
+    </div>
+    <div class="story-body">
+      {es ? (
+        <p class="reveal">En 1994, con 17 años, un grupo de periodistas lo confundió con Luis Miguel en un aeropuerto de Brasil. Volvió a Mendoza decidido a estudiar al artista que todos veían en él. Desde entonces, Luis Rubén Daniele convirtió ese parecido en un oficio: más de 25 años de shows en casinos, salones y televisión, y una regla que repite en cada entrevista: hacerlo con respeto y admiración por el original.</p>
+      ) : (
+        <p class="reveal">In 1994, at 17, a group of journalists at a Brazilian airport mistook him for Luis Miguel. He went back home to Mendoza and set out to study the artist everyone saw in him. More than 25 years later, Luis Rubén Daniele has performed in casinos, ballrooms and on national television across Argentina, and built a reputation for doing it, in his own words, "with respect and admiration for the artist".</p>
+      )}
+      <a class="btn btn--ghost reveal" href="/biografia" hreflang={es ? undefined : 'es'}>{es ? 'Conocé la historia completa' : 'Full biography (Spanish)'} <Icons name="arrow" /></a>
+    </div>
+    <div class="story-still">
+      <div data-parallax="10" data-parallax-rotate="-2">
+        <figure data-reveal="mask">
+          <img src={ytThumb(archivo.id, 'hq3')} alt="" width="480" height="360" loading="lazy" decoding="async" />
+          <figcaption>{es ? archivo.titulo : 'Archive: San Telmo, 2009'}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .story { position: relative; overflow: hidden; }
+  @supports (overflow: clip) { .story { overflow: clip; } }
+  /* El año, gigante y en filete, al fondo. */
+  .story-year { position: absolute; right: -0.03em; top: 50%; z-index: 0; margin: 0; translate: 0 -54%; font-family: var(--serif); font-weight: 500; font-size: clamp(11rem, 33vw, 31rem); line-height: 0.8; letter-spacing: -0.04em; font-variant-numeric: lining-nums; color: var(--bg); paint-order: stroke fill; -webkit-text-stroke: 1.5px rgba(201, 169, 97, 0.2); user-select: none; pointer-events: none; }
+  .story-year span { display: block; }
+  @supports not (-webkit-text-stroke: 1px black) { .story-year { color: rgba(201, 169, 97, 0.06); } }
+  @media (forced-colors: active) { .story-year { display: none; } }
+  .story-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: 'head still' 'body still'; gap: clamp(1.5rem, 3vw, 2.5rem) clamp(2.5rem, 7vw, 7rem); align-items: start; }
+  .story-head { grid-area: head; }
+  .story-head h2 { max-width: 15ch; margin: 0; }
+  .story-body { grid-area: body; max-width: 58ch; }
+  .story-body p { color: var(--ivory-2); margin-bottom: 1.75rem; }
+  .story-still { grid-area: still; align-self: center; justify-self: end; width: min(100%, 320px); rotate: 3deg; }
+  .story-still figure { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: #111; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(243, 237, 226, 0.14); }
+  .story-still img { position: absolute; left: 0; top: -17.5%; width: 100%; height: 135%; max-width: none; object-fit: cover; object-position: 62% 50%; filter: grayscale(1) contrast(1.18) brightness(0.95); }
+  .story-still figure::before { content: ''; position: absolute; inset: 0; z-index: 1; background-image: var(--grain); opacity: 0.3; mix-blend-mode: overlay; }
+  .story-still figure::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 7, 10, 0) 55%, rgba(7, 7, 10, 0.8)); }
+  .story-still figcaption { position: absolute; left: 1rem; right: 1rem; bottom: 0.85rem; z-index: 1; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory-2); }
+  @media (max-width: 900px) {
+    .story-grid { grid-template-columns: 1fr; grid-template-areas: 'head' 'still' 'body'; }
+    .story-still { justify-self: start; width: min(68%, 300px); margin: 0.5rem 0 0.75rem 4%; }
+    .story-year { top: 0; translate: 0 6%; font-size: 46vw; }
+  }
+</style>

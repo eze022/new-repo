@@ -18,16 +18,16 @@ const t = es
       l1: 'El tributo a Luis Miguel', l2a: 'que ', l2em: 'suena y se ve', l3: 'como el original.',
       lead: 'Doble y tributo a Luis Miguel con más de 25 años en escenarios de Argentina. Cena shows con localidades agotadas, eventos corporativos y fiestas privadas.',
       cta: 'Consultar fecha', play: 'Ver el show', playTitle: 'Tributo a Luis Miguel en Trilenium Casino',
-      proof: [['+25', 'años de trayectoria'], ['Sala llena', 'en Trilenium Casino'], ['Visto en', 'Telefe y Revista Para Ti']],
-      proofLabel: 'Credenciales', credit: `Imagen: ${HERO.credit}`, pause: 'Pausar video de fondo', resume: 'Reanudar video de fondo',
+      doors: [['Cena show', '#cena-show'], ['Empresas', '#eventos-corporativos'], ['Fiestas privadas', '#eventos-privados']],
+      doorsLabel: 'Elegí tu tipo de evento', doorsLead: 'Para', credit: `Imagen: ${HERO.credit}`, pause: 'Pausar video de fondo', resume: 'Reanudar video de fondo',
     }
   : {
       eyebrow: 'Luis Rubén Daniele · Buenos Aires',
       l1: 'The Luis Miguel tribute', l2a: 'that ', l2em: 'sounds and looks', l3: 'like the original.',
       lead: 'A Luis Miguel tribute artist with more than 25 years on Argentine stages. Sold-out dinner shows, corporate galas and private celebrations. International bookings considered.',
       cta: 'Check your date', play: 'Watch the show', playTitle: 'Live at Trilenium Casino, Tigre',
-      proof: [['25+', 'years on stage'], ['Sold out', 'Trilenium Casino, 2026'], ['As seen on', 'Telefe TV & Para Ti magazine']],
-      proofLabel: 'Credentials', credit: 'Image: live at Trilenium Casino · TL Producciones', pause: 'Pause background video', resume: 'Resume background video',
+      doors: [['Dinner shows', '#cena-show'], ['Corporate events', '#eventos-corporativos'], ['Private parties', '#eventos-privados']],
+      doorsLabel: 'Choose your kind of event', doorsLead: 'For', credit: 'Image: live at Trilenium Casino · TL Producciones', pause: 'Pause background video', resume: 'Resume background video',
     };
 const note = es ? CTA_NOTE.es : CTA_NOTE.en;
 ---
@@ -70,9 +70,13 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
         </button>
       </div>
       <p class="cta-note hero-in" style="--d:4">{note.map((n) => <span>{n}</span>)}</p>
-      <ul class="proof hero-in" style="--d:6" aria-label={t.proofLabel}>
-        {t.proof.map(([a, b]) => <li><strong>{a}</strong><span>{b}</span></li>)}
-      </ul>
+      {/* Puertas por audiencia: llevan a la oferta de cada tipo de evento (más abajo en la portada). */}
+      <nav class="doors hero-in" style="--d:6" aria-label={t.doorsLabel}>
+        <span class="doors-lead" aria-hidden="true">{t.doorsLead}</span>
+        <ul>
+          {t.doors.map(([label, href]) => <li><a href={href}>{label}<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 1.5v9M2.2 6.8 6 10.5l3.8-3.7" /></svg></a></li>)}
+        </ul>
+      </nav>
     </div>
     <div class="hero-side hero-in" style="--d:5">
       <QuickQuote lang={lang} />
@@ -129,10 +133,14 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
   .play:hover > span:last-child { border-color: var(--gold); }
   .cta-note { margin-top: 1.1rem; }
 
-  .proof { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 1.1rem 2rem; }
-  .proof li { display: flex; flex-direction: column; line-height: 1.2; padding-left: 1rem; border-left: 1px solid var(--line); }
-  .proof strong { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; font-variant-numeric: lining-nums; color: var(--ivory); }
-  .proof span { font-size: 0.9rem; color: var(--ivory-3); margin-top: 0.2rem; }
+  .doors { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.4rem; margin-top: 1.6rem; }
+  .doors-lead { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+  .doors ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+  .doors a { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-family: var(--serif); font-size: 1.4rem; font-weight: 500; line-height: 1.1; color: var(--ivory); }
+  .doors a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(201, 169, 97, 0.35)); transform-origin: 0 50%; transition: transform 0.5s var(--ease); }
+  .doors a svg { color: var(--gold-2); transition: translate 0.4s var(--ease); }
+  .doors a:hover { color: var(--gold-2); }
+  .doors a:hover svg { translate: 0 3px; }
 
   .giant { position: absolute; left: 0; right: 0; bottom: -0.2em; z-index: -1; margin: 0; text-align: center; white-space: nowrap; font-family: var(--serif); font-weight: 500; font-size: 10vw; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; color: #0b0b0f; paint-order: stroke fill; -webkit-text-stroke: 2px rgba(201, 169, 97, 0.26); user-select: none; pointer-events: none; }
   @media (forced-colors: active) { .giant { display: none; } }
@@ -177,7 +185,7 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
     .hero { padding-top: calc(var(--hh) + 1.25rem); }
     .kinetic { font-size: clamp(2.7rem, min(5.6vw, 8.4vh), 5.9rem); }
     .lead { font-size: 1.1rem; margin-bottom: 1.25rem; }
-    .proof { margin-top: 1.25rem; }
+    .doors { margin-top: 0.9rem; }
   }
   @media (max-width: 1040px) {
     /* Composición vertical: la imagen arriba, a la vista, y el texto entra sobre su fundido inferior. */
@@ -202,6 +210,8 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
     .lead { font-size: 1.02rem; margin-bottom: 1.4rem; }
     .hero-cta { gap: 0.4rem 1rem; }
     .hero-cta .btn { width: 100%; }
+    .doors { margin-top: 1.25rem; }
+    .doors a { font-size: 1.28rem; }
   }
 </style>
 

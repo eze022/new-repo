@@ -1,0 +1,79 @@
+---
+// Marquesina de salas y clientes documentados (data/contenido.ts → CLIENTES): nombres en serif, alternando
+// redonda e itálica, entre filetes dorados. Se detiene con el mouse encima, con el foco adentro o con el
+// botón de pausa (WCAG 2.2.2). Con movimiento reducido es una lista quieta y centrada.
+import { CLIENTES } from '../../data/contenido';
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const es = lang !== 'en';
+const t = es
+  ? { label: 'Salas y clientes', lead: ['Escenarios', 'y clientes'], pause: 'Pausar la marquesina', play: 'Reanudar la marquesina' }
+  : { label: 'Venues and clients', lead: ['Venues', '& clients'], pause: 'Pause the marquee', play: 'Resume the marquee' };
+---
+<section class="venues" aria-label={t.label}>
+  <p class="venues-lead" aria-hidden="true">{t.lead.map((l) => <span>{l}</span>)}</p>
+  <div class="vq" data-marquee>
+    <div class="vq-track">
+      <ul>{CLIENTES.map((c) => <li>{c}</li>)}</ul>
+      <ul aria-hidden="true">{CLIENTES.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </div>
+  <button type="button" class="vq-toggle" data-marquee-toggle aria-label={t.pause} data-pause={t.pause} data-play={t.play}>
+    <svg class="i-pause" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" /></svg>
+    <svg class="i-play" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+  </button>
+</section>
+
+<style>
+  .venues { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(1rem, 2.5vw, 2.5rem); margin-top: clamp(2.75rem, 6vw, 5rem); padding: 1.35rem max(1.25rem, (100vw - var(--max)) / 2); border-block: 1px solid var(--line-soft); background: linear-gradient(90deg, rgba(201, 169, 97, 0.05), rgba(201, 169, 97, 0) 30%, rgba(201, 169, 97, 0) 70%, rgba(201, 169, 97, 0.05)), var(--bg-2); }
+  .venues-lead { margin: 0; padding-right: clamp(1rem, 2.5vw, 2.5rem); border-right: 1px solid var(--line); font-size: 0.7rem; font-weight: 600; line-height: 1.5; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+  .venues-lead span { display: block; }
+  .vq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+  .vq-track { display: flex; width: max-content; animation: vq-run 60s linear infinite; }
+  .vq ul { display: flex; align-items: center; flex: none; margin: 0; padding: 0; list-style: none; }
+  .vq li { display: inline-flex; align-items: center; font-family: var(--serif); font-size: clamp(1.35rem, 2.1vw, 1.8rem); font-weight: 500; line-height: 1.3; white-space: nowrap; color: var(--ivory); }
+  .vq li:nth-child(even) { font-style: italic; font-weight: 400; color: var(--gold-2); }
+  /* Separador: rombo dorado entre dos filetes. */
+  .vq li::after { content: ''; flex: none; width: 7px; height: 7px; margin: 0 clamp(1.5rem, 2.6vw, 2.6rem); border: 1px solid var(--gold); transform: rotate(45deg); opacity: 0.8; }
+  @keyframes vq-run { to { transform: translateX(-50%); } }
+  .vq:hover .vq-track, .vq:focus-within .vq-track, .vq.is-paused .vq-track { animation-play-state: paused; }
+
+  .vq-toggle { display: none; width: 44px; height: 44px; place-items: center; border-radius: 50%; border: 1px solid var(--line-soft); background: transparent; color: var(--ivory-2); cursor: pointer; transition: border-color 0.3s var(--ease), color 0.3s var(--ease); }
+  .vq-toggle:hover { border-color: var(--gold); color: var(--gold-2); }
+  .vq-toggle .i-play, .vq-toggle.is-paused .i-pause { display: none; }
+  .vq-toggle.is-paused .i-play { display: block; }
+  @media (prefers-reduced-motion: no-preference) { :global(.js) .vq-toggle { display: grid; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .venues { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .venues-lead { padding: 0; border: 0; }
+    .venues-lead span { display: inline; }
+    .venues-lead span + span::before { content: ' '; }
+    .vq { -webkit-mask-image: none; mask-image: none; }
+    .vq-track { display: block; animation: none; width: auto; }
+    .vq ul { flex-wrap: wrap; justify-content: center; row-gap: 0.4rem; }
+    .vq li { white-space: normal; }
+    .vq ul[aria-hidden] { display: none; }
+    .vq li:last-child::after { display: none; }
+  }
+  @media (max-width: 700px) {
+    .venues { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.75rem; padding-block: 1.1rem 1.2rem; }
+    .venues-lead { grid-column: 1 / -1; padding: 0; border: 0; }
+    .venues-lead span { display: inline; }
+    .venues-lead span + span::before { content: ' '; }
+    .vq-track { animation-duration: 46s; }
+  }
+  @media (max-width: 700px) and (prefers-reduced-motion: reduce) { .venues { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-marquee-toggle]').forEach((btn) => {
+    const box = btn.parentElement?.querySelector<HTMLElement>('[data-marquee]');
+    if (!box) return;
+    btn.addEventListener('click', () => {
+      const paused = box.classList.toggle('is-paused');
+      btn.classList.toggle('is-paused', paused);
+      btn.setAttribute('aria-label', (paused ? btn.dataset.play : btn.dataset.pause) || '');
+    });
+  });
+</script>

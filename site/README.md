@@ -47,6 +47,25 @@ Todo el movimiento es mejora progresiva: sin JavaScript, con `prefers-reduced-mo
 - La apertura "se enciende la sala" (solo portada, primera página de la sesión) y las transiciones entre páginas (View Transitions nativas) son CSS: ver las secciones 11 y 12 de `src/styles/global.css`.
 - Las cifras con `data-count` llevan el número final en el HTML: tiene que salir de `src/data/`, nunca inventarse.
 
+## Portada
+
+`src/pages/index.astro` (y su espejo `src/pages/en/index.astro`) solo ordena componentes de `src/components/home/`:
+
+| Componente | Qué es | De dónde saca los datos |
+|---|---|---|
+| `TicketStrip` | Tarjeta-ticket "Próxima fecha" con cuenta regresiva | `agenda.ts`. El navegador elige la primera fecha vigente con el día de hoy en Argentina; si no queda ninguna muestra "Agenda abierta" |
+| `Venues` | Marquesina de salas y clientes, con botón de pausa | `contenido.ts` → `CLIENTES` |
+| `Figures` | Cifras gigantes con conteo y fotogramas a la deriva | `site.ts` (`yearsClaim`), nota del video de Telefe en `videos.ts`, cantidad de `CLIENTES` |
+| `Manifesto` | "El show": párrafo que se enciende con el scroll | Texto del componente |
+| `Offers` | Tres ofertas con su botón de WhatsApp y dos variantes | `formatos.ts` |
+| `FeaturedVideo` | Video que crece a pantalla completa y tira de registros | `videos.ts`, `site.ts` → `HERO` |
+| `Setlist` | Repertorio horizontal por épocas | `contenido.ts` → `REPERTORIO` |
+| `Voices` | Una opinión gigante por vez, con anterior / siguiente | `contenido.ts` → `TESTIMONIOS` |
+| `HowItWorks` | Tres pasos y "Respuestas directas" | `contenido.ts` → `FAQ` (preguntas elegidas en el componente) |
+| `Story` | Adelanto de la biografía | `site.ts`, `videos.ts` |
+
+La versión en inglés usa las traducciones de `src/data/en.ts`: al cambiar un formato, una opinión o una pregunta en español hay que actualizar ahí su traducción. Las únicas imágenes son miniaturas públicas de YouTube de los videos listados en `videos.ts` (`ytThumb`).
+
 ## Analítica
 
-Los botones de conversión llevan `data-track` (`whatsapp_click`, `form_submit`, `ticket_click`, `ics_download`). Al instalar Plausible o GA4 en `src/layouts/Base.astro`, los eventos se envían automáticamente.
+Los botones de conversión llevan `data-track` (`whatsapp_click`, `form_submit`, `ticket_click`, `ics_download`, `video_open`) y `data-place` con el lugar de la página (por ejemplo `home-cena-show`, `home-pasos`, `home-ticket`). Al instalar Plausible o GA4 en `src/layouts/Base.astro`, los eventos se envían automáticamente.

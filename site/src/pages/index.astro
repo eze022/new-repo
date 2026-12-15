@@ -1,19 +1,21 @@
 ---
+// Portada "Noche de Gala": un solo show de arriba abajo. Cada bloque es un componente de components/home
+// y pide su movimiento con clases y atributos (scripts/motion.ts); la página no escribe JS.
 import Base from '../layouts/Base.astro';
-import Icons from '../components/Icons.astro';
-import VideoEmbed from '../components/VideoEmbed.astro';
 import Hero from '../components/Hero.astro';
-import FormatoCard from '../components/FormatoCard.astro';
 import CtaBand from '../components/CtaBand.astro';
+import TicketStrip from '../components/home/TicketStrip.astro';
+import Venues from '../components/home/Venues.astro';
+import Figures from '../components/home/Figures.astro';
+import Manifesto from '../components/home/Manifesto.astro';
+import Offers from '../components/home/Offers.astro';
+import FeaturedVideo from '../components/home/FeaturedVideo.astro';
+import Setlist from '../components/home/Setlist.astro';
+import Voices from '../components/home/Voices.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import Story from '../components/home/Story.astro';
 import { SITE, HERO } from '../data/site';
-import { FORMATOS } from '../data/formatos';
-import { VIDEOS } from '../data/videos';
-import { proximas, fechaCorta } from '../data/agenda';
-import { TESTIMONIOS, CLIENTES, FAQ, REPERTORIO } from '../data/contenido';
 
-const clips = VIDEOS.filter((v) => !v.destacado).slice(0, 3);
-const agenda = proximas().slice(0, 3);
-const faqHome = FAQ.slice(0, 4);
 const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: `${SITE.name} · ${SITE.tagline}`, url: SITE.url, inLanguage: 'es-AR' };
 ---
 <Base
@@ -25,171 +27,15 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: `${
   preloadImage={HERO.posterWebp}
 >
   <Hero />
-
-  <section class="section--tight marquee-wrap" aria-label="Salas y clientes">
-    <div class="marquee">
-      <div class="marquee-track">
-        <span>{CLIENTES.map((c) => <span>{c}</span>)}</span>
-        <span aria-hidden="true">{CLIENTES.map((c) => <span>{c}</span>)}</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="show">
-    <div class="container show-grid">
-      <div class="reveal">
-        <p class="eyebrow">El show</p>
-        <h2>Una noche con los clásicos del Sol de México, cantados en vivo.</h2>
-        <p class="lead">De "La Incondicional" a "No sé tú": un recorrido por las épocas de Luis Miguel, con la voz, el gesto y la elegancia que llenan salas como Trilenium Casino.</p>
-        <ul class="list-check">
-          <li>Repertorio por épocas: pop de los 80 y 90, Romances y boleros, México.</li>
-          <li>Formatos de 30 a 90 minutos, con entrada sorpresa opcional.</li>
-          <li>Interacción con el público y fotos al cierre.</li>
-        </ul>
-        <div class="btn-row" style="margin-top:1.75rem">
-          <a class="btn btn--ghost" href="/el-show">Conocer el show <Icons name="arrow" /></a>
-        </div>
-      </div>
-      <div class="reveal rep">
-        <p class="eyebrow">Repertorio</p>
-        {REPERTORIO.map((r) => (
-          <div class="rep-row">
-            <h3>{r.epoca}</h3>
-            <p class="muted">{r.temas.join(' · ')}</p>
-          </div>
-        ))}
-        <p class="small muted">Selección publicada. El setlist se arma con el organizador para cada evento.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--alt" id="formatos">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Formatos</p>
-        <h2>Un show para cada tipo de evento.</h2>
-        <p>Cinco formatos probados, con duración y producción adaptadas a la ocasión. Elegí el tuyo y pedí una cotización.</p>
-      </div>
-      <div class="grid grid--5">
-        {FORMATOS.map((f, i) => <FormatoCard formato={f} index={i} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="videos">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Videos</p>
-        <h2>Así se vive el show.</h2>
-      </div>
-      <div class="grid grid-3">
-        {clips.map((v) => (
-          <div class="reveal">
-            <VideoEmbed id={v.id} title={v.titulo} />
-            <h3 class="clip-title">{v.titulo}</h3>
-            <p class="small muted">{v.nota}</p>
-          </div>
-        ))}
-      </div>
-      <div class="btn-row" style="margin-top:2rem">
-        <a class="btn btn--ghost" href="/videos">Ver todos los videos <Icons name="arrow" /></a>
-        <a class="btn btn--ghost" href={SITE.instagram} target="_blank" rel="noopener"><Icons name="instagram" />Seguir en Instagram</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--alt" id="opiniones">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Opiniones</p>
-        <h2>Lo que dicen el público, las salas y los clientes.</h2>
-      </div>
-      <div class="grid grid--5">
-        {TESTIMONIOS.map((t, i) => (
-          <blockquote class="card quote-card reveal">
-            <p class="quote">“{t.cita}”</p>
-            <footer>
-              <strong>{t.autor}</strong>
-              <span class="small muted">{t.contexto}</span>
-              <a class="ver" href={t.url} target="_blank" rel="noopener">Ver publicación ↗</a>
-            </footer>
-          </blockquote>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  {agenda.length > 0 && (
-    <section class="section" id="agenda">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Agenda</p>
-          <h2>Próximas fechas.</h2>
-        </div>
-        <ol class="agenda-list">
-          {agenda.map((f) => (
-            <li class="agenda-item reveal">
-              <time datetime={f.fecha}>{fechaCorta(f.fecha)}{f.hora && <span class="hora"> · {f.hora} h</span>}</time>
-              <div>
-                <h3>{f.titulo}</h3>
-                <p class="muted">{f.lugar} · {f.ciudad} · <span class="tag tag--wine">{f.formato}</span></p>
-              </div>
-              <a class="btn btn--ghost btn--sm" href={f.url} target="_blank" rel="noopener" data-track="ticket_click">{f.urlTexto} <Icons name="arrow" /></a>
-            </li>
-          ))}
-        </ol>
-        <p style="margin-top:1rem"><a class="section-link" href="/agenda">Ver toda la agenda y fechas recientes →</a></p>
-      </div>
-    </section>
-  )}
-
-  <section class="section section--alt" id="historia">
-    <div class="container bio-grid">
-      <div class="reveal">
-        <p class="eyebrow">La historia</p>
-        <h2>Empezó con una confusión en un aeropuerto. Siguió por más de 25 años.</h2>
-      </div>
-      <div class="reveal prose">
-        <p>En 1994, con 17 años, un grupo de periodistas lo confundió con Luis Miguel en un aeropuerto de Brasil. Volvió a Mendoza decidido a estudiar al artista que todos veían en él. Desde entonces, Luis Rubén Daniele convirtió ese parecido en un oficio: más de 25 años de shows en casinos, salones y televisión, y una regla que repite en cada entrevista: hacerlo con respeto y admiración por el original.</p>
-        <a class="btn btn--ghost" href="/biografia">Conocé la historia completa <Icons name="arrow" /></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="container faq-grid">
-      <div class="reveal">
-        <p class="eyebrow">Preguntas frecuentes</p>
-        <h2>Lo que todos preguntan antes de contratar.</h2>
-        <p><a class="section-link" href="/preguntas-frecuentes">Ver todas las preguntas →</a></p>
-      </div>
-      <div class="reveal">
-        {faqHome.map((f) => (
-          <details class="faq">
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
+  <TicketStrip />
+  <Venues />
+  <Figures />
+  <Manifesto />
+  <Offers />
+  <FeaturedVideo />
+  <Setlist />
+  <Voices />
+  <HowItWorks />
+  <Story />
   <CtaBand />
 </Base>
-
-<style>
-  .marquee-wrap { border-block: 1px solid var(--line-soft); background: var(--bg-2); padding-block: 1.25rem; }
-  .show-grid, .bio-grid, .faq-grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1fr 1fr; align-items: center; }
-  .faq-grid { align-items: start; }
-  @media (max-width: 900px) { .show-grid, .bio-grid, .faq-grid { grid-template-columns: 1fr; } }
-  .rep-row { padding: 1rem 0; border-top: 1px solid var(--line-soft); }
-  .rep-row h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
-  .rep-row p { margin: 0; font-size: 0.95rem; }
-  .agenda-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
-  .agenda-item { display: grid; grid-template-columns: 220px 1fr auto; gap: 1.5rem; align-items: center; padding: 1.5rem; background: var(--bg); }
-  .agenda-item time { font-family: var(--serif); font-size: 1.35rem; color: var(--gold-2); }
-  .agenda-item .hora { font-size: 1rem; color: var(--ivory-3); }
-  .agenda-item h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
-  .agenda-item p { margin: 0; }
-  @media (max-width: 760px) { .agenda-item { grid-template-columns: 1fr; gap: 0.75rem; } }
-</style>

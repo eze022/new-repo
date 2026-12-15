@@ -1,0 +1,193 @@
+---
+// Tres ofertas claras (Cena show · Corporativo · Privado), cada una con duración, qué incluye, para quién es,
+// un antecedente con enlace, su página y su propio botón de WhatsApp con mensaje prearmado.
+// Casinos y Teatros y Show con Mariachi quedan como variantes en una fila más callada.
+// Todo sale de data/formatos.ts (y su traducción en data/en.ts).
+import Icons from '../Icons.astro';
+import { FORMATOS } from '../../data/formatos';
+import { FORMATOS_EN } from '../../data/en';
+import { waLink } from '../../data/site';
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const es = lang !== 'en';
+
+const PRINCIPALES = ['cena-show', 'eventos-corporativos', 'eventos-privados'];
+const tr = (slug: string) => { const f = FORMATOS.find((x) => x.slug === slug)!; return es ? f : { ...f, ...FORMATOS_EN[slug], evidencia: f.evidencia.map((e, i) => ({ ...e, texto: FORMATOS_EN[slug].evidencia[i] ?? e.texto })) }; };
+const ofertas = PRINCIPALES.map(tr);
+const variantes = FORMATOS.filter((f) => !PRINCIPALES.includes(f.slug)).map((f) => tr(f.slug));
+
+// Íconos de línea por ítem de "Incluye" (mismo orden que en data/formatos.ts).
+const ICONOS: Record<string, string[]> = {
+  'cena-show': ['mic', 'camera', 'sliders'],
+  'eventos-corporativos': ['clock', 'spark', 'clipboard'],
+  'eventos-privados': ['gift', 'note', 'camera'],
+};
+const PATHS: Record<string, string> = {
+  mic: '<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/>',
+  camera: '<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>',
+  sliders: '<path d="M5 4v5M5 13v7M12 4v2M12 10v10M19 4v9M19 17v3"/><circle cx="5" cy="11" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="15" r="2"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  spark: '<path d="M11 4l1.7 4.8L17.5 10.5l-4.8 1.7L11 17l-1.7-4.8L4.5 10.5l4.8-1.7z"/><path d="M18.5 15.5v4M16.5 17.5h4"/>',
+  clipboard: '<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9.5 5V3.5h5V5M9 11h6M9 15h4"/>',
+  gift: '<rect x="4.5" y="11" width="15" height="9" rx="1"/><path d="M3.5 7.5h17V11h-17zM12 7.5V20M12 7.5c-1.6-3.6-6-3.2-5 0M12 7.5c1.6-3.6 6-3.2 5 0"/>',
+  note: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+};
+
+// Mensajes de WhatsApp completos, uno por formato.
+const MSG: Record<string, [string, string]> = {
+  'cena-show': ['Hola Luis Rubén, quiero consultar por una cena show. ¿Me pasás disponibilidad y cómo cotizás?', 'Hi Luis Rubén, I would like to ask about a dinner show. Could you send me your availability and how you quote?'],
+  'eventos-corporativos': ['Hola Luis Rubén, quiero consultar por el show para un evento corporativo. ¿Me pasás disponibilidad y cómo cotizás?', 'Hi Luis Rubén, I would like to ask about the show for a corporate event. Could you send me your availability and how you quote?'],
+  'eventos-privados': ['Hola Luis Rubén, quiero consultar por el show para una fiesta privada (casamiento, 15 años o cumpleaños). ¿Me pasás disponibilidad y cómo cotizás?', 'Hi Luis Rubén, I would like to ask about the show for a private party (wedding, quinceañera or birthday). Could you send me your availability and how you quote?'],
+};
+const CTA: Record<string, [string, string]> = {
+  'cena-show': ['Consultar cena show', 'Ask about dinner shows'],
+  'eventos-corporativos': ['Consultar para mi empresa', 'Ask for a corporate event'],
+  'eventos-privados': ['Consultar para mi fiesta', 'Ask for a private party'],
+};
+const pick = (pair: [string, string]) => (es ? pair[0] : pair[1]);
+const t = es
+  ? { id: 'formatos', eyebrow: 'Formatos', intro: 'Tres formatos principales y dos variantes, con duración y producción adaptadas a la ocasión. Elegí el tuyo y pedí una cotización.',
+      dur: 'Duración orientativa', inc: 'Incluye', ideal: 'Ideal para', done: 'Ya lo hicimos', more: 'Ver el formato', also: 'También', all: 'Comparar todos los formatos', allHref: '/formatos' }
+  : { id: 'formats', eyebrow: 'Formats', intro: 'Three main formats and two variants, with length and production adapted to the occasion. Choose yours and ask for a quote.',
+      dur: 'Approximate length', inc: 'Includes', ideal: 'Ideal for', done: 'Done before', more: 'Format details (Spanish)', also: 'Also', all: 'All formats (Spanish)', allHref: '/formatos' };
+---
+<section class="section section--alt offers" id={t.id} data-spotlight="80 8">
+  <span class="stage-light" aria-hidden="true"></span>
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{t.eyebrow}</p>
+      {es ? <h2>Tres formas de traer <em>el show</em> a tu evento.</h2> : <h2>Three ways to bring <em>the show</em> to your event.</h2>}
+      <p>{t.intro}</p>
+    </div>
+
+    <div class="offer-grid" data-stagger="0.12">
+      {ofertas.map((f, i) => (
+        <article class="card offer" id={f.slug} aria-labelledby={`of-${f.slug}`}>
+          <header class="offer-top">
+            <span class="offer-n" aria-hidden="true">0{i + 1}</span>
+            <p class="offer-dur"><span class="sr-only">{t.dur}: </span><strong>{f.duracionCorta.replace(/\s*min$/, '')}</strong> min<small aria-hidden="true">{t.dur}</small></p>
+          </header>
+          <h3 id={`of-${f.slug}`}>{f.nombre}</h3>
+          <p class="offer-short">{f.corto}</p>
+
+          <p class="offer-label">{t.inc}</p>
+          <ul class="offer-inc">
+            {f.incluye.map((x, j) => (
+              <li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={PATHS[ICONOS[f.slug][j]] ?? PATHS.spark} /><span>{x}</span></li>
+            ))}
+          </ul>
+
+          <p class="offer-label">{t.ideal}</p>
+          <ul class="offer-for">{f.ideal.map((x) => <><li>{x}</li>{' '}</>)}</ul>
+
+          <a class="offer-done" href={f.evidencia[0].url} target="_blank" rel="noopener"><span class="offer-done-k">{t.done}</span><span class="offer-done-t">{f.evidencia[0].texto} <span aria-hidden="true">↗</span></span></a>
+
+          <footer class="offer-foot">
+            <a class="btn" href={waLink(pick(MSG[f.slug]), `home-${f.slug}`)} target="_blank" rel="noopener" data-track="whatsapp_click" data-place={`home-${f.slug}`}><Icons name="whatsapp" />{pick(CTA[f.slug])}</a>
+            <a class="offer-more" href={`/formatos/${f.slug}`} hreflang={es ? undefined : 'es'}>{t.more}<Icons name="arrow" /></a>
+          </footer>
+        </article>
+      ))}
+    </div>
+
+    <div class="variants">
+      <p class="eyebrow reveal" data-reveal="left">{t.also}</p>
+      <ul data-stagger="0.1">
+        {variantes.map((f) => (
+          <li>
+            <a href={`/formatos/${f.slug}`} hreflang={es ? undefined : 'es'}>
+              <span class="v-name">{f.nombre}</span>
+              <span class="v-text">{f.corto}</span>
+              <span class="v-dur">{f.duracionCorta}</span>
+              <Icons name="arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="variants-all reveal"><a class="section-link" href={t.allHref} hreflang={es ? undefined : 'es'}>{t.all} →</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offers { overflow: hidden; }
+  @supports (overflow: clip) { .offers { overflow: clip; } }
+  .offers .stage-light { --light-size: 720px; --light-a: 0.09; }
+  .offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.5rem); align-items: stretch; }
+  .offer { min-width: 0; display: flex; flex-direction: column; padding: clamp(1.5rem, 2.4vw, 2rem); scroll-margin-top: 3rem; }
+  /* Filete superior que se enciende con la tarjeta. */
+  .offer::before { content: ''; position: absolute; left: clamp(1.5rem, 2.4vw, 2rem); right: clamp(1.5rem, 2.4vw, 2rem); top: -1px; height: 1px; background: linear-gradient(90deg, var(--gold-2), rgba(201, 169, 97, 0)); opacity: 0.75; }
+  .offer:target { border-color: rgba(201, 169, 97, 0.45); }
+  /* Las tres tarjetas comparten renglones: títulos, listas y botones quedan a la misma altura. */
+  @supports (grid-template-rows: subgrid) {
+    @media (min-width: 961px) {
+      .offer { display: grid; grid-template-rows: subgrid; grid-row: span 9; row-gap: 0; }
+      .offer > * { align-self: start; }
+      .offer-short { min-height: 0; }
+      .offer-done { align-self: end; }
+      .offer-foot { align-self: end; }
+    }
+  }
+  .offer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  .offer-n { font-family: var(--serif); font-size: 1rem; font-weight: 500; letter-spacing: 0.14em; font-variant-numeric: lining-nums; color: var(--gold); padding-top: 0.2rem; }
+  .offer-dur { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 0.35rem; margin: 0; text-align: right; font-size: 0.9rem; font-weight: 500; color: var(--ivory-2); }
+  .offer-dur { position: relative; }
+  .offer-dur .sr-only { left: 0; top: 0; }
+  .offer-dur strong { font-family: var(--serif); font-size: clamp(2.1rem, 2.9vw, 2.6rem); font-weight: 500; line-height: 0.9; letter-spacing: -0.01em; font-variant-numeric: lining-nums; color: var(--gold-2); }
+  .offer-dur small { flex-basis: 100%; margin-top: 0.3rem; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ivory-3); }
+  .offer h3 { margin: 0 0 0.6rem; font-size: clamp(1.9rem, 2.8vw, 2.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.018em; }
+  .offer-short { margin: 0; min-height: 4.65em; font-size: 0.98rem; line-height: 1.55; color: var(--ivory-2); }
+  .offer-label { margin: 1.5rem 0 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+  .offer-inc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+  .offer-inc li { display: grid; grid-template-columns: 22px 1fr; gap: 0.8rem; align-items: start; font-size: 0.95rem; line-height: 1.45; color: var(--ivory); }
+  .offer-inc svg { margin-top: 0.05rem; color: var(--gold-2); }
+  .offer-for { list-style: none; margin: 0; padding: 0; font-size: 0.93rem; line-height: 1.5; color: var(--ivory-2); }
+  .offer-for li { display: inline; }
+  /* El punto va pegado al ítem anterior: un renglón nunca empieza con el separador. */
+  .offer-for li:not(:last-child)::after { content: '·'; margin-left: 0.5rem; margin-right: 0.2rem; color: var(--gold); }
+  .offer-done { display: flex; flex-direction: column; justify-content: center; gap: 0.15rem; min-height: 60px; margin: 1.5rem 0 0; padding: 0.8rem 1rem; border-radius: 10px; background: rgba(201, 169, 97, 0.06); border: 1px solid rgba(201, 169, 97, 0.14); font-size: 0.88rem; line-height: 1.45; color: var(--ivory); transition: border-color 0.3s var(--ease), background 0.3s var(--ease); }
+  .offer-done:hover { border-color: rgba(201, 169, 97, 0.45); background: rgba(201, 169, 97, 0.1); color: var(--ivory); }
+  .offer-done-k { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory-3); }
+  .offer-done-t { text-decoration: underline; text-decoration-color: rgba(201, 169, 97, 0.5); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .offer-foot { display: grid; gap: 0.35rem; margin-top: auto; padding-top: 1.6rem; }
+  .offer-foot .btn { width: 100%; white-space: normal; text-align: center; }
+  .offer-more { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; font-size: 0.9rem; font-weight: 500; color: var(--ivory-2); }
+  .offer-more :global(.icon) { width: 15px; height: 15px; color: var(--gold-2); transition: translate 0.4s var(--ease); }
+  .offer-more:hover { color: var(--ivory); }
+  .offer-more:hover :global(.icon) { translate: 3px 0; }
+
+  /* Variantes: fila callada con filetes. */
+  .variants { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .variants .eyebrow { margin-bottom: 0.9rem; }
+  .variants ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-soft); }
+  .variants li { border-bottom: 1px solid var(--line-soft); }
+  .variants li a { display: grid; grid-template-columns: minmax(200px, 0.9fr) minmax(0, 2fr) auto 20px; gap: 0.5rem clamp(1rem, 3vw, 2.5rem); align-items: center; min-height: 72px; padding: 1rem 0.35rem; color: var(--ivory); transition: background 0.4s var(--ease), padding 0.4s var(--ease); }
+  .variants li a:hover { background: linear-gradient(90deg, rgba(201, 169, 97, 0.08), rgba(201, 169, 97, 0)); }
+  .v-name { font-family: var(--serif); font-size: clamp(1.4rem, 2vw, 1.7rem); font-weight: 500; line-height: 1.1; }
+  .v-text { font-size: 0.93rem; line-height: 1.45; color: var(--ivory-2); }
+  .v-dur { font-family: var(--serif); font-size: 1.2rem; font-variant-numeric: lining-nums; color: var(--gold-2); white-space: nowrap; }
+  .variants li :global(.icon) { width: 18px; height: 18px; color: var(--gold-2); transition: translate 0.4s var(--ease); }
+  .variants li a:hover :global(.icon) { translate: 4px 0; }
+  .variants-all { margin: 0.75rem 0 0; }
+
+  @media (max-width: 1180px) { .offer-foot .btn { padding-inline: 1rem; } }
+  @media (max-width: 960px) {
+    .offer-grid { grid-template-columns: minmax(0, 1fr); }
+    .offer-short { min-height: 0; }
+  }
+  /* Tablet: tarjeta ancha, con lo que incluye en tres columnas y el botón a su ancho. */
+  @media (min-width: 641px) and (max-width: 960px) {
+    .offer-inc { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .offer-inc li { grid-template-columns: 1fr; gap: 0.5rem; }
+    .offer-foot { grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem; }
+    .offer-foot .btn { width: auto; }
+    .offer-more { justify-content: flex-start; }
+  }
+  @media (max-width: 760px) {
+    .variants li a { grid-template-columns: 1fr auto; row-gap: 0.3rem; }
+    .v-name { grid-column: 1; }
+    .v-dur { grid-column: 2; grid-row: 1; }
+    .v-text { grid-column: 1 / -1; }
+    .variants li :global(.icon) { display: none; }
+  }
+</style>

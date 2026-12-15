@@ -1,0 +1,120 @@
+---
+// Cifras gigantes con conteo (data-count) y fotogramas del show a la deriva (data-parallax, solo escritorio).
+// Veracidad: cada número sale de src/data. Los años, de SITE.yearsClaim; las reproducciones, de la nota del
+// video de Telefe en videos.ts; las salas, de contar CLIENTES. Si un dato no está, la línea no se dibuja.
+// Los fotogramas son miniaturas públicas de YouTube de videos listados en videos.ts, en blanco y negro.
+import Icons from '../Icons.astro';
+import { SITE } from '../../data/site';
+import { CLIENTES } from '../../data/contenido';
+import { videoById, ytThumb, ytWatch, type YtFrame } from '../../data/videos';
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const es = lang !== 'en';
+
+const anios = SITE.yearsClaim.match(/\d+/)?.[0];
+const telefe = videoById('ZRGOf8AvYNk');
+const vistasEs = telefe.nota.match(/\d{1,3}(?:\.\d{3})+/)?.[0]; // "180.000"
+const vistas = vistasEs && (es ? vistasEs : vistasEs.replace(/\./g, ','));
+
+const t = es
+  ? { title: 'Trayectoria en cifras', credit: 'Fotogramas',
+      years: ['años de escenario', `Desde ${SITE.careerStart}, en casinos, salones y televisión de Argentina.`],
+      views: ['reproducciones', 'Su paso por "Versus", el segmento de Telefe, en YouTube.', 'Ver el segmento'],
+      venues: ['salas y clientes', `Documentados públicamente, de ${CLIENTES[0]} a ${CLIENTES[1]}.`, 'Prensa y opiniones', '/prensa-y-opiniones'] }
+  : { title: 'A career in numbers', credit: 'Stills',
+      years: ['years on stage', `Since ${SITE.careerStart}, in casinos, ballrooms and on television across Argentina.`],
+      views: ['views', 'His appearance on "Versus", the Telefe TV segment, on YouTube.', 'Watch the segment'],
+      venues: ['venues and clients', `Publicly documented, from ${CLIENTES[0]} to ${CLIENTES[1]}.`, 'Press and reviews (Spanish)', '/prensa-y-opiniones'] };
+
+// [video, fotograma, clase, posición del recorte, deriva vertical, giro]
+const stills: [string, YtFrame, string, string, number, number][] = [
+  ['gFSRsleQZos', 'hqdefault', 'still-a', '50% 50%', 34, 2],
+  ['exrNzkIvEc8', 'hq2', 'still-b', '52% 50%', -26, -3],
+  ['M1qSkwZNcvs', 'hq3', 'still-c', '40% 50%', 52, 2],
+];
+const fuentes = [...new Set(stills.map(([id]) => videoById(id).fuente))].join(' · ');
+---
+<section class="figures" data-spotlight="22 34" aria-labelledby="fig-title">
+  <span class="stage-light" aria-hidden="true"></span>
+  <span class="film-grain" aria-hidden="true"></span>
+  <div class="container fig-wrap">
+    <h2 class="eyebrow reveal" data-reveal="left" id="fig-title">{t.title}</h2>
+    <div class="fig-stills" aria-hidden="true">
+      {stills.map(([id, frame, cls, pos, y, r]) => (
+        <div class:list={['still', cls]}>
+          {/* El giro fijo va en la caja de afuera (CSS); GSAP mueve solo la de adentro. */}
+          <div data-parallax={y} data-parallax-rotate={r}>
+            <figure data-reveal="mask"><img src={ytThumb(id, frame)} alt="" width="480" height="360" loading="lazy" decoding="async" style={`object-position:${pos}`} /></figure>
+          </div>
+        </div>
+      ))}
+    </div>
+    <ul class="fig-list">
+      {anios && (
+        <li class="fig reveal">
+          <p class="fig-line"><span class="fig-num">+<span data-count>{anios}</span></span> <span class="fig-word">{t.years[0]}</span></p>
+          <p class="fig-note">{t.years[1]}</p>
+        </li>
+      )}
+      {vistas && (
+        <li class="fig reveal">
+          <p class="fig-line"><span class="fig-num">+<span data-count data-count-duration="2.2">{vistas}</span></span> <span class="fig-word">{t.views[0]}</span></p>
+          <p class="fig-note">{t.views[1]} <a class="fig-link" href={ytWatch(telefe.id)} data-lightbox={telefe.id} data-lightbox-title={telefe.titulo} data-track="video_open" data-place="home-cifras"><Icons name="play" />{t.views[2]}</a></p>
+        </li>
+      )}
+      <li class="fig reveal">
+        <p class="fig-line"><span class="fig-num" data-count>{CLIENTES.length}</span> <span class="fig-word">{t.venues[0]}</span></p>
+        <p class="fig-note">{t.venues[1]} <a class="fig-link" href={t.venues[3]} hreflang={es ? undefined : 'es'}>{t.venues[2]}<Icons name="arrow" /></a></p>
+      </li>
+    </ul>
+    <p class="fig-credit">{t.credit}: {fuentes}</p>
+  </div>
+</section>
+
+<style>
+  .figures { overflow: hidden; padding-block: clamp(4.5rem, 10vw, 8.5rem) clamp(4rem, 8vw, 7rem); }
+  @supports (overflow: clip) { .figures { overflow: clip; } }
+  /* El grano se apaga hacia los bordes: no deja costura con las secciones vecinas. */
+  .figures .film-grain { -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }
+  .fig-wrap { position: relative; }
+  .eyebrow { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  .fig-list { position: relative; list-style: none; margin: 0; padding: 0; }
+  .fig { padding: clamp(1.5rem, 2.7vw, 2.3rem) 0 clamp(1.4rem, 2.4vw, 2rem); border-top: 1px solid var(--line); }
+  .fig:last-child { border-bottom: 1px solid var(--line); }
+  .fig-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.26em; margin: 0; font-family: var(--serif); font-size: clamp(2.9rem, 7.3vw, 7rem); line-height: 0.94; letter-spacing: -0.022em; }
+  .fig-num { font-weight: 500; font-variant-numeric: lining-nums; color: var(--gold-2); white-space: nowrap; }
+  .fig-word { font-style: italic; font-weight: 400; color: var(--ivory); }
+  .fig-note { margin: clamp(0.8rem, 1.4vw, 1.1rem) 0 0; max-width: 60ch; font-size: 0.98rem; line-height: 1.55; color: var(--ivory-2); }
+  /* !important: gana al subrayado genérico de enlaces dentro de párrafos (global.css). */
+  .fig-link { display: flex; width: fit-content; align-items: center; gap: 0.45rem; min-height: 44px; margin-top: 0.1rem; font-weight: 600; color: var(--gold-2); text-decoration: none !important; white-space: nowrap; }
+  .fig-link :global(.icon) { width: 15px; height: 15px; transition: translate 0.4s var(--ease); }
+  .fig-link:hover { color: var(--ivory); }
+  .fig-link:hover :global(.icon) { translate: 3px 0; }
+  .fig-credit { margin: 1.1rem 0 0; font-size: 0.7rem; letter-spacing: 0.06em; color: rgba(243, 237, 226, 0.5); }
+
+  /* Fotogramas: copias en blanco y negro con grano, apenas giradas, sobre la columna derecha. */
+  .fig-stills { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .still { position: absolute; }
+  .still figure { position: relative; margin: 0; overflow: hidden; border-radius: 5px; background: #111; box-shadow: 0 26px 60px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(243, 237, 226, 0.14); }
+  /* Las miniaturas apaisadas traen franjas negras: la imagen se agranda y se recortan. */
+  .still img { position: absolute; left: 0; top: -17.5%; width: 100%; height: 135%; max-width: none; object-fit: cover; filter: grayscale(1) contrast(1.16) brightness(0.92); }
+  .still figure::after { content: ''; position: absolute; inset: 0; background-image: var(--grain); opacity: 0.3; mix-blend-mode: overlay; }
+  .still-a { right: 0; top: 4%; width: clamp(200px, 21vw, 300px); rotate: 3deg; }
+  .still-a figure { aspect-ratio: 16 / 10.5; }
+  .still-b { right: clamp(0px, 2vw, 34px); top: 43%; width: clamp(120px, 12.5vw, 176px); rotate: -5deg; }
+  .still-b figure { aspect-ratio: 3 / 4; }
+  .still-c { right: clamp(130px, 17vw, 250px); bottom: 3%; width: clamp(150px, 15vw, 214px); rotate: 2deg; }
+  .still-c figure { aspect-ratio: 16 / 11; }
+
+  @media (max-width: 1023px) {
+    /* Sin deriva: los tres fotogramas quedan como un pequeño abanico sobre las cifras. */
+    .fig-stills { position: relative; inset: auto; height: clamp(150px, 42vw, 300px); margin: 0 0 clamp(1.75rem, 5vw, 2.75rem); }
+    .still-a { left: 0; right: auto; top: 6%; width: 52%; rotate: -3deg; }
+    .still-b { left: 43%; right: auto; top: 0; width: 26%; rotate: 4deg; z-index: 1; }
+    .still-c { left: auto; right: 0; top: auto; bottom: 0; width: 36%; rotate: -2deg; }
+  }
+  @media (max-width: 640px) {
+    .fig-line { font-size: clamp(2.6rem, 13.2vw, 3.6rem); }
+    .fig-word { flex-basis: 100%; font-size: 0.72em; margin-top: 0.12em; }
+  }
+</style>

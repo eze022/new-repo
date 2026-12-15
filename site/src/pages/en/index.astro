@@ -1,20 +1,19 @@
 ---
+// Portada en inglés: misma estructura que la portada en español, con el contenido traducido (data/en.ts).
 import Base from '../../layouts/Base.astro';
-import Icons from '../../components/Icons.astro';
-import VideoEmbed from '../../components/VideoEmbed.astro';
 import Hero from '../../components/Hero.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { SITE, HERO } from '../../data/site';
-import { VIDEOS } from '../../data/videos';
-import { CLIENTES, REPERTORIO } from '../../data/contenido';
-const clips = VIDEOS.filter((v) => !v.destacado).slice(0, 3);
-const formats = [
-  { name: 'Dinner Show', text: 'The full experience: dinner, live show and dancing. Sold-out nights at Trilenium Casino.', dur: '60–75 min' },
-  { name: 'Corporate Events', text: 'Year-end parties, Women’s Day, conventions and anniversary galas, with an optional surprise entrance.', dur: '45–60 min' },
-  { name: 'Private Events', text: 'Weddings, quinceañeras, birthdays and anniversaries with the romance of Luis Miguel.', dur: '30–60 min' },
-  { name: 'Casinos & Theatres', text: 'Proven box office for programmers. Press material and technical rider on request.', dur: '60–90 min' },
-  { name: 'Show with Mariachi', text: '"Sol de México": live mariachi and the Luis Miguel tribute in one production.', dur: '≈70 min' },
-];
+import TicketStrip from '../../components/home/TicketStrip.astro';
+import Venues from '../../components/home/Venues.astro';
+import Figures from '../../components/home/Figures.astro';
+import Manifesto from '../../components/home/Manifesto.astro';
+import Offers from '../../components/home/Offers.astro';
+import FeaturedVideo from '../../components/home/FeaturedVideo.astro';
+import Setlist from '../../components/home/Setlist.astro';
+import Voices from '../../components/home/Voices.astro';
+import HowItWorks from '../../components/home/HowItWorks.astro';
+import Story from '../../components/home/Story.astro';
+import { HERO } from '../../data/site';
 ---
 <Base
   lang="en"
@@ -25,69 +24,15 @@ const formats = [
   preloadImage={HERO.posterWebp}
 >
   <Hero lang="en" />
-
-  <section class="section--tight marquee-wrap" aria-label="Venues and clients">
-    <div class="marquee"><div class="marquee-track"><span>{CLIENTES.map((c) => <span>{c}</span>)}</span><span aria-hidden="true">{CLIENTES.map((c) => <span>{c}</span>)}</span></div></div>
-  </section>
-
-  <section class="section" id="show">
-    <div class="container show-grid">
-      <div class="reveal">
-        <p class="eyebrow">The show</p>
-        <h2>An evening with the classics of the "Sol de México", sung live.</h2>
-        <p class="lead">From "La Incondicional" to "No sé tú": a journey through every era of Luis Miguel, with the voice, the gestures and the elegance that fill rooms like Trilenium Casino.</p>
-        <ul class="list-check">
-          <li>Repertoire by era: 80s and 90s pop, Romances and boleros, Mexican classics.</li>
-          <li>Sets from 30 to 90 minutes, with an optional surprise entrance.</li>
-          <li>Audience interaction and photos at the end.</li>
-        </ul>
-      </div>
-      <div class="reveal rep">
-        <p class="eyebrow">Repertoire</p>
-        {REPERTORIO.map((r) => (<div class="rep-row"><h3 lang="es">{r.epoca}</h3><p class="muted" lang="es">{r.temas.join(' · ')}</p></div>))}
-        <p class="small muted">Published selection. The final setlist is agreed with the organizer for each event.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--alt" id="formats">
-    <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">Formats</p><h2>A show for every kind of event.</h2></div>
-      <div class="grid grid--5">
-        {formats.map((f, i) => (
-          <div class="card reveal">
-            <span class="tag tag--muted">{f.dur}</span>
-            <h3 style="margin-top:0.9rem">{f.name}</h3>
-            <p class="muted" style="margin:0">{f.text}</p>
-          </div>
-        ))}
-      </div>
-      <p class="small muted" style="margin-top:1.5rem">Full format details are available in Spanish at <a href="/formatos" hreflang="es" lang="es">Formatos</a>. Ask us for an English quote.</p>
-    </div>
-  </section>
-
-  <section class="section" id="videos">
-    <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">Videos</p><h2>Live footage.</h2></div>
-      <div class="grid grid-3">
-        {clips.map((v) => (<div class="reveal"><VideoEmbed id={v.id} title={v.titulo} lang="en" /><h3 class="clip-title" lang="es">{v.titulo}</h3><p class="small muted">{v.fuente}</p></div>))}
-      </div>
-      <div class="btn-row" style="margin-top:2rem"><a class="btn btn--ghost" href={SITE.instagram} target="_blank" rel="noopener"><Icons name="instagram" />Follow on Instagram</a><a class="btn btn--ghost" href={SITE.youtube} target="_blank" rel="noopener"><Icons name="youtube" />YouTube channel</a></div>
-    </div>
-  </section>
-
-  <section class="section section--alt">
-    <div class="container"><div class="prose reveal">
-      <p class="eyebrow">About</p>
-      <h2>It started with a case of mistaken identity.</h2>
-      <p>In 1994, at 17, a group of journalists at a Brazilian airport mistook him for Luis Miguel. He went back home to Mendoza and set out to study the artist everyone saw in him. More than 25 years later, Luis Rubén Daniele has performed in casinos, ballrooms and on national television across Argentina, and built a reputation for doing it, in his own words, "with respect and admiration for the artist".</p>
-    </div></div>
-  </section>
-
+  <TicketStrip lang="en" />
+  <Venues lang="en" />
+  <Figures lang="en" />
+  <Manifesto lang="en" />
+  <Offers lang="en" />
+  <FeaturedVideo lang="en" />
+  <Setlist lang="en" />
+  <Voices lang="en" />
+  <HowItWorks lang="en" />
+  <Story lang="en" />
   <CtaBand lang="en" />
 </Base>
-<style>
-  .marquee-wrap { border-block: 1px solid var(--line-soft); background: var(--bg-2); padding-block: 1.25rem; }
-  .show-grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1fr 1fr; align-items: center; }
-  @media (max-width: 900px) { .show-grid { grid-template-columns: 1fr; } }
-</style>
