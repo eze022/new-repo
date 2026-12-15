@@ -18,7 +18,7 @@ const t = es
       lead: 'Doble y tributo a Luis Miguel con más de 25 años en escenarios de Argentina. Cena shows con localidades agotadas, eventos corporativos y fiestas privadas.',
       cta: 'Consultar fecha', play: 'Ver el show', playTitle: 'Tributo a Luis Miguel en Trilenium Casino',
       proof: [['+25', 'años de trayectoria'], ['Sala llena', 'en Trilenium Casino'], ['Visto en', 'Telefe y Revista Para Ti']],
-      proofLabel: 'Credenciales', credit: `Imagen: ${HERO.credit}`, pause: 'Pausar animación de fondo', resume: 'Reanudar animación de fondo',
+      proofLabel: 'Credenciales', credit: `Imagen: ${HERO.credit}`, pause: 'Pausar video de fondo', resume: 'Reanudar video de fondo',
     }
   : {
       eyebrow: 'Luis Rubén Daniele · Buenos Aires',
@@ -26,7 +26,7 @@ const t = es
       lead: 'A Luis Miguel tribute artist with more than 25 years on Argentine stages. Sold-out dinner shows, corporate galas and private celebrations. International bookings considered.',
       cta: 'Check your date', play: 'Watch the show', playTitle: 'Live at Trilenium Casino, Tigre',
       proof: [['25+', 'years on stage'], ['Sold out', 'Trilenium Casino, 2026'], ['As seen on', 'Telefe TV & Para Ti magazine']],
-      proofLabel: 'Credentials', credit: 'Image: live at Trilenium Casino · TL Producciones', pause: 'Pause background animation', resume: 'Resume background animation',
+      proofLabel: 'Credentials', credit: 'Image: live at Trilenium Casino · TL Producciones', pause: 'Pause background video', resume: 'Resume background video',
     };
 const note = es ? CTA_NOTE.es : CTA_NOTE.en;
 ---
@@ -84,10 +84,12 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
 
   <p class="giant" aria-hidden="true">Luis Rubén Daniele</p>
   <p class="credit">{t.credit}</p>
-  <button type="button" class="bg-toggle" data-hero-toggle data-pause={t.pause} data-resume={t.resume} aria-label={t.pause}>
-    <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
-    <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
-  </button>
+  {hasVideo && (
+    <button type="button" class="bg-toggle" data-hero-toggle data-pause={t.pause} data-resume={t.resume} aria-label={t.pause}>
+      <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+      <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+    </button>
+  )}
 </section>
 <VideoLightbox lang={lang} />
 
@@ -135,7 +137,7 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
   @media (forced-colors: active) { .giant { display: none; } }
   @supports not (-webkit-text-stroke: 1px black) { .giant { color: rgba(201, 169, 97, 0.1); } }
   .credit { position: absolute; right: 1.25rem; bottom: 0.9rem; margin: 0; font-size: 0.7rem; letter-spacing: 0.06em; color: rgba(243, 237, 226, 0.55); }
-  /* Pausa del movimiento de fondo (WCAG 2.2.2). Solo con JS y si hay movimiento. */
+  /* Pausa del fondo: el botón aparece cuando haya un loop de video propio (WCAG 2.2.2). Solo con JS. */
   .bg-toggle { display: none; position: absolute; right: 1.25rem; bottom: calc(8.4vw + 2.7rem); width: 44px; height: 44px; place-items: center; border-radius: 50%; border: 1px solid rgba(243, 237, 226, 0.22); background: rgba(11, 11, 15, 0.45); color: var(--ivory-2); cursor: pointer; transition: border-color 0.3s, color 0.3s; }
   .bg-toggle:hover { border-color: var(--gold); color: var(--gold-2); }
   .bg-toggle .i-play, .hero.is-paused .bg-toggle .i-pause { display: none; }
@@ -154,7 +156,7 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
     .beam-1 { animation: sway-a 13s ease-in-out infinite alternate; }
     .beam-2 { animation: sway-b 17s ease-in-out infinite alternate; }
     .giant { animation: giant-in 2s var(--ease) 0.3s backwards; }
-    .play-ring::after { animation: ring 2.8s ease-out 2s infinite; }
+    .play-ring::after { animation: ring 2.8s ease-out 2s 3; }
     @supports ((-webkit-background-clip: text) or (background-clip: text)) {
       .kinetic em { background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold-2) 38%, #fff7df 50%, var(--gold-2) 62%, var(--gold-2) 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: sweep 2.4s ease-out 1.3s both; }
     }
@@ -222,7 +224,7 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
   const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
   const allow = Boolean(video) && !calm && !conn?.saveData && window.matchMedia('(min-width: 768px)').matches;
   if (video && allow) video.play().catch(() => {});
-  // Fuera de pantalla no se anima nada (batería y GPU). El botón permite pausar el fondo a mano.
+  // Fuera de pantalla no se anima nada (batería y GPU). Con video propio, el botón permite pausar el fondo a mano.
   if (hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => {
       hero.classList.toggle('is-idle', !e.isIntersecting);
