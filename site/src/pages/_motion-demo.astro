@@ -93,9 +93,22 @@ const clips = VIDEOS.slice(0, 3);
     </div>
   </section>
 
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">data-draw</p><h2>Trazo que se dibuja.</h2></div>
+      <ol class="draw" data-draw>{temas.slice(0, 6).map((t) => <li><span class="draw-dot" data-draw-step aria-hidden="true"></span>{t}</li>)}</ol>
+    </div>
+  </section>
+
   <CtaBand />
 </Base>
 <style>
+  .draw { position: relative; list-style: none; margin: 0; padding: 0 0 0 2.5rem; }
+  .draw::after { content: ''; position: absolute; left: 0.5rem; top: 0; bottom: 0; width: 1px; background: var(--gold-2); transform-origin: 50% 0; }
+  .draw.is-drawing::after { transform: scaleY(var(--p, 0)); }
+  .draw li { position: relative; padding: 1.5rem 0; font-family: var(--serif); font-size: 2rem; }
+  .draw-dot { position: absolute; left: calc(-2rem - 5px); top: 2.2rem; width: 11px; height: 11px; border-radius: 50%; background: var(--gold-2); transition: opacity 0.4s; }
+  .draw.is-drawing .draw-dot:not(.is-lit) { opacity: 0.25; }
   .nums { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
   .nums li { display: flex; flex-direction: column; border-top: 1px solid var(--line); padding-top: 1rem; }
   .nums strong { font-family: var(--serif); font-weight: 500; font-size: clamp(3.5rem, 8vw, 7rem); line-height: 1; color: var(--gold-2); }

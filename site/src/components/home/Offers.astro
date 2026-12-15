@@ -4,7 +4,8 @@
 // Casinos y Teatros y Show con Mariachi quedan como variantes en una fila más callada.
 // Todo sale de data/formatos.ts (y su traducción en data/en.ts).
 import Icons from '../Icons.astro';
-import { FORMATOS } from '../../data/formatos';
+import LineIcon, { type LineIconName } from '../LineIcon.astro';
+import { FORMATOS, FORMATO_ICONOS } from '../../data/formatos';
 import { FORMATOS_EN } from '../../data/en';
 import { waLink } from '../../data/site';
 interface Props { lang?: 'es' | 'en' }
@@ -15,23 +16,6 @@ const PRINCIPALES = ['cena-show', 'eventos-corporativos', 'eventos-privados'];
 const tr = (slug: string) => { const f = FORMATOS.find((x) => x.slug === slug)!; return es ? f : { ...f, ...FORMATOS_EN[slug], evidencia: f.evidencia.map((e, i) => ({ ...e, texto: FORMATOS_EN[slug].evidencia[i] ?? e.texto })) }; };
 const ofertas = PRINCIPALES.map(tr);
 const variantes = FORMATOS.filter((f) => !PRINCIPALES.includes(f.slug)).map((f) => tr(f.slug));
-
-// Íconos de línea por ítem de "Incluye" (mismo orden que en data/formatos.ts).
-const ICONOS: Record<string, string[]> = {
-  'cena-show': ['mic', 'camera', 'sliders'],
-  'eventos-corporativos': ['clock', 'spark', 'clipboard'],
-  'eventos-privados': ['gift', 'note', 'camera'],
-};
-const PATHS: Record<string, string> = {
-  mic: '<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/>',
-  camera: '<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>',
-  sliders: '<path d="M5 4v5M5 13v7M12 4v2M12 10v10M19 4v9M19 17v3"/><circle cx="5" cy="11" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="15" r="2"/>',
-  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
-  spark: '<path d="M11 4l1.7 4.8L17.5 10.5l-4.8 1.7L11 17l-1.7-4.8L4.5 10.5l4.8-1.7z"/><path d="M18.5 15.5v4M16.5 17.5h4"/>',
-  clipboard: '<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9.5 5V3.5h5V5M9 11h6M9 15h4"/>',
-  gift: '<rect x="4.5" y="11" width="15" height="9" rx="1"/><path d="M3.5 7.5h17V11h-17zM12 7.5V20M12 7.5c-1.6-3.6-6-3.2-5 0M12 7.5c1.6-3.6 6-3.2 5 0"/>',
-  note: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
-};
 
 // Mensajes de WhatsApp completos, uno por formato.
 const MSG: Record<string, [string, string]> = {
@@ -73,7 +57,7 @@ const t = es
           <p class="offer-label">{t.inc}</p>
           <ul class="offer-inc">
             {f.incluye.map((x, j) => (
-              <li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={PATHS[ICONOS[f.slug][j]] ?? PATHS.spark} /><span>{x}</span></li>
+              <li><LineIcon name={(FORMATO_ICONOS[f.slug]?.[j] ?? 'spark') as LineIconName} /><span>{x}</span></li>
             ))}
           </ul>
 
@@ -140,7 +124,7 @@ const t = es
   .offer-label { margin: 1.5rem 0 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
   .offer-inc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
   .offer-inc li { display: grid; grid-template-columns: 22px 1fr; gap: 0.8rem; align-items: start; font-size: 0.95rem; line-height: 1.45; color: var(--ivory); }
-  .offer-inc svg { margin-top: 0.05rem; color: var(--gold-2); }
+  .offer-inc :global(.line-icon) { margin-top: 0.05rem; color: var(--gold-2); }
   .offer-for { list-style: none; margin: 0; padding: 0; font-size: 0.93rem; line-height: 1.5; color: var(--ivory-2); }
   .offer-for li { display: inline; }
   /* El punto va pegado al ítem anterior: un renglón nunca empieza con el separador. */

@@ -1,9 +1,14 @@
 ---
+// Biografía: el año en que empezó todo gigante en el hero, el relato con la entrevista al costado, la frase
+// del artista a toda pantalla y la trayectoria como una línea de tiempo que se dibuja en dorado con el scroll
+// (data-draw, scripts/motion.ts). Los datos salen de data/contenido.ts (TIMELINE) y data/site.ts.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import VideoEmbed from '../components/VideoEmbed.astro';
+import Still from '../components/Still.astro';
+import VideoClip from '../components/VideoClip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { TIMELINE } from '../data/contenido';
+import { SITE } from '../data/site';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -14,34 +19,58 @@ const jsonLd = {
   url: 'https://luisrubendaniele.com/biografia',
   sameAs: ['https://www.instagram.com/dobletributoaluismiguel/', 'https://www.youtube.com/@luisrubendaniele9442'],
 };
+const esAnio = (s: string) => /^\d{4}$/.test(s);
 ---
 <Base
   title="Biografía · Luis Rubén Daniele, doble de Luis Miguel"
   description="La historia de Luis Rubén Daniele: de una confusión en un aeropuerto de Brasil en 1994 a más de 25 años de shows como tributo a Luis Miguel en Argentina."
   jsonLd={jsonLd}
 >
-  <PageHero eyebrow="Biografía" titulo="Empezó con una confusión. Siguió por más de 25 años." />
-  <section class="section">
-    <div class="container two">
-      <div class="prose reveal">
-        <p class="lead">Luis Rubén Daniele nació en Mendoza, en La Carrodilla, Luján de Cuyo. Tenía 17 años cuando, en un aeropuerto de Brasil, un grupo de periodistas lo rodeó convencido de que era Luis Miguel.</p>
-        <p>Volvió a su provincia con una idea fija: estudiar al artista que todos veían en él. La voz, los gestos, el repertorio. Al poco tiempo estaba arriba de un escenario y, hacia fines de los noventa, ya vivía de los shows en Buenos Aires con una productora propia.</p>
-        <p>Desde entonces pasó por casinos, teatros, salones y televisión. Telefe lo convocó para el segmento "Versus"; Revista Para Ti le dedicó una nota por sus 28 años de carrera; en Mendoza lo reciben como "el Luis Miguel mendocino".</p>
-        <blockquote class="pull">“Lo hago con un respeto y una admiración al artista.”<cite>Luis Rubén Daniele, Revista Para Ti, 2023</cite></blockquote>
-        <p>Esa frase resume su manera de entender el oficio. No se trata de reemplazar a nadie, sino de celebrar una música que varias generaciones llevan en la memoria, con el rigor de quien lleva más de 25 años perfeccionando cada detalle.</p>
+  <PageHero eyebrow="Biografía" titulo="Empezó con una confusión. Siguió por más de 25 años." em="más de 25 años." palabra={String(SITE.careerStart)}>
+    <Still slot="media" id="l6rwdbWg01Y" frame="hq1" ratio="4 / 5" pos="58% 50%" tilt={3} parallax={-8} reveal={false} eager caption="Archivo: San Telmo, 2009" />
+  </PageHero>
+
+  <section class="section relato">
+    <div class="container split">
+      <div class="prose relato-text">
+        <p class="relato-lead reveal">Luis Rubén Daniele nació en Mendoza, en La Carrodilla, Luján de Cuyo. Tenía 17 años cuando, en un aeropuerto de Brasil, un grupo de periodistas lo rodeó convencido de que era Luis Miguel.</p>
+        <p class="reveal">Volvió a su provincia con una idea fija: estudiar al artista que todos veían en él. La voz, los gestos, el repertorio. Al poco tiempo estaba arriba de un escenario y, hacia fines de los noventa, ya vivía de los shows en Buenos Aires con una productora propia.</p>
+        <p class="reveal">Desde entonces pasó por casinos, teatros, salones y televisión. Telefe lo convocó para el segmento "Versus"; Revista Para Ti le dedicó una nota por sus 28 años de carrera; en Mendoza lo reciben como "el Luis Miguel mendocino".</p>
       </div>
-      <div class="reveal sticky-aside">
-        <VideoEmbed id="9NGrBA81yII" title="Entrevista en Pará Todo TV (Mendoza, 2023)" eager />
-        <p class="video-caption">Pará Todo TV, Mendoza · agosto 2023</p>
-      </div>
+      <aside class="sticky-aside relato-video">
+        <p class="eyebrow reveal" data-reveal="left">La entrevista</p>
+        <div data-reveal="mask"><VideoClip id="9NGrBA81yII" size="lg" place="biografia" nota="Pará Todo TV, Mendoza · agosto 2023" eager /></div>
+      </aside>
     </div>
   </section>
-  <section class="section section--alt">
+
+  <section class="frase" data-spotlight="50 44" aria-label="En sus palabras">
+    <span class="stage-light" aria-hidden="true"></span>
+    <span class="film-grain" aria-hidden="true"></span>
+    <span class="frase-mark" aria-hidden="true">“</span>
     <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">Trayectoria</p><h2>Tres décadas en fechas.</h2></div>
-      <ol class="timeline">
+      <figure class="frase-fig">
+        <blockquote><p class="display" data-split>“Lo hago con un respeto y una admiración al artista.”</p></blockquote>
+        <figcaption class="reveal"><strong>Luis Rubén Daniele</strong><span>Revista Para Ti, 2023</span></figcaption>
+      </figure>
+      <p class="frase-after reveal">Esa frase resume su manera de entender el oficio. No se trata de reemplazar a nadie, sino de celebrar una música que varias generaciones llevan en la memoria, con el rigor de quien lleva más de 25 años perfeccionando cada detalle.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt tl-sec" aria-labelledby="tl-title">
+    <div class="container split split--aside">
+      <div class="section-head sticky-aside tl-head">
+        <p class="eyebrow">Trayectoria</p>
+        <h2 id="tl-title">Tres décadas <em>en fechas</em>.</h2>
+        <p>De {TIMELINE[0].anio} a {TIMELINE[TIMELINE.length - 1].anio}, hito por hito.</p>
+      </div>
+      <ol class="timeline" data-draw>
         {TIMELINE.map((t) => (
-          <li class="reveal"><span class="year">{t.anio}</span><p>{t.texto}</p></li>
+          <li>
+            <span class="tl-dot" data-draw-step aria-hidden="true"></span>
+            <span class:list={['tl-year', { texto: !esAnio(t.anio) }]}>{t.anio}</span>
+            <p>{t.texto}</p>
+          </li>
         ))}
       </ol>
     </div>
@@ -49,15 +78,51 @@ const jsonLd = {
   <CtaBand />
 </Base>
 <style>
-  .two { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1.1fr 1fr; align-items: start; }
-  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
-  .pull { margin: 2rem 0; padding: 1.5rem 0 1.5rem 1.5rem; border-left: 2px solid var(--gold); font-family: var(--serif); font-size: 1.7rem; line-height: 1.25; color: var(--ivory); }
-  .pull cite { display: block; font-family: var(--sans); font-style: normal; font-size: 0.85rem; color: var(--ivory-3); margin-top: 0.75rem; }
-  .timeline { list-style: none; padding: 0; margin: 0; position: relative; display: grid; gap: 0; }
-  .timeline::before { content: ''; position: absolute; left: 110px; top: 0; bottom: 0; width: 1px; background: var(--line); }
-  .timeline li { display: grid; grid-template-columns: 90px 1fr; gap: 3rem; padding: 1.25rem 0; position: relative; }
-  .timeline li::before { content: ''; position: absolute; left: 105px; top: 1.95rem; width: 11px; height: 11px; background: var(--bg); border: 1px solid var(--gold); transform: rotate(45deg); }
-  .year { font-family: var(--serif); font-size: 1.4rem; color: var(--gold-2); text-align: right; }
-  .timeline p { margin: 0; color: var(--ivory-2); max-width: 70ch; }
-  @media (max-width: 640px) { .timeline::before { left: 8px; } .timeline li { grid-template-columns: 1fr; gap: 0.25rem; padding-left: 2rem; } .timeline li::before { left: 3px; } .year { text-align: left; } }
+  /* Relato */
+  .relato-text { max-width: 62ch; }
+  .relato-lead { font-family: var(--serif); font-size: clamp(1.6rem, 2.7vw, 2.3rem); font-weight: 400; line-height: 1.2; letter-spacing: -0.012em; color: var(--ivory); margin-bottom: 1.4em; text-wrap: pretty; }
+  .relato-text p:not(.relato-lead) { font-size: 1.08rem; line-height: 1.75; }
+  .relato-video .eyebrow { margin-bottom: 1.25rem; }
+
+  /* La frase */
+  .frase { overflow: hidden; padding-block: clamp(5rem, 11vw, 9.5rem); background: radial-gradient(ellipse 60% 55% at 50% 100%, rgba(107, 31, 42, 0.32), rgba(107, 31, 42, 0) 70%), var(--bg-deep); box-shadow: inset 0 1px 0 var(--line-soft); text-align: center; }
+  @supports (overflow: clip) { .frase { overflow: clip; } }
+  .frase .stage-light { --light-size: 700px; --light-a: 0.11; --mx: 50%; --my: 44%; }
+  .frase .film-grain { -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }
+  .frase-mark { position: absolute; left: 50%; top: clamp(0.5rem, 3vw, 2.5rem); z-index: -1; translate: -50% 0; font-family: var(--serif); font-size: clamp(16rem, 34vw, 30rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(201, 169, 97, 0.16); user-select: none; pointer-events: none; }
+  @supports not (-webkit-text-stroke: 1px black) { .frase-mark { color: rgba(201, 169, 97, 0.06); } }
+  .frase-fig { margin: 0; display: flex; flex-direction: column; align-items: center; }
+  .frase blockquote { margin: 0; }
+  .frase .display { margin: 0; max-width: 15ch; font-size: clamp(2.5rem, 6.6vw, 6rem); line-height: 1.02; color: var(--gold-2); }
+  .frase figcaption { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; margin-top: clamp(1.75rem, 3.4vw, 2.75rem); }
+  .frase figcaption::before { content: ''; width: 44px; height: 1px; margin-bottom: 1rem; background: var(--gold); }
+  .frase figcaption strong { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory); }
+  .frase figcaption span { font-size: 0.92rem; color: var(--ivory-2); }
+  .frase-after { max-width: 58ch; margin: clamp(2.25rem, 4.5vw, 3.5rem) auto 0; font-size: 1.08rem; line-height: 1.75; color: var(--ivory-2); text-wrap: pretty; }
+
+  /* Línea de tiempo: el filete dorado se dibuja con el scroll y cada hito se enciende cuando lo alcanza.
+     Sin .is-drawing (sin JS o con movimiento reducido) la línea está completa y todo encendido. */
+  .tl-head h2 { margin-bottom: 0.4em; }
+  .timeline { --tl-x: 0.5rem; position: relative; list-style: none; margin: 0; padding: 0; }
+  .timeline::before, .timeline::after { content: ''; position: absolute; left: var(--tl-x); top: 0; bottom: 0; width: 1px; }
+  .timeline::before { background: var(--line-soft); }
+  .timeline::after { background: linear-gradient(180deg, var(--gold), var(--gold-2)); transform-origin: 50% 0; box-shadow: 0 0 12px rgba(227, 201, 138, 0.35); }
+  .timeline:global(.is-drawing)::after { transform: scaleY(var(--p, 0)); }
+  .timeline li { position: relative; display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr); gap: 0.4rem clamp(1.25rem, 3vw, 2.75rem); align-items: baseline; padding: clamp(1.1rem, 2.2vw, 1.7rem) 0 clamp(1.1rem, 2.2vw, 1.7rem) clamp(2.25rem, 4vw, 3.5rem); }
+  /* Rombo del hito. */
+  .tl-dot { position: absolute; left: calc(var(--tl-x) - 5px); top: calc(clamp(1.1rem, 2.2vw, 1.7rem) + 0.85rem); width: 11px; height: 11px; rotate: 45deg; background: var(--gold-2); border: 1px solid var(--gold-2); box-shadow: 0 0 0 5px rgba(227, 201, 138, 0.12); transition: background 0.5s var(--ease), border-color 0.5s var(--ease), box-shadow 0.5s var(--ease), scale 0.5s var(--ease); }
+  .tl-year { font-family: var(--serif); font-size: clamp(2.4rem, 4.4vw, 3.6rem); font-weight: 500; line-height: 0.9; letter-spacing: -0.025em; font-variant-numeric: lining-nums; color: var(--gold-2); transition: opacity 0.6s var(--ease); }
+  .tl-year.texto { font-size: clamp(1.45rem, 2.3vw, 1.85rem); font-style: italic; font-weight: 400; line-height: 1.05; letter-spacing: -0.008em; }
+  .timeline p { margin: 0; max-width: 52ch; color: var(--ivory-2); }
+  .timeline:global(.is-drawing) .tl-dot:not(:global(.is-lit)) { background: var(--bg-2); border-color: rgba(201, 169, 97, 0.55); box-shadow: 0 0 0 0 rgba(227, 201, 138, 0); scale: 0.82; }
+  .timeline:global(.is-drawing) .tl-dot:not(:global(.is-lit)) ~ .tl-year { opacity: 0.45; }
+
+  @media (max-width: 900px) {
+    .relato-video, .tl-head { position: static; }
+    .relato-video { max-width: 560px; }
+  }
+  @media (max-width: 640px) {
+    .timeline li { grid-template-columns: minmax(0, 1fr); padding-left: 2.25rem; }
+    .tl-dot { top: calc(clamp(1.1rem, 2.2vw, 1.7rem) + 0.7rem); }
+  }
 </style>

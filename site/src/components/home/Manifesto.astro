@@ -22,7 +22,7 @@ const t = es
       <p class="manifesto man-text" data-scrub-text data-scrub-from="0.45" data-start="top 84%" data-end="bottom 60%">An evening with the classics of the Sol de México, <em>sung live</em>. From <em lang="es">La Incondicional</em> to <em lang="es">No sé tú</em>: a journey through every era of Luis Miguel, with the voice, the gestures and the elegance that fill rooms like Trilenium Casino.</p>
     )}
     <div class="man-foot">
-      <ul class="man-facts" data-stagger="0.1">
+      <ul class="facts man-facts" data-stagger="0.1">
         {t.facts.map(([a, b]) => <li><strong>{a}</strong><span>{b}</span></li>)}
       </ul>
       {t.link && <a class="btn btn--ghost reveal" href={t.href}>{t.link} <Icons name="arrow" /></a>}
@@ -37,18 +37,11 @@ const t = es
   .man-text { margin: 0; max-width: 21.5em; font-size: clamp(1.85rem, 4.1vw, 3.75rem); font-weight: 400; line-height: 1.12; letter-spacing: -0.016em; }
   .man-text :global(em) { font-style: italic; color: var(--gold-2); }
   .man-foot { grid-column: 2; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.75rem 2.5rem; margin-top: clamp(2.5rem, 5vw, 4.25rem); }
-  .man-facts { flex: 1 1 560px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 2.5vw, 2.25rem); }
-  .man-facts li { display: flex; flex-direction: column; gap: 0.4rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-  .man-facts strong { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; line-height: 1.1; color: var(--ivory); }
-  .man-facts span { font-size: 0.93rem; line-height: 1.5; color: var(--ivory-2); }
+  .man-facts { flex: 1 1 560px; }
   @media (max-width: 900px) {
     .man-grid { grid-template-columns: 1fr; }
     .eyebrow { margin: 0 0 1.25rem; }
     .man-foot { grid-column: 1; }
   }
-  @media (max-width: 640px) {
-    .man-facts { grid-template-columns: 1fr; gap: 0; flex-basis: 100%; }
-    .man-facts li { padding: 0.95rem 0; }
-    .man-facts li:last-child { border-bottom: 1px solid var(--line); }
-  }
+  @media (max-width: 640px) { .man-facts { flex-basis: 100%; } }
 </style>

@@ -5,12 +5,16 @@
 // en línea (sin dependencias) elige, con la fecha de hoy en Argentina, la primera que sigue vigente y calcula
 // "Faltan N días". Si ya no queda ninguna, muestra "Agenda abierta" con el CTA dorado.
 // Sin JS se ve la primera fecha del build, sin cuenta regresiva.
+//   <TicketStrip />              portada: solo la próxima fecha
+//   <TicketStrip mode="all" />   agenda: todas las fechas vigentes, cada una con su cuenta regresiva y su .ics
 import Icons from '../Icons.astro';
 import { proximas } from '../../data/agenda';
 import { FORMATO_AGENDA_EN } from '../../data/en';
-import { waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../../data/site';
-interface Props { lang?: 'es' | 'en' }
-const { lang = 'es' } = Astro.props;
+import { SITE, waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../../data/site';
+interface Props { lang?: 'es' | 'en'; mode?: 'next' | 'all' }
+const { lang = 'es', mode = 'next' } = Astro.props;
+const todas = mode === 'all';
+const place = todas ? 'agenda' : 'home-ticket';
 const es = lang !== 'en';
 const fechas = proximas();
 const MESES = es ? ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -23,23 +27,23 @@ const partes = (iso: string) => {
 // Ciudad en dos tonos: lo que sigue a la primera coma va en itálica dorada.
 const ciudad = (c: string) => { const i = c.indexOf(','); return i < 0 ? [c, ''] : [c.slice(0, i + 1), c.slice(i + 1).trim()]; };
 const t = es
-  ? { label: 'Próxima fecha', next: 'Próxima fecha', all: 'Toda la agenda', agenda: '/agenda', hora: 'h',
+  ? { label: todas ? 'Próximas presentaciones' : 'Próxima fecha', next: 'Próxima fecha', also: 'En agenda', sold: 'Agotado', cal: 'Agregar al calendario', all: 'Toda la agenda', agenda: '/agenda', hora: 'h',
       openEyebrow: 'Agenda', openBig: 'Abierta', openTitle: 'Consultá tu fecha.', openText: 'Para eventos privados y corporativos, consultá disponibilidad directamente.', cta: 'Consultar fecha', past: 'Ver fechas recientes',
       words: { many: ['Faltan', 'días'], tomorrow: 'Es mañana', today: 'Es hoy' } }
-  : { label: 'Next date', next: 'Next date', all: 'Full schedule (Spanish)', agenda: '/agenda', hora: 'h',
+  : { label: todas ? 'Upcoming dates' : 'Next date', next: 'Next date', also: 'Scheduled', sold: 'Sold out', cal: 'Add to calendar', all: 'Full schedule (Spanish)', agenda: '/agenda', hora: 'h',
       openEyebrow: 'Schedule', openBig: 'Open', openTitle: 'Ask about your date.', openText: 'For private and corporate events, check availability directly.', cta: 'Check your date', past: 'Recent dates (Spanish)',
       words: { many: ['In', 'days'], tomorrow: 'Tomorrow', today: 'Today' } };
 ---
-<section class="tk-strip" aria-label={t.label} data-ticket-strip data-words={JSON.stringify(t.words)}>
+<section class:list={['tk-strip', { 'tk-strip--all': todas }]} aria-label={t.label} data-ticket-strip data-ticket-mode={todas ? 'all' : undefined} data-words={JSON.stringify(t.words)}>
   <div class="container">
     {fechas.map((f, i) => {
       const p = partes(f.fecha);
       const [c1, c2] = ciudad(f.ciudad);
       const formato = es ? f.formato : (FORMATO_AGENDA_EN[f.formato] ?? f.formato);
       return (
-        <article class="tk reveal" data-ticket data-date={f.fecha} hidden={i > 0}>
+        <article class="tk reveal" data-ticket data-date={f.fecha} hidden={!todas && i > 0}>
           <div class="tk-piece tk-stub">
-            <p class="eyebrow">{t.next}</p>
+            <p class="eyebrow">{todas && i > 0 ? t.also : t.next}</p>
             <time class="tk-date" datetime={f.hora ? `${f.fecha}T${f.hora}:00-03:00` : f.fecha}>
               <span class="tk-day">{p.d}</span>
               <span class="tk-my"><span class="tk-month">{p.m}</span><span class="tk-year">{p.y}</span></span>
@@ -49,14 +53,16 @@ const t = es
           <div class="tk-piece tk-main">
             <span class="tk-perf" aria-hidden="true"></span>
             <div class="tk-info">
-              <p class="tk-kind"><span class="tag tag--wine">{formato}</span><span>{f.lugar}</span></p>
-              <h2 class="tk-city"><span class="sr-only">{t.next}: </span>{c1}{c2 && <> <em>{c2}</em></>}</h2>
+              <p class="tk-kind"><span class="tag tag--wine">{formato}</span>{f.estado === 'agotado' && <span class="tag">{t.sold}</span>}<span>{f.lugar}</span></p>
+              <h2 class="tk-city"><span class="sr-only">{todas && i > 0 ? t.also : t.next}: </span>{c1}{c2 && <> <em>{c2}</em></>}</h2>
               <p class="tk-title" lang={es ? undefined : 'es'}>{f.titulo}</p>
             </div>
             <div class="tk-side">
               <p class="tk-count" data-countdown hidden></p>
-              <a class="tk-link" href={f.url} target="_blank" rel="noopener" data-track="ticket_click" data-place="home-ticket">{es ? f.urlTexto : 'Event details'}<Icons name="arrow" /></a>
-              <a class="tk-all" href={t.agenda} hreflang={es ? undefined : 'es'}>{t.all}</a>
+              <a class="tk-link" href={f.url} target="_blank" rel="noopener" data-track="ticket_click" data-place={place}>{es ? f.urlTexto : 'Event details'}<Icons name="arrow" /></a>
+              {todas
+                ? <a class="tk-all tk-cal" href={`/agenda/${f.fecha}.ics`} download data-track="ics_download" data-place={place}><Icons name="calendar" />{t.cal}</a>
+                : <a class="tk-all" href={t.agenda} hreflang={es ? undefined : 'es'}>{t.all}</a>}
             </div>
           </div>
         </article>
@@ -70,12 +76,14 @@ const t = es
       <div class="tk-piece tk-main">
         <span class="tk-perf" aria-hidden="true"></span>
         <div class="tk-info">
-          <h2 class="tk-city">{t.openTitle}</h2>
-          <p class="tk-title">{t.openText}</p>
+          <h2 class="tk-city">{todas ? 'Estamos cerrando las próximas fechas.' : t.openTitle}</h2>
+          {todas
+            ? <p class="tk-title">Seguinos en <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a> para enterarte primero, o escribinos para traer el show a tu ciudad.</p>
+            : <p class="tk-title">{t.openText}</p>}
         </div>
         <div class="tk-side">
-          <a class="btn" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'home-ticket')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="home-ticket"><Icons name="whatsapp" />{t.cta}</a>
-          <a class="tk-all" href={t.agenda} hreflang={es ? undefined : 'es'}>{t.past}</a>
+          <a class="btn" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, place)} target="_blank" rel="noopener" data-track="whatsapp_click" data-place={place}><Icons name="whatsapp" />{t.cta}</a>
+          {!todas && <a class="tk-all" href={t.agenda} hreflang={es ? undefined : 'es'}>{t.past}</a>}
         </div>
       </div>
     </article>
@@ -98,21 +106,24 @@ const t = es
     var dia = function (iso) { var a = iso.split('-'); return Date.UTC(+a[0], +a[1] - 1, +a[2]) / 864e5; };
     var tickets = [].slice.call(strip.querySelectorAll('[data-ticket]'));
     var open = strip.querySelector('[data-ticket-open]');
-    var next = null;
-    tickets.forEach(function (el) { if (!next && el.getAttribute('data-date') >= hoy) next = el; });
-    tickets.forEach(function (el) { el.hidden = el !== next; });
-    if (open) open.hidden = !!next;
-    if (!next) return;
+    // Portada: solo la primera fecha vigente. Agenda (data-ticket-mode="all"): todas las vigentes.
+    var all = strip.getAttribute('data-ticket-mode') === 'all';
+    var vigentes = tickets.filter(function (el) { return el.getAttribute('data-date') >= hoy; });
+    var show = all ? vigentes : vigentes.slice(0, 1);
+    tickets.forEach(function (el) { el.hidden = show.indexOf(el) < 0; });
+    if (open) open.hidden = show.length > 0;
     var w = JSON.parse(strip.getAttribute('data-words'));
-    var faltan = Math.round(dia(next.getAttribute('data-date')) - dia(hoy));
-    var out = next.querySelector('[data-countdown]');
-    if (!out) return;
-    out.textContent = '';
-    var add = function (tag, text) { var s = document.createElement(tag); s.textContent = text; out.appendChild(s); };
-    if (faltan <= 0) add('span', w.today);
-    else if (faltan === 1) add('span', w.tomorrow);
-    else { add('span', w.many[0]); add('strong', String(faltan)); add('span', w.many[1]); }
-    out.hidden = false;
+    show.forEach(function (el) {
+      var out = el.querySelector('[data-countdown]');
+      if (!out) return;
+      var faltan = Math.round(dia(el.getAttribute('data-date')) - dia(hoy));
+      out.textContent = '';
+      var add = function (tag, text) { var s = document.createElement(tag); s.textContent = text; out.appendChild(s); };
+      if (faltan <= 0) add('span', w.today);
+      else if (faltan === 1) add('span', w.tomorrow);
+      else { add('span', w.many[0]); add('strong', String(faltan)); add('span', w.many[1]); }
+      out.hidden = false;
+    });
   } catch (e) { /* queda la fecha del build, sin cuenta regresiva */ }
 })();
 </script>
@@ -121,6 +132,9 @@ const t = es
   .tk-strip { --tk-over: 2.4rem; position: relative; z-index: 3; margin-top: calc(var(--tk-over) * -1); }
   .tk { --notch: 13px; --tk-r: 16px; display: grid; grid-template-columns: minmax(260px, 0.36fr) 1fr; filter: drop-shadow(0 28px 44px rgba(0, 0, 0, 0.6)); }
   .tk[hidden] { display: none; }
+  /* Agenda: un ticket por fecha, apilados. */
+  .tk-strip--all { --tk-d: 0.75s; }
+  .tk-strip--all .container { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
   /* Cada pieza se dibuja con dos capas que comparten las muescas: canto dorado (::before) y relleno (::after). */
   .tk-piece { position: relative; isolation: isolate; min-width: 0; }
   .tk-piece::before, .tk-piece::after { content: ''; position: absolute; z-index: -1; border-radius: inherit; }
@@ -171,10 +185,12 @@ const t = es
   .tk-link:hover :global(.icon) { translate: 3px 0; }
   .tk-all { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: -0.6rem; font-size: 0.86rem; color: var(--ivory-2); text-decoration: underline; text-decoration-color: rgba(201, 169, 97, 0.45); text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
   .tk-all:hover { color: var(--ivory); text-decoration-color: var(--gold-2); }
+  .tk-cal { gap: 0.5rem; }
+  .tk-cal :global(.icon) { width: 16px; height: 16px; color: var(--gold-2); }
 
   @media (prefers-reduced-motion: no-preference) {
     /* Si el ticket asoma en la primera pantalla, entra con el resto del hero. */
-    .tk { animation: tk-in 1s var(--ease) calc(var(--intro-d, 0s) + 1.15s) backwards; }
+    .tk { animation: tk-in 1s var(--ease) calc(var(--intro-d, 0s) + var(--tk-d, 1.15s)) backwards; }
     .tk-count::before { animation: tk-pulse 2.4s ease-out 1.6s 3; }
   }
   @keyframes tk-in { from { opacity: 0; transform: translateY(26px); } }

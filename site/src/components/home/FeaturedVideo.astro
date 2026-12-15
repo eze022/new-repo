@@ -4,15 +4,15 @@
 // El iframe de YouTube se carga recién al hacer clic (lightbox del hero). Debajo, otros registros en tira.
 // Imágenes: solo miniaturas públicas de YouTube de videos listados en data/videos.ts.
 import Icons from '../Icons.astro';
+import VideoClip from '../VideoClip.astro';
 import { SITE, HERO } from '../../data/site';
-import { VIDEOS, videoById, ytThumb, ytWatch, type YtFrame } from '../../data/videos';
+import { VIDEOS, videoById, ytWatch } from '../../data/videos';
 interface Props { lang?: 'es' | 'en' }
 const { lang = 'es' } = Astro.props;
 const es = lang !== 'en';
 const main = VIDEOS.find((v) => v.destacado) ?? VIDEOS[0];
-// Registros apaisados (las miniaturas de los verticales no se lucen en tira).
-// Se elige el fotograma de YouTube más limpio de cada uno (sin placas de TV ni gráfica encima).
-const clips = ([['ZRGOf8AvYNk', 'hq3'], ['gFSRsleQZos', 'hq1'], ['exrNzkIvEc8', 'hq1'], ['l6rwdbWg01Y', 'hq2']] as [string, YtFrame][]).map(([id, frame]) => ({ ...videoById(id), frame }));
+// Registros apaisados (los verticales van en /videos). El fotograma de cada uno está elegido en data/videos.ts.
+const clips = ['ZRGOf8AvYNk', 'gFSRsleQZos', 'exrNzkIvEc8', 'l6rwdbWg01Y'].map(videoById);
 const t = es
   ? { eyebrow: 'Videos', play: 'Ver el show', more: 'Más registros', all: 'Ver todos los videos', ig: 'Seguir en Instagram', label: 'Reproducir', note: main.nota.replace(/\.$/, '') }
   : { eyebrow: 'Videos', play: 'Watch the show', more: 'More footage', all: 'YouTube channel', ig: 'Follow on Instagram', label: 'Play', note: 'Live show in Tigre' };
@@ -49,14 +49,7 @@ const t = es
     <ul class="clips-strip" data-stagger="0.1">
       {clips.map((v) => (
         <li>
-          <a class="clip" href={ytWatch(v.id)} data-lightbox={v.id} data-lightbox-title={v.titulo} data-track="video_open" data-place={`home-clip-${v.id}`}>
-            <span class="clip-thumb">
-              <img src={ytThumb(v.id, v.frame)} alt="" width="480" height="360" loading="lazy" decoding="async" />
-              <span class="clip-play" aria-hidden="true"><Icons name="play" /></span>
-            </span>
-            <span class="clip-name" lang={es ? undefined : 'es'}><span class="sr-only">{t.label}: </span>{v.titulo}</span>
-            <span class="clip-src">{v.fuente}</span>
-          </a>
+          <VideoClip class="clip" id={v.id} place={`home-clip-${v.id}`} lang={lang} />
         </li>
       ))}
     </ul>
@@ -108,18 +101,6 @@ const t = es
   .clips-grid .eyebrow { grid-area: head; margin: 0; }
   .clips-links { grid-area: links; display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
   .clips-strip { grid-area: strip; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
-  /* position: relative contiene al texto .sr-only (absoluto): si no, se escapa del carrusel y ensancha la página. */
-  .clip { position: relative; display: grid; gap: 0.2rem; color: var(--ivory); }
-  .clip-thumb { position: relative; display: block; aspect-ratio: 16 / 9; margin-bottom: 0.75rem; border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line-soft); }
-  .clip-thumb img { position: absolute; left: 0; top: -16.7%; width: 100%; height: 133.4%; max-width: none; object-fit: cover; filter: grayscale(0.85) contrast(1.08) brightness(0.78); transition: filter 0.6s var(--ease), scale 0.9s var(--ease); }
-  .clip-play { position: absolute; left: 0.8rem; bottom: 0.8rem; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--gold); background: rgba(11, 11, 15, 0.6); color: var(--gold-2); transition: background 0.4s var(--ease), color 0.4s var(--ease); }
-  .clip-play :global(.icon) { width: 15px; height: 15px; margin-left: 2px; }
-  .clip:hover .clip-thumb img, .clip:focus-visible .clip-thumb img { filter: grayscale(0) contrast(1.02) brightness(0.95); scale: 1.04; }
-  .clip:hover .clip-play { background: var(--gold); color: #15120a; }
-  .clip-name { font-family: var(--serif); font-size: 1.28rem; font-weight: 500; line-height: 1.15; }
-  .clip-src { font-size: 0.82rem; color: var(--ivory-3); }
-  .clip:focus-visible { border-radius: var(--radius); }
-
   @media (max-width: 900px) {
     /* Carrusel nativo de borde a borde: se desliza con el dedo; con teclado, cada enlace enfocado entra en pantalla. */
     .clips-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'strip' 'links'; }

@@ -5,8 +5,10 @@
 // sin JS o con movimiento reducido se ve completo y quieto.
 //   <PageHero eyebrow="El show" titulo="Una noche con los clásicos, cantados en vivo." em="cantados en vivo." texto="…" />
 //   em: tramo del titular que va en itálica dorada · palabra: texto gigante de fondo (false lo quita)
-interface Props { eyebrow: string; titulo: string; texto?: string; em?: string; palabra?: string | false }
-const { eyebrow, titulo, texto, em, palabra } = Astro.props;
+//   cta: la ranura trae el botón dorado de WhatsApp (la barra fija del celular espera a que salga de pantalla)
+//   Ranura "media": un fotograma (components/Still.astro) a la derecha, solo en pantallas anchas.
+interface Props { eyebrow: string; titulo: string; texto?: string; em?: string; palabra?: string | false; cta?: boolean }
+const { eyebrow, titulo, texto, em, palabra, cta = false } = Astro.props;
 const giant = palabra === false ? '' : (palabra ?? eyebrow.split('·').pop()!.trim());
 // Palabras del titular, marcando las que caen dentro del tramo destacado.
 const at = em ? titulo.indexOf(em) : -1;
@@ -31,8 +33,9 @@ const words = titulo.split(/\s+/).filter(Boolean).map((text) => {
       {words.map((w, i) => <><span class="w" aria-hidden="true"><span class:list={{ em: w.em }} style={`--i:${i}`}>{w.text}</span></span>{' '}</>)}
     </h1>
     {texto && <p class="lead ph-in" style="--d:3">{texto}</p>}
-    {Astro.slots.has('default') && <div class="ph-extra ph-in" style="--d:5"><slot /></div>}
+    {Astro.slots.has('default') && <div class="ph-extra ph-in" style="--d:5" data-cta-anchor={cta ? '' : undefined}><slot /></div>}
   </div>
+  {Astro.slots.has('media') && <div class="ph-media" aria-hidden="true"><slot name="media" /></div>}
   <span class="ph-rule" aria-hidden="true"></span>
 </section>
 <style>
@@ -57,6 +60,14 @@ const words = titulo.split(/\s+/).filter(Boolean).map((text) => {
   .lead { margin: clamp(1.25rem, 2.4vw, 1.9rem) 0 0; max-width: 56ch; }
   .ph-extra { margin-top: clamp(1.5rem, 2.6vw, 2.1rem); }
   .ph-extra > :global(:first-child) { margin-top: 0 !important; }
+  /* Fotograma a la derecha (solo escritorio): entra después del titular. */
+  .ph-media { display: none; }
+  @media (min-width: 1024px) {
+    .ph-media { display: block; position: absolute; z-index: 0; right: max(1.25rem, (100vw - var(--max)) / 2 + 1.5rem); bottom: clamp(3rem, 6vw, 5rem); width: clamp(220px, 20.5vw, 300px); }
+    .page-hero:has(.ph-media) h1 { max-width: 15ch; }
+    .page-hero:has(.ph-media) h1.long { max-width: 19ch; }
+    .page-hero:has(.ph-media) .lead { max-width: 48ch; }
+  }
   .ph-rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, rgba(201, 169, 97, 0), var(--line) 22%, var(--line) 78%, rgba(201, 169, 97, 0)); transform-origin: 0 50%; }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -66,6 +77,7 @@ const words = titulo.split(/\s+/).filter(Boolean).map((text) => {
     .ph-beam-2 { animation: ph-beam-2 3.2s var(--ease) 0.15s backwards; }
     .ph-giant { animation: ph-giant 2.2s var(--ease) 0.2s backwards; }
     .ph-rule { animation: ph-rule 1.6s var(--ease) 0.35s backwards; }
+    .ph-media { animation: ph-media 1.5s var(--ease) 0.55s backwards; }
   }
   @keyframes ph-word { from { transform: translateY(115%); } }
   @keyframes ph-up { from { opacity: 0; transform: translateY(18px); } }
@@ -73,6 +85,7 @@ const words = titulo.split(/\s+/).filter(Boolean).map((text) => {
   @keyframes ph-beam-2 { from { opacity: 0; transform: rotate(-24deg); } }
   @keyframes ph-giant { from { opacity: 0; } }
   @keyframes ph-rule { from { transform: scaleX(0); } }
+  @keyframes ph-media { from { opacity: 0; transform: translateY(34px) scale(0.96); } }
 
   @media (max-width: 640px) {
     .page-hero { min-height: 0; padding-top: calc(var(--header-h) + 3.25rem); padding-bottom: 4.5rem; }

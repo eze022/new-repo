@@ -1,7 +1,8 @@
 ---
-// "Cómo funciona" en 3 pasos (redacción neutra: no promete plazos ni señas) junto a "Respuestas directas":
+// "Cómo funciona" en 3 pasos (components/Steps.astro) junto a "Respuestas directas":
 // preguntas frecuentes que ya existen en data/contenido.ts (en /en, su traducción de data/en.ts).
 import Icons from '../Icons.astro';
+import Steps from '../Steps.astro';
 import { FAQ } from '../../data/contenido';
 import { FAQ_EN } from '../../data/en';
 import { CTA_NOTE, waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../../data/site';
@@ -12,10 +13,8 @@ const es = lang !== 'en';
 const ELEGIDAS = ['¿De qué depende el precio?', '¿Cuánto dura el show?', '¿Qué se necesita de sonido e iluminación?', '¿Hacen shows fuera de Buenos Aires?', '¿Se puede hacer una entrada sorpresa?'];
 const faqs = ELEGIDAS.map((q) => FAQ.find((f) => f.q === q)).filter((f): f is (typeof FAQ)[number] => Boolean(f)).map((f) => (es ? f : FAQ_EN[f.q])).filter(Boolean);
 const t = es
-  ? { eyebrow: 'Cómo funciona', eyebrow2: 'Respuestas directas', h3: 'Lo que todos preguntan antes de contratar.', all: 'Ver todas las preguntas', allHref: '/preguntas-frecuentes', cta: 'Empezar por WhatsApp',
-      steps: [['Nos escribís', 'Con la fecha, la ciudad y el tipo de evento.'], ['Te enviamos la propuesta', 'Con la cotización a medida para tu evento.'], ['Confirmás', 'Y reservamos la fecha.']] }
-  : { eyebrow: 'How it works', eyebrow2: 'Straight answers', h3: 'What everyone asks before booking.', all: 'All questions (Spanish)', allHref: '/preguntas-frecuentes', cta: 'Start on WhatsApp',
-      steps: [['You write to us', 'With the date, the city and the type of event.'], ['We send the proposal', 'With a quote tailored to your event.'], ['You confirm', 'And we reserve the date.']] };
+  ? { eyebrow: 'Cómo funciona', eyebrow2: 'Respuestas directas', h3: 'Lo que todos preguntan antes de contratar.', all: 'Ver todas las preguntas', allHref: '/preguntas-frecuentes', cta: 'Empezar por WhatsApp' }
+  : { eyebrow: 'How it works', eyebrow2: 'Straight answers', h3: 'What everyone asks before booking.', all: 'All questions (Spanish)', allHref: '/preguntas-frecuentes', cta: 'Start on WhatsApp' };
 const note = es ? CTA_NOTE.es : CTA_NOTE.en;
 ---
 <section class="section how" id="faq">
@@ -25,14 +24,7 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
         <p class="eyebrow">{t.eyebrow}</p>
         {es ? <h2>De la consulta a la fecha, en <em>tres pasos</em>.</h2> : <h2>From first message to your date, in <em>three steps</em>.</h2>}
       </div>
-      <ol class="steps" data-stagger="0.14">
-        {t.steps.map(([a, b], i) => (
-          <li>
-            <span class="step-n" aria-hidden="true">{i + 1}</span>
-            <div><h3>{a}</h3><p>{b}</p></div>
-          </li>
-        ))}
-      </ol>
+      <div class="how-list"><Steps lang={lang} /></div>
       <div class="how-cta reveal">
         <a class="btn btn--lg" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'home-pasos')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="home-pasos"><Icons name="whatsapp" />{t.cta}</a>
         <p class="cta-note">{note.map((n) => <span>{n}</span>)}</p>
@@ -60,12 +52,7 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
   .how { background: radial-gradient(ellipse 70% 46% at 50% 0%, rgba(201, 169, 97, 0.055), rgba(201, 169, 97, 0) 70%), var(--bg-2); box-shadow: inset 0 1px 0 var(--line-soft), inset 0 -1px 0 var(--line-soft); }
   .how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 7vw, 7rem); align-items: start; }
   .how h2 { max-width: 14ch; margin-bottom: 0; }
-  .steps { list-style: none; margin: clamp(2rem, 4vw, 3.25rem) 0 0; padding: 0; }
-  .steps li { display: grid; grid-template-columns: clamp(3.4rem, 6vw, 5rem) 1fr; gap: clamp(1rem, 2vw, 1.75rem); align-items: center; padding: clamp(1.1rem, 2vw, 1.6rem) 0; border-top: 1px solid var(--line); }
-  .steps li:last-child { border-bottom: 1px solid var(--line); }
-  .step-n { font-family: var(--serif); font-size: clamp(3.6rem, 6.4vw, 5.6rem); font-weight: 400; font-style: italic; line-height: 0.8; font-variant-numeric: lining-nums; color: var(--gold-2); }
-  .steps h3 { margin: 0 0 0.25rem; font-size: clamp(1.45rem, 2.1vw, 1.8rem); font-weight: 500; }
-  .steps p { margin: 0; color: var(--ivory-2); }
+  .how-list { margin-top: clamp(2rem, 4vw, 3.25rem); }
   .how-cta { margin-top: clamp(1.75rem, 3.5vw, 2.75rem); }
   .how-faq .eyebrow { margin-bottom: 1rem; }
   .how-faq-title { margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); max-width: 18ch; font-size: clamp(1.7rem, 2.7vw, 2.35rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.014em; }

@@ -1,17 +1,27 @@
 ---
+// Página de un formato: ficha que muerde el hero (duración, zona, consultas), descripción que se enciende con
+// el scroll, para quién es, qué incluye, antecedentes con enlace, formulario de cotización y los otros formatos.
+// Todo sale de data/formatos.ts; el video es un registro del propio artista listado en data/videos.ts.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ContactForm from '../../components/ContactForm.astro';
+import FormatoCard from '../../components/FormatoCard.astro';
+import VideoClip from '../../components/VideoClip.astro';
+import LineIcon, { type LineIconName } from '../../components/LineIcon.astro';
 import Icons from '../../components/Icons.astro';
-import { FORMATOS } from '../../data/formatos';
-import { waLink } from '../../data/site';
+import { FORMATOS, FORMATO_ICONOS } from '../../data/formatos';
+import { CTA_NOTE, waLink } from '../../data/site';
+import type { YtFrame } from '../../data/videos';
 
 export function getStaticPaths() {
   return FORMATOS.map((f) => ({ params: { slug: f.slug }, props: { f } }));
 }
 const { f } = Astro.props;
-const otros = FORMATOS.filter((x) => x.slug !== f.slug);
+const otros = FORMATOS.map((x, i) => ({ x, i })).filter(({ x }) => x.slug !== f.slug);
 const tipoMap: Record<string, string> = { 'cena-show': 'Cena show', 'eventos-corporativos': 'Evento corporativo', 'eventos-privados': 'Casamiento', 'casinos-y-teatros': 'Casino / teatro', 'show-con-mariachi': 'Show con mariachi' };
+// Registro en vivo que acompaña a cada formato (video del artista y fotograma). Va con su propio título y fuente.
+const VIDEO: Record<string, [string, YtFrame?]> = { 'cena-show': ['M1qSkwZNcvs'], 'eventos-corporativos': ['gFSRsleQZos', 'hq3'], 'eventos-privados': ['gFSRsleQZos', 'hqdefault'], 'casinos-y-teatros': ['exrNzkIvEc8'], 'show-con-mariachi': ['M1qSkwZNcvs', 'hq3'] };
+const [videoId, videoFrame] = VIDEO[f.slug] ?? ['M1qSkwZNcvs'];
 const wa = waLink(`Hola Luis Rubén, quiero cotizar el formato "${f.nombre}" para un evento. ¿Me contás disponibilidad y cómo cotizás?`, 'formato');
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -24,74 +34,153 @@ const jsonLd = {
 };
 ---
 <Base title={f.seoTitle} description={f.seoDescription} jsonLd={jsonLd}>
-  <PageHero eyebrow={`Formato · ${f.nombre}`} titulo={f.corto}>
-    <div class="btn-row" style="margin-top:1.5rem">
+  <PageHero eyebrow={`Formato · ${f.nombre}`} titulo={f.corto} cta>
+    <div class="btn-row">
       <a class="btn" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="formato"><Icons name="whatsapp" />Consultar este formato</a>
-      <a class="btn btn--ghost" href="#cotizar">Pedir cotización</a>
+      <a class="btn btn--ghost" href="#cotizar">Pedir cotización <Icons name="arrow" /></a>
     </div>
   </PageHero>
 
-  <section class="section">
-    <div class="container two">
-      <div class="prose reveal">
-        <h2>Cómo es</h2>
-        <p>{f.descripcion}</p>
-        <h3>Ideal para</h3>
-        <ul class="list-check">{f.ideal.map((x) => <li>{x}</li>)}</ul>
-        <h3 style="margin-top:2rem">Incluye</h3>
-        <ul class="list-check">{f.incluye.map((x) => <li>{x}</li>)}</ul>
-      </div>
-      <aside class="reveal sticky-aside">
-        <div class="card">
-          <p class="eyebrow">Ficha</p>
-          <dl class="ficha">
-            <dt>Duración</dt><dd>{f.duracion}</dd>
-            <dt>Zona</dt><dd>Buenos Aires y toda Argentina</dd>
-            <dt>Consultas</dt><dd>Por WhatsApp o formulario</dd>
-          </dl>
-          <hr class="rule" style="margin:1.25rem 0" />
-          <p class="eyebrow">Lo hicimos en</p>
-          <ul class="evid">
-            {f.evidencia.map((e) => <li><a href={e.url} target="_blank" rel="noopener">{e.texto} ↗</a></li>)}
+  {/* Ficha: muerde el borde del hero, como el ticket de la portada. */}
+  <section class="ficha-strip" aria-label="Ficha del formato">
+    <div class="container">
+      <dl class="ficha">
+        <div class="ficha-dur">
+          <dt>Duración</dt>
+          <dd><strong>{f.duracionCorta.replace(/\s*min$/, '')}</strong> min<small>{f.duracion}</small></dd>
+        </div>
+        <div><dt>Zona</dt><dd>Buenos Aires y toda Argentina</dd></div>
+        <div><dt>Consultas</dt><dd>Por WhatsApp o formulario</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section como" aria-labelledby="como-title">
+    <div class="container">
+      <h2 class="eyebrow reveal" data-reveal="left" id="como-title">Cómo es</h2>
+      <p class="manifesto como-text" data-scrub-text data-scrub-from="0.45" data-start="top 86%" data-end="bottom 62%">{f.descripcion}</p>
+    </div>
+  </section>
+
+  <section class="section section--alt det" data-spotlight="82 10">
+    <span class="stage-light" aria-hidden="true"></span>
+    <div class="container split split--wide">
+      <div class="det-lists">
+        <div>
+          <h2 class="det-k reveal" data-reveal="left">Ideal para</h2>
+          <ul class="det-for" data-stagger="0.1">{f.ideal.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div>
+          <h2 class="det-k reveal" data-reveal="left">Incluye</h2>
+          <ul class="det-inc" data-stagger="0.1">
+            {f.incluye.map((x, j) => <li><LineIcon name={(FORMATO_ICONOS[f.slug]?.[j] ?? 'spark') as LineIconName} size={26} /><span>{x}</span></li>)}
           </ul>
         </div>
+        <div>
+          <h2 class="det-k reveal" data-reveal="left">Lo hicimos en</h2>
+          <ul class="rows det-ev reveal">
+            {f.evidencia.map((e) => <li><a href={e.url} target="_blank" rel="noopener"><span>{e.texto}</span><span class="det-out" aria-hidden="true">↗</span></a></li>)}
+          </ul>
+        </div>
+      </div>
+      <aside class="sticky-aside det-video">
+        <p class="det-k reveal" data-reveal="left">En vivo</p>
+        <div data-reveal="mask"><VideoClip id={videoId} frame={videoFrame} size="lg" place={`formato-${f.slug}`} nota="detalle" /></div>
       </aside>
     </div>
   </section>
 
-  <section class="section section--alt" id="cotizar">
-    <div class="container two">
-      <div class="reveal">
+  <section class="section cot" id="cotizar">
+    <div class="container split split--aside">
+      <div class="cot-head sticky-aside" data-head>
         <p class="eyebrow">Cotización</p>
-        <h2>Contanos sobre tu evento.</h2>
+        <h2>Contanos sobre <em>tu evento</em>.</h2>
         <p class="lead">Un minuto, sin registro. Recibís la propuesta directamente por WhatsApp.</p>
+        <p class="cta-note">{CTA_NOTE.es.map((n) => <span>{n}</span>)}</p>
       </div>
-      <div><ContactForm tipoInicial={tipoMap[f.slug]} /></div>
+      <div class="reveal"><ContactForm tipoInicial={tipoMap[f.slug]} /></div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--alt otros" aria-labelledby="otros-title">
     <div class="container">
-      <h2 class="eyebrow">Otros formatos</h2>
-      <div class="grid grid-2">
-        {otros.map((o) => (
-          <a class="card card--link" href={`/formatos/${o.slug}`}>
-            <h3>{o.nombre}</h3>
-            <p class="muted" style="margin:0">{o.corto}</p>
-          </a>
-        ))}
+      <div class="otros-head">
+        <h2 class="eyebrow reveal" data-reveal="left" id="otros-title">Otros formatos</h2>
+        <a class="section-link reveal" href="/formatos">Comparar todos los formatos →</a>
       </div>
+      <ol class="otros-list" data-stagger="0.08">
+        {otros.map(({ x, i }) => <FormatoCard formato={x} index={i} compact />)}
+      </ol>
     </div>
   </section>
 </Base>
 <style>
-  .two { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1.2fr 1fr; align-items: start; }
-  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
-  .ficha { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.25rem; margin: 0; }
-  .ficha dt { color: var(--ivory-3); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; padding-top: 0.15rem; }
-  .ficha dd { margin: 0; color: var(--ivory); }
-  .evid { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
-  h2.eyebrow { font-family: var(--sans); font-size: 0.78rem; }
-  .evid a { color: var(--ivory-2); font-size: 0.95rem; text-decoration: underline; text-underline-offset: 0.18em; }
-  .evid a:hover { color: var(--gold); }
+  /* Ficha */
+  .ficha-strip { --over: 2.6rem; position: relative; z-index: 3; margin-top: calc(var(--over) * -1); }
+  .ficha { position: relative; margin: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); border-radius: 16px; background: linear-gradient(180deg, #1e1e27 0%, #121218 100%); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 237, 226, 0.06); }
+  /* Canto dorado en degradé, como el del ticket. */
+  .ficha::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(155deg, rgba(227, 201, 138, 0.7), rgba(201, 169, 97, 0.2) 42%, rgba(201, 169, 97, 0.38)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  .ficha > div { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; padding: clamp(1.25rem, 2.4vw, 1.75rem) clamp(1.4rem, 2.8vw, 2.25rem); }
+  /* Línea de corte punteada entre columnas. */
+  .ficha > div + div::before { content: ''; position: absolute; left: -0.5px; top: 18px; bottom: 18px; width: 1px; background: repeating-linear-gradient(180deg, rgba(227, 201, 138, 0.5) 0 5px, transparent 5px 11px); }
+  .ficha dt { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+  .ficha dd { margin: 0; font-family: var(--serif); font-size: clamp(1.35rem, 2vw, 1.7rem); font-weight: 500; line-height: 1.12; color: var(--ivory); }
+  .ficha-dur { border-radius: 16px 0 0 16px; background: linear-gradient(180deg, rgba(60, 48, 26, 0.34), rgba(30, 24, 14, 0.3)); }
+  .ficha-dur dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; font-family: var(--sans); font-size: 1rem; font-weight: 500; color: var(--ivory-2); }
+  .ficha-dur strong { font-family: var(--serif); font-size: clamp(3rem, 5.4vw, 4.6rem); font-weight: 500; line-height: 0.86; letter-spacing: -0.025em; font-variant-numeric: lining-nums; color: var(--gold-2); }
+  .ficha-dur small { flex-basis: 100%; margin-top: 0.6rem; font-size: 0.86rem; font-weight: 400; color: var(--ivory-3); }
+  @media (prefers-reduced-motion: no-preference) { .ficha { animation: ficha-in 1s var(--ease) 0.8s backwards; } }
+  @keyframes ficha-in { from { opacity: 0; transform: translateY(26px); } }
+
+  /* Cómo es */
+  .como { padding-block: clamp(4rem, 9vw, 7.5rem); }
+  .como .eyebrow { margin-bottom: clamp(1.25rem, 2.4vw, 2rem); }
+  .como-text { max-width: 24em; margin: 0; font-size: clamp(1.75rem, 3.5vw, 3.1rem); line-height: 1.14; }
+
+  /* Para quién, qué incluye, antecedentes */
+  .det { overflow: hidden; }
+  @supports (overflow: clip) { .det { overflow: clip; } }
+  .det .stage-light { --light-size: 680px; --light-a: 0.08; }
+  .det-lists { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .det-k { display: flex; align-items: center; gap: 0.85rem; margin: 0 0 1.1rem; font-family: var(--sans); font-size: 0.7rem; font-weight: 600; line-height: 1.6; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+  .det-k::before { content: ''; flex: none; width: 32px; height: 1px; background: var(--gold); }
+  .det-for { list-style: none; margin: 0; padding: 0; }
+  .det-for li { padding: 0.7rem 0; border-top: 1px solid var(--line-soft); font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.016em; }
+  .det-for li:last-child { border-bottom: 1px solid var(--line-soft); }
+  .det-for li:nth-child(even) { font-style: italic; font-weight: 400; color: var(--gold-2); }
+  .det-inc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 2.5vw, 2rem); }
+  .det-inc li { display: flex; flex-direction: column; gap: 0.7rem; padding-top: 1.1rem; border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.45; color: var(--ivory); }
+  .det-inc :global(.line-icon) { color: var(--gold-2); }
+  .det-ev a { font-size: 0.98rem; line-height: 1.45; }
+  .det-out { flex: none; color: var(--gold-2); transition: translate 0.4s var(--ease); }
+  .det-ev a:hover .det-out { translate: 2px -2px; }
+  .det-video { top: calc(var(--header-h) + 2rem); }
+
+  /* Cotización */
+  .cot-head h2 { margin-bottom: 0; }
+  .cot-head .lead { margin: 1.25rem 0 0; }
+  .cot-head .cta-note { margin-top: 1.25rem; flex-direction: column; gap: 0.2rem; }
+  .cot-head .cta-note span + span::before { content: none; }
+  .cot .split { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+
+  /* Otros formatos */
+  .otros-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 2rem; margin-bottom: 1rem; }
+  .otros-head .eyebrow { margin: 0; }
+  .otros-list { list-style: none; margin: 0; padding: 0; }
+
+  @media (max-width: 900px) {
+    .cot .split { grid-template-columns: minmax(0, 1fr); }
+    .cot-head { position: static; }
+    .det-video { position: static; max-width: 520px; }
+  }
+  @media (max-width: 760px) {
+    .ficha-strip { --over: 1.75rem; }
+    .ficha { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .ficha-dur { grid-column: 1 / -1; border-radius: 16px 16px 0 0; }
+    /* La línea de corte pasa a horizontal bajo la duración; entre zona y consultas queda la vertical. */
+    .ficha > div:nth-child(2)::before { content: none; }
+    .ficha-dur::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: -0.5px; height: 1px; background: repeating-linear-gradient(90deg, rgba(227, 201, 138, 0.5) 0 5px, transparent 5px 11px); }
+    .ficha dd { font-size: 1.2rem; }
+  }
+  @media (max-width: 640px) { .det-inc { grid-template-columns: minmax(0, 1fr); gap: 0; } .det-inc li { flex-direction: row; align-items: center; gap: 1rem; padding: 1rem 0; } }
 </style>

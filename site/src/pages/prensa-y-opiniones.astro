@@ -1,65 +1,98 @@
 ---
+// Prensa y opiniones: el segmento de TV destacado junto a las notas (cada una con su enlace), las opiniones
+// en el carrusel gigante de la portada y el listado de salas y clientes documentados, con su conteo.
+// Todo sale de data/contenido.ts; nada se cita sin fuente pública.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import VideoEmbed from '../components/VideoEmbed.astro';
+import Still from '../components/Still.astro';
+import VideoClip from '../components/VideoClip.astro';
+import Voices from '../components/home/Voices.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { PRENSA, TESTIMONIOS, CLIENTES } from '../data/contenido';
+import { PRENSA, CLIENTES } from '../data/contenido';
 ---
 <Base
   title="Prensa y Opiniones · Doble Tributo a Luis Miguel | Luis Rubén Daniele"
   description="Notas de prensa, televisión y opiniones del público sobre el tributo a Luis Miguel de Luis Rubén Daniele: Revista Para Ti, Telefe, Pará Todo TV."
 >
-  <PageHero eyebrow="Prensa y opiniones" titulo="Lo que dicen los medios, las salas y el público." />
-  <section class="section">
-    <div class="container two">
-      <div class="reveal">
-        <VideoEmbed id="ZRGOf8AvYNk" title='Luis Rubén en "Versus" (Telefe)' eager />
-        <p class="video-caption">Telefe · "Versus" · más de 180.000 reproducciones en YouTube</p>
+  <PageHero eyebrow="Prensa y opiniones" titulo="Lo que dicen los medios, las salas y el público." em="las salas y el público." palabra="Prensa">
+    <Still slot="media" id="ZRGOf8AvYNk" frame="hq2" ratio="4 / 5" pos="92% 50%" tilt={-3} parallax={-8} reveal={false} eager caption="Telefe · Versus" />
+  </PageHero>
+
+  <section class="section press-sec" aria-labelledby="press-title">
+    <div class="container split split--even">
+      <div class="press-video sticky-aside">
+        <p class="eyebrow reveal" data-reveal="left">En televisión</p>
+        <div data-reveal="mask"><VideoClip id="ZRGOf8AvYNk" size="lg" place="prensa" titulo='Luis Rubén en "Versus" (Telefe)' nota='Telefe · "Versus" · más de 180.000 reproducciones en YouTube' eager /></div>
       </div>
-      <div class="reveal">
-        <h2 class="eyebrow">En los medios</h2>
-        <ul class="press">
+      <div>
+        <h2 class="eyebrow reveal" data-reveal="left" id="press-title">En los medios</h2>
+        <ul class="press" data-stagger="0.1">
           {PRENSA.map((p) => (
             <li>
-              <span class="small muted">{p.medio} · {p.fecha}</span>
-              <a href={p.url} target="_blank" rel="noopener"><h3>{p.titulo}</h3></a>
-              <p class="muted" style="margin:0">{p.cita}{p.autor && <span class="small"> · {p.autor}</span>}</p>
+              <a href={p.url} target="_blank" rel="noopener">
+                <span class="press-meta"><strong>{p.medio}</strong><span>{p.fecha}</span></span>
+                <h3>{p.titulo}</h3>
+                <p>{p.cita}{p.autor && <span class="press-by"> · {p.autor}</span>}</p>
+                <span class="press-go" aria-hidden="true">↗</span>
+              </a>
             </li>
           ))}
         </ul>
       </div>
     </div>
   </section>
-  <section class="section section--alt">
+
+  <Voices more={false} />
+
+  <section class="section section--alt salas" aria-labelledby="salas-title">
     <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">Opiniones</p><h2>Del público y de los clientes.</h2></div>
-      <div class="grid grid--5">
-        {TESTIMONIOS.map((t) => (
-          <blockquote class="card quote-card reveal">
-            <p class="quote">“{t.cita}”</p>
-            <footer><strong>{t.autor}</strong><span class="small muted">{t.contexto}</span><a class="ver" href={t.url} target="_blank" rel="noopener">Ver publicación ↗</a></footer>
-          </blockquote>
-        ))}
+      <div class="salas-head">
+        <div class="section-head">
+          <p class="eyebrow">Salas y clientes</p>
+          <h2 id="salas-title">Dónde <em>se presentó</em>.</h2>
+        </div>
+        <p class="salas-count reveal"><strong data-count>{CLIENTES.length}</strong><span>salas y clientes documentados públicamente</span></p>
       </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">Salas y clientes</p><h2>Dónde se presentó.</h2></div>
-      <ul class="logos reveal">{CLIENTES.map((c) => <li>{c}</li>)}</ul>
+      <ol class="salas-list" data-stagger="0.05">
+        {CLIENTES.map((c, i) => <li><span class="salas-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span class="salas-name">{c}</span></li>)}
+      </ol>
     </div>
   </section>
   <CtaBand />
 </Base>
 <style>
-  .two { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1fr 1fr; align-items: start; }
-  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
-  .press { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; }
-  .press li { border-bottom: 1px solid var(--line-soft); padding-bottom: 1.5rem; }
-  .press h3 { font-size: 1.35rem; margin: 0.25rem 0 0.4rem; color: var(--ivory); }
-  .press a { text-decoration: none; }
-  h2.eyebrow { font-family: var(--sans); font-size: 0.78rem; }
+  .press-sec .eyebrow { margin-bottom: 1.25rem; }
+  .press { list-style: none; margin: 0; padding: 0; }
+  .press li { border-top: 1px solid var(--line); }
+  .press li:last-child { border-bottom: 1px solid var(--line); }
+  .press a { position: relative; display: block; padding: clamp(1.4rem, 2.6vw, 1.9rem) 3rem clamp(1.4rem, 2.6vw, 1.9rem) 0.35rem; color: var(--ivory); transition: background 0.4s var(--ease); }
+  .press a:hover { background: linear-gradient(90deg, rgba(201, 169, 97, 0.08), rgba(201, 169, 97, 0)); color: var(--ivory); }
+  .press-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; margin-bottom: 0.6rem; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .press-meta strong { font-weight: 600; color: var(--gold); }
+  .press-meta span { color: var(--ivory-3); }
+  .press h3 { margin: 0 0 0.55rem; font-size: clamp(1.5rem, 2.3vw, 1.95rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.012em; transition: color 0.4s var(--ease); }
   .press a:hover h3 { color: var(--gold-2); }
-  .logos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
-  .logos li { background: var(--bg); padding: 1.75rem 1.25rem; text-align: center; font-family: var(--serif); font-size: 1.2rem; color: var(--ivory-2); }
+  .press p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--ivory-2); }
+  .press-by { color: var(--ivory-3); }
+  .press-go { position: absolute; right: 0.6rem; top: clamp(1.4rem, 2.6vw, 1.9rem); font-size: 1.1rem; color: var(--gold-2); transition: translate 0.4s var(--ease); }
+  .press a:hover .press-go { translate: 3px -3px; }
+
+  .salas-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+  .salas-head .section-head { margin-bottom: 0; }
+  .salas-count { display: flex; align-items: center; gap: 1rem; margin: 0; max-width: 21rem; }
+  .salas-count strong { font-family: var(--serif); font-size: clamp(4rem, 7vw, 6.4rem); font-weight: 500; line-height: 0.8; letter-spacing: -0.03em; font-variant-numeric: lining-nums; color: var(--gold-2); }
+  .salas-count span { font-size: 0.9rem; line-height: 1.45; color: var(--ivory-2); }
+  .salas-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 5rem); }
+  .salas-list li { display: flex; align-items: baseline; gap: 1.1rem; padding: clamp(0.85rem, 1.6vw, 1.15rem) 0.25rem; border-top: 1px solid var(--line-soft); }
+  .salas-list li:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line-soft); }
+  .salas-n { flex: none; font-family: var(--serif); font-size: 0.95rem; letter-spacing: 0.14em; font-variant-numeric: lining-nums; color: var(--gold); }
+  .salas-name { font-family: var(--serif); font-size: clamp(1.45rem, 2.4vw, 2.05rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.012em; }
+  .salas-list li:nth-child(4n + 2) .salas-name, .salas-list li:nth-child(4n + 3) .salas-name { font-style: italic; font-weight: 400; color: var(--gold-2); }
+  @media (max-width: 900px) { .press-video { position: static; } }
+  @media (max-width: 700px) {
+    .salas-list { grid-template-columns: minmax(0, 1fr); }
+    .salas-list li:nth-last-child(2) { border-bottom: 0; }
+    .salas-list li:nth-child(4n + 3) .salas-name { font-style: normal; font-weight: 500; color: var(--ivory); }
+    .salas-list li:nth-child(even) .salas-name { font-style: italic; font-weight: 400; color: var(--gold-2); }
+  }
 </style>

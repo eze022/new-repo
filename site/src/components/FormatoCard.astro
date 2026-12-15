@@ -1,25 +1,69 @@
 ---
+// Renglón de formato: número, nombre en serif grande, bajada, para quién es y duración. Todo el renglón es
+// el enlace a la página del formato. Va dentro de <ol class="fmt-list"> (ver /formatos).
+//   <FormatoCard formato={f} index={i} />            índice completo
+//   <FormatoCard formato={f} index={i} compact />    "Otros formatos": sin la columna "Ideal para"
 import Icons from './Icons.astro';
 import type { Formato } from '../data/formatos';
-interface Props { formato: Formato; index: number }
-const { formato: f, index } = Astro.props;
+interface Props { formato: Formato; index: number; compact?: boolean }
+const { formato: f, index, compact = false } = Astro.props;
 ---
-<a class="card card--link formato-card reveal" href={`/formatos/${f.slug}`}>
-  <span class="num">0{index + 1}</span>
-  <h3>{f.nombre}</h3>
-  <p class="muted">{f.corto}</p>
-  <div class="meta">
-    <span class="tag tag--muted">{f.duracionCorta}</span>
-    <span class="more">Ver formato <Icons name="arrow" /></span>
-  </div>
-</a>
+<li class:list={['fmt', { 'fmt--compact': compact }]}>
+  <a href={`/formatos/${f.slug}`}>
+    <span class="fmt-n" aria-hidden="true">0{index + 1}</span>
+    <div class="fmt-main">
+      <h3 class="fmt-name">{f.nombre}</h3>
+      <p class="fmt-short">{f.corto}</p>
+    </div>
+    {!compact && (
+      <div class="fmt-for">
+        <p class="fmt-k">Ideal para</p>
+        <ul>{f.ideal.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    )}
+    <p class="fmt-dur"><span class="sr-only">Duración orientativa: </span><strong>{f.duracionCorta.replace(/\s*min$/, '')}</strong> min<small aria-hidden="true">Duración orientativa</small></p>
+    <span class="fmt-go" aria-hidden="true"><Icons name="arrow" /></span>
+  </a>
+</li>
 <style>
-  .formato-card { display: flex; flex-direction: column; min-height: 100%; }
-  .num { font-family: var(--serif); font-size: 0.95rem; color: var(--gold); letter-spacing: 0.1em; }
-  .formato-card p { flex: 1; }
-  .meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
-  .meta .tag { white-space: nowrap; }
-  .more { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--gold-2); font-size: 0.9rem; font-weight: 600; }
-  .more :global(.icon) { width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
-  .formato-card:hover .more :global(.icon) { transform: translateX(4px); }
+  .fmt { border-bottom: 1px solid var(--line); }
+  .fmt:first-child { border-top: 1px solid var(--line); }
+  .fmt a { position: relative; display: grid; grid-template-columns: 3.25rem minmax(0, 1.5fr) minmax(0, 1fr) minmax(8.5rem, auto) 56px; gap: 0.75rem clamp(1.25rem, 3vw, 3rem); align-items: center; padding: clamp(1.6rem, 3.2vw, 2.6rem) 0.5rem; color: var(--ivory); }
+  .fmt--compact a { grid-template-columns: 3.25rem minmax(0, 1fr) minmax(8.5rem, auto) 56px; padding-block: clamp(1.25rem, 2.4vw, 1.9rem); }
+  /* Lavado dorado que entra desde la izquierda al pasar el mouse. */
+  .fmt a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(201, 169, 97, 0.1), rgba(201, 169, 97, 0) 70%); opacity: 0; transition: opacity 0.6s var(--ease); }
+  .fmt a:hover::before, .fmt a:focus-visible::before { opacity: 1; }
+  .fmt-n { align-self: start; padding-top: 0.55rem; font-family: var(--serif); font-size: 1rem; font-weight: 500; letter-spacing: 0.14em; font-variant-numeric: lining-nums; color: var(--gold); }
+  .fmt-main { min-width: 0; transition: translate 0.6s var(--ease); }
+  .fmt-name { margin: 0 0 0.45rem; font-size: clamp(2.1rem, 4.3vw, 3.6rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.022em; transition: color 0.4s var(--ease); }
+  .fmt--compact .fmt-name { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  .fmt-short { margin: 0; max-width: 44ch; font-size: 0.98rem; line-height: 1.55; color: var(--ivory-2); }
+  .fmt-k { margin: 0 0 0.45rem; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+  .fmt-for ul { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; line-height: 1.6; color: var(--ivory-2); }
+  .fmt-dur { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 0.35rem; margin: 0; text-align: right; font-size: 0.9rem; font-weight: 500; color: var(--ivory-2); white-space: nowrap; }
+  .fmt-dur .sr-only { left: 0; top: 0; }
+  .fmt-dur strong { font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.7rem); font-weight: 500; line-height: 0.9; letter-spacing: -0.01em; font-variant-numeric: lining-nums; color: var(--gold-2); }
+  .fmt-dur small { flex-basis: 100%; margin-top: 0.35rem; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ivory-3); }
+  .fmt-go { justify-self: end; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--gold-2); transition: background 0.4s var(--ease), border-color 0.4s var(--ease), color 0.4s var(--ease); }
+  .fmt-go :global(.icon) { width: 20px; height: 20px; transition: translate 0.4s var(--ease); }
+  .fmt a:hover .fmt-name, .fmt a:focus-visible .fmt-name { color: var(--gold-2); }
+  .fmt a:hover .fmt-go, .fmt a:focus-visible .fmt-go { background: var(--gold); border-color: var(--gold); color: #15120a; }
+  .fmt a:hover .fmt-go :global(.icon) { translate: 3px 0; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .fmt a:hover .fmt-main { translate: 10px 0; } }
+
+  @media (max-width: 960px) {
+    .fmt a { grid-template-columns: 2.6rem minmax(0, 1fr) auto; }
+    .fmt--compact a { grid-template-columns: 2.6rem minmax(0, 1fr) auto; }
+    .fmt-for { grid-column: 2 / -1; grid-row: 2; }
+    .fmt-for ul { display: flex; flex-wrap: wrap; gap: 0 0.6rem; }
+    .fmt-for li:not(:last-child)::after { content: '·'; margin-left: 0.6rem; color: var(--gold); }
+    .fmt-go { display: none; }
+  }
+  @media (max-width: 640px) {
+    .fmt a { grid-template-columns: 2rem minmax(0, 1fr); padding-inline: 0; }
+    .fmt--compact a { grid-template-columns: 2rem minmax(0, 1fr); }
+    .fmt-for { grid-column: 2; grid-row: auto; }
+    .fmt-dur { grid-column: 2; justify-content: flex-start; text-align: left; }
+    .fmt-dur small { flex-basis: auto; margin: 0 0 0 0.5rem; }
+  }
 </style>

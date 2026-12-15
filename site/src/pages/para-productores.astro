@@ -1,98 +1,233 @@
 ---
+// Kit de prensa (EPK) para programadores: índice numerado, cifras, biografía lista para gacetillas (con botón
+// de copiar), ficha de datos, contenido del kit, videos para evaluar, repertorio, prensa y requerimientos.
+// Tiene que leerse como un documento serio: una ficha, no un folleto. Cada cifra sale de data/cifras.ts.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import VideoClip from '../components/VideoClip.astro';
+import LineIcon, { type LineIconName } from '../components/LineIcon.astro';
+import Disclaimer from '../components/Disclaimer.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icons from '../components/Icons.astro';
-import { SITE, waLink } from '../data/site';
+import { waLink } from '../data/site';
+import { CIFRAS } from '../data/cifras';
 import { REPERTORIO, PRENSA } from '../data/contenido';
 import { VIDEOS } from '../data/videos';
 const wa = waLink('Hola Luis Rubén, soy productor/programador y quiero recibir el material de prensa para coordinar una fecha en mi sala. ¿Me lo pasás?', 'productores');
+const indice = [['bio', 'Biografía'], ['datos', 'Datos clave'], ['videos', 'Videos'], ['repertorio', 'Repertorio'], ['prensa', 'Prensa'], ['tecnica', 'Técnica']];
+const kit: [LineIconName, string, string][] = [
+  ['image', 'Fotos en alta resolución', 'a pedido'],
+  ['spark', 'Logo y gráfica base', 'a pedido'],
+  ['clipboard', 'Rider técnico', 'con la propuesta'],
+  ['file', 'Bio ES/EN en texto plano', ''],
+  ['play', 'Videos en vivo', 'en esta página'],
+];
+// Videos apaisados para evaluar el show (los verticales están en /videos).
+const videos = VIDEOS.filter((v) => !v.vertical).slice(0, 6);
 ---
 <Base
   title="Para Productores · EPK Tributo a Luis Miguel | Luis Rubén Daniele"
   description="Material para programadores, casinos y productoras: bio, repertorio, videos, prensa y requerimientos técnicos del tributo a Luis Miguel de Luis Rubén Daniele."
 >
-  <PageHero eyebrow="Para productores" titulo="Un espectáculo con público propio, listo para programar." texto="Todo lo que necesita un programador para evaluar y anunciar una fecha. El kit descargable con fotos en alta y rider se envía a pedido.">
-    <div class="btn-row" style="margin-top:1.5rem">
+  <PageHero eyebrow="Para productores" titulo="Un espectáculo con público propio, listo para programar." em="listo para programar." palabra="EPK" texto="Todo lo que necesita un programador para evaluar y anunciar una fecha. El kit descargable con fotos en alta y rider se envía a pedido." cta>
+    <div class="btn-row">
       <a class="btn" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="epk"><Icons name="whatsapp" />Pedir el kit de prensa</a>
-      <a class="btn btn--ghost" href="#bio">Ver el material</a>
+      <a class="btn btn--ghost" href="#bio">Ver el material <Icons name="arrow" /></a>
     </div>
   </PageHero>
 
-  <section class="section" id="bio">
-    <div class="container two">
-      <div class="prose reveal">
-        <p class="eyebrow">Biografía corta</p>
-        <p>Luis Rubén Daniele es doble y tributo a Luis Miguel desde mediados de los años 90: más de 25 años de shows en casinos, salones y televisión de la Argentina. Nacido en Mendoza, convirtió un parecido descubierto en 1994 en un espectáculo que recorre las épocas del Sol de México con voz en vivo, puesta elegante y un cierre que levanta al público. Agotó localidades en Trilenium Casino, fue convocado por Telefe y Revista Para Ti le dedicó una nota por sus 28 años de carrera. Luis Rubén Daniele es un artista tributo independiente, sin vinculación con Luis Miguel ni su equipo.</p>
-        <p class="small muted">Texto listo para gacetillas. Versión en inglés y variantes más cortas a pedido.</p>
-        <p class="eyebrow" style="margin-top:2rem">Datos clave</p>
-        <ul class="list-check">
-          <li>Formato: solista con voz en vivo; acompañamiento con pistas o músicos según la sala (a confirmar en cada propuesta).</li>
-          <li>Duración: 60 a 90 minutos en sala, orientativo; adaptable a cena show con pausas.</li>
-          <li>Antecedentes: localidades agotadas en Trilenium Casino (2026); cena shows en Arena Golf Tortugas y Chipica; galas corporativas y solidarias.</li>
-          <li>Zona: Buenos Aires y GBA; viaja a todo el país.</li>
+  {/* Índice del kit: muerde el borde del hero. */}
+  <nav class="epk-index" aria-label="Contenido del kit de prensa">
+    <div class="container">
+      <ol>
+        {indice.map(([id, nombre], i) => <li><a href={`#${id}`}><span aria-hidden="true">0{i + 1}</span>{nombre}</a></li>)}
+      </ol>
+    </div>
+  </nav>
+
+  <section class="section epk-sec" id="bio" aria-labelledby="bio-title">
+    <div class="container">
+      {(CIFRAS.anios || CIFRAS.vistas) && (
+        <ul class="epk-cifras" data-stagger="0.12">
+          {CIFRAS.anios && <li><strong>+<span data-count>{CIFRAS.anios}</span></strong><span>años de escenario, desde {CIFRAS.desde}</span></li>}
+          {CIFRAS.vistas && <li><strong>+<span data-count data-count-duration="2.2">{CIFRAS.vistas}</span></strong><span>reproducciones del segmento "Versus" (Telefe) en YouTube</span></li>}
+          <li><strong data-count>{CIFRAS.salas}</strong><span>salas y clientes documentados públicamente</span></li>
         </ul>
-      </div>
-      <aside class="reveal sticky-aside">
-        <div class="card">
+      )}
+      <div class="split split--wide epk-split">
+        <div>
+          <div class="epk-h" data-head>
+            <p class="eyebrow"><span class="epk-n">01</span>Biografía corta</p>
+            <h2 id="bio-title">Lista para <em>gacetillas</em>.</h2>
+          </div>
+          <div class="sheet reveal">
+            <p id="bio-texto">Luis Rubén Daniele es doble y tributo a Luis Miguel desde mediados de los años 90: más de 25 años de shows en casinos, salones y televisión de la Argentina. Nacido en Mendoza, convirtió un parecido descubierto en 1994 en un espectáculo que recorre las épocas del Sol de México con voz en vivo, puesta elegante y un cierre que levanta al público. Agotó localidades en Trilenium Casino, fue convocado por Telefe y Revista Para Ti le dedicó una nota por sus 28 años de carrera. Luis Rubén Daniele es un artista tributo independiente, sin vinculación con Luis Miguel ni su equipo.</p>
+            <div class="sheet-foot">
+              <p>Texto listo para gacetillas. Versión en inglés y variantes más cortas a pedido.</p>
+              <button type="button" class="btn btn--ghost btn--sm sheet-copy" data-copy="#bio-texto" data-done="Texto copiado" hidden><LineIcon name="clipboard" size={18} /><span>Copiar el texto</span></button>
+            </div>
+          </div>
+
+          <h2 class="eyebrow epk-sub reveal" data-reveal="left" id="datos"><span class="epk-n">02</span>Datos clave</h2>
+          <dl class="spec reveal">
+            <div><dt>Formato</dt><dd>Solista con voz en vivo; acompañamiento con pistas o músicos según la sala (a confirmar en cada propuesta).</dd></div>
+            <div><dt>Duración</dt><dd>60 a 90 minutos en sala, orientativo; adaptable a cena show con pausas.</dd></div>
+            <div><dt>Antecedentes</dt><dd>Localidades agotadas en Trilenium Casino (2026); cena shows en Arena Golf Tortugas y Chipica; galas corporativas y solidarias.</dd></div>
+            <div><dt>Zona</dt><dd>Buenos Aires y GBA; viaja a todo el país.</dd></div>
+          </dl>
+        </div>
+
+        <aside class="sticky-aside kit-card reveal">
           <p class="eyebrow">Kit de prensa</p>
           <ul class="kit">
-            <li><Icons name="download" /> Fotos en alta resolución <span class="tag tag--muted">a pedido</span></li>
-            <li><Icons name="download" /> Logo y gráfica base <span class="tag tag--muted">a pedido</span></li>
-            <li><Icons name="download" /> Rider técnico <span class="tag tag--muted">con la propuesta</span></li>
-            <li><Icons name="download" /> Bio ES/EN en texto plano</li>
-            <li><Icons name="play" /> Videos en vivo (abajo)</li>
+            {kit.map(([icon, nombre, estado]) => <li><LineIcon name={icon} /><span>{nombre}</span>{estado && <span class="tag tag--muted">{estado}</span>}</li>)}
           </ul>
-          <a class="btn" style="width:100%;margin-top:1rem" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="epk-rider"><Icons name="whatsapp" />Solicitar por WhatsApp</a>
-        </div>
-      </aside>
+          <a class="btn kit-btn" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="epk-rider"><Icons name="whatsapp" />Solicitar por WhatsApp</a>
+          <Disclaimer compact />
+        </aside>
+      </div>
     </div>
   </section>
 
-  <section class="section section--alt">
+  <section class="section section--alt epk-sec" id="videos" aria-labelledby="epk-videos-title">
     <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">Videos en vivo</p><h2>Para evaluar el show.</h2></div>
-      <ul class="vlist">
-        {VIDEOS.slice(0, 6).map((v) => (
-          <li class="reveal"><a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener"><img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" width="160" height="90" loading="lazy" /><span><strong>{v.titulo}</strong><br /><span class="small muted">{v.fuente}</span></span></a></li>
-        ))}
+      <div class="epk-h" data-head>
+        <p class="eyebrow"><span class="epk-n">03</span>Videos en vivo</p>
+        <h2 id="epk-videos-title">Para evaluar <em>el show</em>.</h2>
+      </div>
+      <ul class="epk-videos" data-stagger="0.08">
+        {videos.map((v) => <li><VideoClip id={v.id} place={`epk-${v.id}`} level="h3" /></li>)}
       </ul>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container two">
-      <div class="reveal">
-        <p class="eyebrow">Repertorio</p>
-        {REPERTORIO.map((r) => (<p><strong>{r.epoca}:</strong> <span class="muted">{r.temas.join(' · ')}</span></p>))}
+  <section class="section epk-sec">
+    <div class="container split split--even epk-two">
+      <div id="repertorio">
+        <div class="epk-h" data-head>
+          <p class="eyebrow"><span class="epk-n">04</span>Repertorio</p>
+          <h2>Por <em>épocas</em>.</h2>
+        </div>
+        <dl class="spec rep reveal">
+          {REPERTORIO.map((r) => (<div><dt>{r.epoca}</dt><dd>{r.temas.join(' · ')}</dd></div>))}
+        </dl>
       </div>
-      <div class="reveal">
-        <p class="eyebrow">Prensa</p>
-        <ul class="list-check">{PRENSA.map((p) => <li><a href={p.url} target="_blank" rel="noopener">{p.medio} · {p.titulo}</a></li>)}</ul>
+      <div id="prensa">
+        <div class="epk-h" data-head>
+          <p class="eyebrow"><span class="epk-n">05</span>Prensa</p>
+          <h2>Notas y <em>entrevistas</em>.</h2>
+        </div>
+        <ul class="rows epk-press reveal">
+          {PRENSA.map((p) => <li><a href={p.url} target="_blank" rel="noopener"><span><strong>{p.medio}</strong><span>{p.titulo}</span></span><span class="epk-out" aria-hidden="true">↗</span></a></li>)}
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="section section--alt">
-    <div class="container"><div class="prose reveal">
-      <p class="eyebrow">Requerimientos técnicos</p>
-      <p>El rider técnico (sonido, iluminación, camarín y tiempos de prueba) se envía junto con la propuesta para cada sala.</p>
-      <ul>
-        <li>Derechos de ejecución pública (SADAIC): a cargo del organizador o la sala, como con cualquier espectáculo musical. Los eventos privados están exentos.</li>
-      </ul>
-    </div></div>
+  <section class="section section--alt epk-sec" id="tecnica" aria-labelledby="tec-title">
+    <div class="container split split--aside">
+      <div class="epk-h" data-head>
+        <p class="eyebrow"><span class="epk-n">06</span>Requerimientos técnicos</p>
+        <h2 id="tec-title">El rider, con <em>la propuesta</em>.</h2>
+      </div>
+      <dl class="spec reveal">
+        <div><dt>Rider técnico</dt><dd>Sonido, iluminación, camarín y tiempos de prueba: se envía junto con la propuesta para cada sala.</dd></div>
+        <div><dt>SADAIC</dt><dd>Derechos de ejecución pública: a cargo del organizador o la sala, como con cualquier espectáculo musical. Los eventos privados están exentos.</dd></div>
+      </dl>
+    </div>
   </section>
 
   <CtaBand titulo="Programemos una fecha." texto="Escribinos con sala, ciudad y fecha tentativa y te enviamos material y condiciones." />
 </Base>
 <style>
-  .two { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1.3fr 1fr; align-items: start; }
-  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
-  .kit { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
-  .kit li { display: flex; align-items: center; gap: 0.7rem; color: var(--ivory-2); flex-wrap: wrap; }
-  .kit :global(.icon) { width: 18px; height: 18px; color: var(--gold); }
-  .vlist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
-  .vlist a { display: flex; gap: 1rem; align-items: center; color: var(--ivory); padding: 0.75rem; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--card); }
-  .vlist a:hover { border-color: var(--line); color: var(--ivory); }
-  .vlist img { width: 120px; height: 68px; object-fit: cover; border-radius: 6px; flex: none; }
+  /* Índice */
+  .epk-index { --over: 1.9rem; position: relative; z-index: 3; margin-top: calc(var(--over) * -1); }
+  .epk-index ol { list-style: none; margin: 0; padding: 0 clamp(0.5rem, 1.5vw, 1.25rem); display: flex; border-radius: 14px; background: linear-gradient(180deg, #1e1e27 0%, #121218 100%); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--line); overflow-x: auto; scrollbar-width: none; }
+  .epk-index ol::-webkit-scrollbar { display: none; }
+  .epk-index li { flex: 1 0 auto; }
+  .epk-index a { display: flex; align-items: baseline; justify-content: center; gap: 0.6rem; min-height: 60px; padding: 1.15rem clamp(0.75rem, 1.6vw, 1.25rem) 0; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ivory-2); white-space: nowrap; transition: color 0.3s var(--ease); }
+  .epk-index a span { font-family: var(--serif); font-size: 1rem; font-weight: 500; letter-spacing: 0.08em; font-variant-numeric: lining-nums; color: var(--gold); }
+  .epk-index a:hover { color: var(--ivory); }
+  .epk-index a:focus-visible { outline-offset: -4px; }
+  @media (prefers-reduced-motion: no-preference) { .epk-index ol { animation: epk-in 1s var(--ease) 0.8s backwards; } }
+  @keyframes epk-in { from { opacity: 0; transform: translateY(24px); } }
+
+  .epk-sec { scroll-margin-top: var(--header-h); }
+  .epk-h { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+  .epk-h h2 { margin: 0; font-size: clamp(1.9rem, 3.6vw, 3rem); }
+  .epk-sub { margin: clamp(2.75rem, 5.5vw, 4.5rem) 0 1.25rem; scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+  .epk-n { font-family: var(--serif); font-size: 1.05rem; font-weight: 500; letter-spacing: 0.08em; font-variant-numeric: lining-nums; color: var(--gold-2); }
+
+  /* Cifras */
+  .epk-cifras { list-style: none; margin: 0 0 clamp(3rem, 6.5vw, 5.5rem); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+  .epk-cifras li { display: flex; flex-direction: column; gap: 0.7rem; padding: clamp(1.4rem, 2.8vw, 2.25rem) clamp(1rem, 2.5vw, 2.25rem); }
+  .epk-cifras li:first-child { padding-left: 0; }
+  .epk-cifras li + li { border-left: 1px solid var(--line-soft); }
+  .epk-cifras strong { font-family: var(--serif); font-size: clamp(2.9rem, 6vw, 5.4rem); font-weight: 500; line-height: 0.86; letter-spacing: -0.03em; font-variant-numeric: lining-nums; color: var(--gold-2); white-space: nowrap; }
+  .epk-cifras li > span { max-width: 26ch; font-size: 0.92rem; line-height: 1.45; color: var(--ivory-2); }
+
+  /* Hoja de prensa */
+  .sheet { position: relative; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--radius); background: linear-gradient(180deg, rgba(243, 237, 226, 0.055), rgba(243, 237, 226, 0.025)); border: 1px solid var(--line-soft); }
+  .sheet::before { content: ''; position: absolute; left: clamp(1.5rem, 3vw, 2.5rem); right: clamp(1.5rem, 3vw, 2.5rem); top: -1px; height: 1px; background: linear-gradient(90deg, var(--gold-2), rgba(201, 169, 97, 0)); }
+  .sheet > p { margin: 0; font-family: var(--serif); font-size: clamp(1.25rem, 1.75vw, 1.5rem); line-height: 1.42; color: var(--ivory); text-wrap: pretty; }
+  .sheet-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--line-soft); }
+  .sheet-foot p { margin: 0; font-size: 0.86rem; color: var(--ivory-3); }
+  .sheet-copy[hidden] { display: none; }
+  .sheet-copy:global(.is-done) { border-color: var(--gold); color: var(--gold-2); }
+
+  /* Tarjeta del kit */
+  .kit-card { padding: clamp(1.5rem, 2.6vw, 2rem); border-radius: var(--radius-lg); background: linear-gradient(180deg, rgba(28, 28, 37, 0.92), rgba(17, 17, 23, 0.92)); border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(243, 237, 226, 0.05); }
+  .kit { list-style: none; margin: 0; padding: 0; }
+  .kit li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 0.85rem; align-items: center; padding: 0.85rem 0; border-top: 1px solid var(--line-soft); font-size: 0.98rem; line-height: 1.35; color: var(--ivory); }
+  .kit :global(.line-icon) { color: var(--gold-2); }
+  .kit .tag { white-space: nowrap; }
+  .kit-btn { width: 100%; margin: 1.25rem 0 1.5rem; white-space: normal; text-align: center; }
+
+  /* Videos */
+  .epk-videos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.5rem) clamp(1rem, 1.8vw, 1.5rem); }
+  .epk-videos li { min-width: 0; }
+
+  /* Repertorio y prensa */
+  .rep > div { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+  .rep dd { font-family: var(--serif); font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.35; }
+  .epk-press a > span:first-child { display: grid; gap: 0.25rem; min-width: 0; }
+  .epk-press strong { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .epk-press a > span:first-child > span { font-family: var(--serif); font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.25; }
+  .epk-out { flex: none; color: var(--gold-2); transition: translate 0.4s var(--ease); }
+  .epk-press a:hover .epk-out { translate: 2px -2px; }
+
+  @media (max-width: 900px) {
+    .kit-card { position: static; }
+    .epk-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 700px) {
+    .epk-index ol { justify-content: flex-start; margin-inline: -1.25rem; padding-inline: 0.75rem; border-radius: 0; }
+    .epk-index li { flex: none; }
+    .epk-cifras { grid-template-columns: minmax(0, 1fr); }
+    .epk-cifras li { flex-direction: row; align-items: center; gap: 1.1rem; padding: 1.25rem 0; }
+    .epk-cifras li + li { border-left: 0; border-top: 1px solid var(--line-soft); }
+    .epk-cifras strong { flex: none; min-width: 2.2em; font-size: clamp(2.5rem, 12vw, 3.4rem); }
+  }
+  @media (max-width: 520px) { .epk-videos { grid-template-columns: minmax(0, 1fr); } }
 </style>
+
+<script>
+  // Copiar la biografía al portapapeles. El botón solo aparece si el navegador puede copiar.
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const source = document.querySelector<HTMLElement>(btn.dataset.copy || '');
+    const label = btn.querySelector('span');
+    if (!source || !label || !navigator.clipboard?.writeText) return;
+    const original = label.textContent;
+    let t = 0;
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText((source.textContent || '').trim());
+        label.textContent = btn.dataset.done || original;
+        btn.classList.add('is-done');
+        clearTimeout(t);
+        t = window.setTimeout(() => { label.textContent = original; btn.classList.remove('is-done'); }, 2600);
+      } catch { /* sin permiso: el texto se puede seleccionar a mano */ }
+    });
+  });
+</script>

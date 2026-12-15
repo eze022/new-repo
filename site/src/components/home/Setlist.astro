@@ -7,8 +7,9 @@ import Icons from '../Icons.astro';
 import { REPERTORIO } from '../../data/contenido';
 import { EPOCAS_EN } from '../../data/en';
 import { waLink } from '../../data/site';
-interface Props { lang?: 'es' | 'en' }
-const { lang = 'es' } = Astro.props;
+//   place: lugar de la página para la analítica del botón de WhatsApp (por defecto, la portada)
+interface Props { lang?: 'es' | 'en'; place?: string }
+const { lang = 'es', place = 'home-repertorio' } = Astro.props;
 const es = lang !== 'en';
 const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 // Cada época se reparte en dos renglones cuando tiene más de tres temas; el corte es el que deja
@@ -54,7 +55,7 @@ const t = es
       <li class="set-end">
         <p class="set-end-big">{t.end}</p>
         <p class="set-end-small">{t.end2}</p>
-        <a class="btn" href={waLink(t.msg, 'home-repertorio')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="home-repertorio"><Icons name="whatsapp" />{t.cta}</a>
+        <a class="btn" href={waLink(t.msg, place)} target="_blank" rel="noopener" data-track="whatsapp_click" data-place={place}><Icons name="whatsapp" />{t.cta}</a>
       </li>
     </ul>
     <div class="container set-foot" aria-hidden="true"><span class="set-bar"><i></i></span></div>

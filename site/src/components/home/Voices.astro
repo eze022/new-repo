@@ -5,8 +5,9 @@
 // Las citas salen de data/contenido.ts → TESTIMONIOS (en /en se muestra la traducción y el original).
 import { TESTIMONIOS } from '../../data/contenido';
 import { TESTIMONIOS_EN } from '../../data/en';
-interface Props { lang?: 'es' | 'en' }
-const { lang = 'es' } = Astro.props;
+//   more={false}: sin el enlace a /prensa-y-opiniones (para usarlo en esa misma página)
+interface Props { lang?: 'es' | 'en'; more?: boolean }
+const { lang = 'es', more = true } = Astro.props;
 const es = lang !== 'en';
 const items = TESTIMONIOS.map((x, i) => (es ? { ...x, original: '' } : { ...x, ...TESTIMONIOS_EN[i], original: x.cita }));
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -44,7 +45,7 @@ const t = es
       <span class="voices-bar" aria-hidden="true"><i data-voices-bar></i></span>
       <button type="button" class="voices-btn" data-voices-next aria-label={t.next}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
     </div>
-    <a class="section-link" href={t.allHref} hreflang={es ? undefined : 'es'}>{t.all} →</a>
+    {more && <a class="section-link" href={t.allHref} hreflang={es ? undefined : 'es'}>{t.all} →</a>}
   </div>
 </section>
 

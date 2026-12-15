@@ -1,66 +1,80 @@
 ---
+// El show: programa en tres momentos (como un programa de mano), el registro en vivo, la entrada sorpresa
+// que se enciende con el scroll, el repertorio horizontal de la portada y lo que hace falta de producción.
+// Solo títulos de canciones, nunca letras.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import VideoEmbed from '../components/VideoEmbed.astro';
+import Still from '../components/Still.astro';
+import VideoClip from '../components/VideoClip.astro';
+import LineIcon from '../components/LineIcon.astro';
+import Setlist from '../components/home/Setlist.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icons from '../components/Icons.astro';
-import { REPERTORIO } from '../data/contenido';
-import { VIDEOS } from '../data/videos';
-const v = VIDEOS.find((x) => x.id === 'gFSRsleQZos')!;
+import { videoById } from '../data/videos';
+const v = videoById('gFSRsleQZos');
+const momentos = [
+  { n: 'I', nombre: 'El romanticismo', temas: ['No sé tú', 'El día que me quieras', 'Hasta que me olvides'], texto: 'Los boleros de "Romances" y las baladas que todos cantan a media voz. El momento de la cena, las parejas y las velas.' },
+  { n: 'II', nombre: 'México', temas: ['La Bikina', 'La media vuelta', 'Si nos dejan'], texto: 'Mariachi en el alma, con la opción de sumar un mariachi real en el formato', link: ['/formatos/show-con-mariachi', 'Sol de México'] },
+  { n: 'III', nombre: 'La fiesta', temas: ['La Incondicional', 'Ahora te puedes marchar', 'Culpable o no', 'Entrégate'], texto: 'El cierre que levanta a todo el salón y termina con fotos entre el público.' },
+];
 ---
 <Base
   title="El Show · Tributo a Luis Miguel en vivo | Luis Rubén Daniele"
   description="Cómo es el show tributo a Luis Miguel de Luis Rubén Daniele: repertorio por épocas, voz en vivo, entrada sorpresa y puesta elegante para cada tipo de evento."
 >
-  <PageHero eyebrow="El show" titulo="Una noche con los clásicos de Luis Miguel, cantados en vivo." texto="Más que un parecido: un espectáculo con repertorio, puesta y oficio construidos durante más de 25 años de shows." />
+  <PageHero eyebrow="El show" titulo="Una noche con los clásicos de Luis Miguel, cantados en vivo." em="cantados en vivo." texto="Más que un parecido: un espectáculo con repertorio, puesta y oficio construidos durante más de 25 años de shows.">
+    <Still slot="media" id="exrNzkIvEc8" frame="hq2" ratio="4 / 5" pos="46% 50%" tilt={3} parallax={-8} reveal={false} eager caption="Golden Jack Slots · Quilmes" />
+  </PageHero>
 
-  <section class="section">
-    <div class="container two">
-      <div class="prose reveal">
-        <h2>Tres momentos, una sola energía.</h2>
-        <p><strong>El romanticismo.</strong> Los boleros de "Romances" y las baladas que todos cantan a media voz: "No sé tú", "El día que me quieras", "Hasta que me olvides". El momento de la cena, las parejas y las velas.</p>
-        <p><strong>México.</strong> "La Bikina", "La media vuelta", "Si nos dejan". Mariachi en el alma, con la opción de sumar un mariachi real en el formato <a href="/formatos/show-con-mariachi">Sol de México</a>.</p>
-        <p><strong>La fiesta.</strong> "La Incondicional", "Ahora te puedes marchar", "Culpable o no", "Entrégate". El cierre que levanta a todo el salón y termina con fotos entre el público.</p>
-        <h3>Entrada sorpresa</h3>
-        <p>El momento más pedido en casamientos, cumpleaños y fiestas de empresa: Luis Rubén aparece entre los invitados cantando, sin anuncio previo. Lo coordinamos con el organizador para que nadie se entere antes.</p>
-      </div>
-      <div class="reveal sticky-aside">
-        <VideoEmbed id={v.id} title={v.titulo} eager />
-        <p class="video-caption">{v.titulo}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--alt">
+  <section class="section prog" aria-labelledby="prog-title">
     <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Repertorio</p>
-        <h2>Los temas que no pueden faltar.</h2>
-        <p>Selección publicada del repertorio. El setlist final se arma con el organizador según el tipo de evento y la duración. Se aceptan temas a pedido.</p>
+      <div class="split prog-top">
+        <div class="section-head">
+          <p class="eyebrow">El programa</p>
+          <h2 id="prog-title">Tres momentos, <em>una sola energía</em>.</h2>
+          <p>El show recorre las épocas de Luis Miguel en tres climas. El setlist final se arma con el organizador según el tipo de evento y la duración.</p>
+        </div>
+        <div class="prog-video" data-reveal="mask"><VideoClip id={v.id} frame="hqdefault" size="lg" place="show" nota="detalle" eager /></div>
       </div>
-      <div class="grid grid-3" style="align-items:start">
-        {REPERTORIO.map((r) => (
-          <div class="card reveal">
-            <h3>{r.epoca}</h3>
-            <ul class="list-check">{r.temas.map((t) => <li>{t}</li>)}</ul>
-          </div>
+      <ol class="acts" data-stagger="0.14">
+        {momentos.map((m) => (
+          <li class="act">
+            <div class="act-head">
+              <span class="act-n" aria-hidden="true">{m.n}</span>
+              <h3>{m.nombre}</h3>
+            </div>
+            <ul class="act-songs">{m.temas.map((t) => <li>{t}</li>)}</ul>
+            <p class="act-text">{m.texto}{m.link && <> <a href={m.link[0]}>{m.link[1]}</a>.</>}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
-  <section class="section">
+  <section class="sorpresa" data-spotlight="50 40" aria-labelledby="sorp-title">
+    <span class="stage-light" aria-hidden="true"></span>
+    <span class="film-grain" aria-hidden="true"></span>
+    <div class="container sorp-grid">
+      <h2 class="eyebrow reveal" data-reveal="left" id="sorp-title">Entrada sorpresa</h2>
+      <p class="manifesto sorp-text" data-scrub-text data-scrub-from="0.45" data-start="top 84%" data-end="bottom 58%">El momento más pedido en casamientos, cumpleaños y fiestas de empresa: Luis Rubén aparece entre los invitados cantando, <em>sin anuncio previo</em>.</p>
+      <p class="sorp-note reveal">Lo coordinamos con el organizador para que nadie se entere antes.</p>
+    </div>
+  </section>
+
+  <Setlist place="show-repertorio" />
+
+  <section class="section prod" aria-labelledby="prod-title">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head">
         <p class="eyebrow">Producción</p>
-        <h2>Lo que necesitamos para que salga perfecto.</h2>
+        <h2 id="prod-title">Lo que necesitamos para que <em>salga perfecto</em>.</h2>
       </div>
-      <div class="grid grid-3">
-        <div class="card reveal"><h3>Sonido</h3><p class="muted">Sistema acorde al espacio, micrófono inalámbrico y un retorno. Si el lugar no tiene equipamiento, lo coordinamos.</p></div>
-        <div class="card reveal"><h3>Iluminación</h3><p class="muted">Un escenario o espacio definido con luz cálida. Para cena shows y salas, el rider técnico se envía con la propuesta.</p></div>
-        <div class="card reveal"><h3>Tiempos</h3><p class="muted">Llegada y prueba de sonido con anticipación. El show se ajusta al cronograma del evento, minuto a minuto.</p></div>
-      </div>
-      <div class="btn-row" style="margin-top:2rem">
+      <ul class="facts facts--lg" data-stagger="0.12">
+        <li><LineIcon name="sliders" size={30} /><h3>Sonido</h3><p>Sistema acorde al espacio, micrófono inalámbrico y un retorno. Si el lugar no tiene equipamiento, lo coordinamos.</p></li>
+        <li><LineIcon name="light" size={30} /><h3>Iluminación</h3><p>Un escenario o espacio definido con luz cálida. Para cena shows y salas, el rider técnico se envía con la propuesta.</p></li>
+        <li><LineIcon name="clock" size={30} /><h3>Tiempos</h3><p>Llegada y prueba de sonido con anticipación. El show se ajusta al cronograma del evento, minuto a minuto.</p></li>
+      </ul>
+      <div class="btn-row prod-links reveal">
         <a class="btn btn--ghost" href="/formatos">Ver los formatos <Icons name="arrow" /></a>
         <a class="btn btn--ghost" href="/para-productores">Información para productores <Icons name="arrow" /></a>
       </div>
@@ -70,6 +84,46 @@ const v = VIDEOS.find((x) => x.id === 'gFSRsleQZos')!;
   <CtaBand />
 </Base>
 <style>
-  .two { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1.1fr 1fr; align-items: start; }
-  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  /* Programa */
+  .prog-top { align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .prog-top .section-head { margin-bottom: 0; }
+  .acts { list-style: none; margin: 0; padding: 0; }
+  .act { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: start; padding: clamp(1.75rem, 3.4vw, 2.75rem) 0; border-top: 1px solid var(--line); }
+  .act:last-child { border-bottom: 1px solid var(--line); }
+  .act-head { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(5.5rem, 9vw, 8rem); }
+  /* Numeral romano en filete, detrás del nombre del momento. */
+  .act-n { position: absolute; left: -0.04em; top: -0.08em; font-family: var(--serif); font-size: clamp(4.4rem, 8vw, 7.4rem); font-weight: 400; line-height: 0.8; color: transparent; -webkit-text-stroke: 1px rgba(201, 169, 97, 0.6); user-select: none; }
+  @supports not (-webkit-text-stroke: 1px black) { .act-n { color: rgba(201, 169, 97, 0.25); } }
+  .act-head h3 { position: relative; margin: 0; font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-style: italic; font-weight: 400; line-height: 1.05; color: var(--gold-2); }
+  .act-songs { list-style: none; margin: 0; padding: 0; font-family: var(--serif); font-size: clamp(1.9rem, 3.5vw, 3.1rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; }
+  .act-songs li { padding: 0.12em 0; }
+  .act-songs li:nth-child(even) { font-style: italic; font-weight: 400; color: rgba(243, 237, 226, 0.78); }
+  .act-text { margin: 0.5rem 0 0; font-size: 0.98rem; line-height: 1.6; color: var(--ivory-2); }
+
+  /* Entrada sorpresa */
+  .sorpresa { overflow: hidden; padding-block: clamp(4.5rem, 10vw, 8.5rem); background: radial-gradient(ellipse 60% 55% at 50% 100%, rgba(107, 31, 42, 0.3), rgba(107, 31, 42, 0) 70%), var(--bg-deep); box-shadow: inset 0 1px 0 var(--line-soft); }
+  @supports (overflow: clip) { .sorpresa { overflow: clip; } }
+  .sorpresa .stage-light { --light-size: 700px; --light-a: 0.1; --mx: 50%; --my: 40%; }
+  .sorpresa .film-grain { -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }
+  .sorp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr); column-gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+  .sorp-grid .eyebrow { margin: 0.9em 0 0; }
+  .sorp-text { margin: 0; max-width: 20em; font-size: clamp(1.85rem, 4.1vw, 3.75rem); line-height: 1.12; letter-spacing: -0.016em; }
+  .sorp-text :global(em) { font-style: italic; color: var(--gold-2); }
+  .sorp-note { grid-column: 2; margin: clamp(1.75rem, 3.5vw, 2.75rem) 0 0; padding-top: 1rem; max-width: 34ch; border-top: 1px solid var(--line); color: var(--ivory-2); }
+
+  /* Producción */
+  .prod-links { margin-top: clamp(2.25rem, 4.5vw, 3.5rem); }
+
+  @media (max-width: 900px) {
+    .prog-top { align-items: start; }
+    .act { grid-template-columns: minmax(0, 1fr); }
+    /* En columna: numeral y nombre lado a lado, sin superponerse. */
+    .act-head { flex-direction: row; align-items: flex-end; justify-content: flex-start; gap: 0.9rem; min-height: 0; }
+    .act-n { position: static; font-size: clamp(3.4rem, 13vw, 4.4rem); }
+    .act-head h3 { padding-bottom: 0.1em; }
+    .act-text { max-width: 52ch; }
+    .sorp-grid { grid-template-columns: minmax(0, 1fr); }
+    .sorp-grid .eyebrow { margin: 0 0 1.25rem; }
+    .sorp-note { grid-column: 1; }
+  }
 </style>

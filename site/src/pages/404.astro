@@ -2,10 +2,24 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Icons from '../components/Icons.astro';
+const destinos = [['/el-show', 'El show'], ['/formatos', 'Formatos'], ['/agenda', 'Agenda'], ['/videos', 'Videos'], ['/contacto', 'Contacto']];
 ---
 <Base title="Página no encontrada · Luis Rubén Daniele" description="La página que buscás no existe.">
   <PageHero eyebrow="Error 404" titulo="Esta página se fue del escenario." em="se fue del escenario." texto="El enlace no existe o cambió de lugar." palabra="404">
-    <div class="btn-row"><a class="btn btn--ghost" href="/">Volver al inicio</a><a class="btn btn--ghost" href="/contacto">Contacto</a></div>
+    <div class="btn-row"><a class="btn btn--ghost" href="/">Volver al inicio <Icons name="arrow" /></a><a class="btn btn--ghost" href="/contacto">Contacto</a></div>
   </PageHero>
+  <section class="section section--tight">
+    <div class="container">
+      <h2 class="eyebrow reveal" data-reveal="left">El programa sigue por acá</h2>
+      <ul class="rows nf-rows" data-stagger="0.07">
+        {destinos.map(([href, nombre]) => <li><a href={href}><span>{nombre}</span><Icons name="arrow" /></a></li>)}
+      </ul>
+    </div>
+  </section>
   <CtaBand />
 </Base>
+<style>
+  .nf-rows span { font-family: var(--serif); font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.016em; }
+  .nf-rows :global(a) { min-height: 76px; }
+</style>

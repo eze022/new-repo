@@ -1,11 +1,21 @@
 ---
+// Videos: el registro destacado a lo ancho (muerde el borde del hero), el resto en un mural que mezcla
+// apaisados y verticales, y los destacados de Instagram. Cada video es un enlace a YouTube que, con JS,
+// se abre en el lightbox. Imágenes: solo miniaturas públicas de los videos listados en data/videos.ts.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import VideoEmbed from '../components/VideoEmbed.astro';
+import VideoClip from '../components/VideoClip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icons from '../components/Icons.astro';
 import { VIDEOS, INSTAGRAM_POSTS } from '../data/videos';
-import { SITE } from '../data/site';
+import { SITE, HERO } from '../data/site';
+const main = VIDEOS.find((v) => v.destacado) ?? VIDEOS[0];
+const resto = VIDEOS.filter((v) => v.id !== main.id);
+// El mural se arma en filas de 12 columnas: dos apaisados (5 + 5) y un vertical (2). Los verticales van
+// uno al final de la primera fila y otro al principio de la segunda.
+const apaisados = resto.filter((v) => !v.vertical);
+const verticales = resto.filter((v) => v.vertical);
+const mural = [...apaisados.slice(0, 2), ...verticales.slice(0, 2), ...apaisados.slice(2), ...verticales.slice(2)];
 const jsonLd = VIDEOS.filter((v) => v.uploadDate).map((v) => ({
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
@@ -21,52 +31,116 @@ const jsonLd = VIDEOS.filter((v) => v.uploadDate).map((v) => ({
   description="Videos en vivo del doble tributo a Luis Miguel: Trilenium Casino, Telefe, shows con banda y los últimos reels de Instagram."
   jsonLd={jsonLd}
 >
-  <PageHero eyebrow="Videos" titulo="Así se vive el show." texto="Registros en vivo de casinos, televisión y eventos. Todos los videos se reproducen al hacer clic." />
-  <section class="section">
+  <PageHero eyebrow="Videos" titulo="Así se vive el show." em="el show." texto="Registros en vivo de casinos, televisión y eventos. Todos los videos se reproducen al hacer clic." />
+
+  <section class="vfeat" aria-labelledby="vfeat-title">
     <div class="container">
-      <h2 class="sr-only">Videos en YouTube</h2>
-      <div class="grid grid-2">
-        {VIDEOS.map((v, i) => (
-          <div class="reveal">
-            <VideoEmbed id={v.id} title={v.titulo} eager={i < 2} />
-            <h3 class="clip-title">{v.titulo}</h3>
-            <p class="small muted">{v.nota} · {v.fuente}</p>
-          </div>
-        ))}
+      <h2 class="sr-only" id="vfeat-title">Videos en YouTube</h2>
+      <div class="vfeat-card">
+        <VideoClip id={main.id} size="lg" place="videos-destacado" poster={{ jpg: HERO.poster, webp: HERO.posterWebp }} pos="40% 30%" nota="detalle" level="h3" eager />
       </div>
     </div>
   </section>
-  <section class="section section--alt">
+
+  <section class="section vwall-sec" aria-labelledby="vwall-title">
     <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Instagram</p>
-        <h2>Destacados de Instagram</h2>
-        <p>Reels y fotos publicados por el propio artista en {SITE.instagramHandle}.</p>
+      <div class="section-head">
+        <p class="eyebrow">Más registros</p>
+        <h2 id="vwall-title">Televisión, salas y <em>archivo</em>.</h2>
       </div>
-      <div class="grid grid-3">
-        {INSTAGRAM_POSTS.map((p, i) => (
-          <a class="card card--link ig-card reveal" href={p.url} target="_blank" rel="noopener">
-            <span class="ig-top"><Icons name="instagram" /><span class="tag tag--muted">{p.tipo}</span></span>
-            <h3>{p.titulo}</h3>
-            <p class="small muted" style="margin:0">{p.detalle}</p>
-            <span class="ig-more">Ver en Instagram <Icons name="arrow" /></span>
-          </a>
+      <ul class="vwall" data-stagger="0.08">
+        {mural.map((v) => (
+          <li class:list={{ tall: v.vertical }}><VideoClip id={v.id} place={`videos-${v.id}`} nota={v.vertical ? undefined : 'detalle'} level="h3" /></li>
         ))}
+        <li class="vwall-more">
+          <p class="eyebrow">Seguir viendo</p>
+          <ul class="rows">
+            <li><a href={SITE.youtube} target="_blank" rel="noopener"><span class="vm-name"><Icons name="youtube" />Canal de YouTube</span><Icons name="arrow" /></a></li>
+            <li><a href={SITE.instagram} target="_blank" rel="noopener"><span class="vm-name"><Icons name="instagram" />{SITE.instagramHandle}</span><Icons name="arrow" /></a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt ig" aria-labelledby="ig-title">
+    <div class="container">
+      <div class="ig-head">
+        <div class="section-head">
+          <p class="eyebrow">Instagram</p>
+          <h2 id="ig-title">Destacados de <em>Instagram</em>.</h2>
+          <p>Reels y fotos publicados por el propio artista en {SITE.instagramHandle}.</p>
+        </div>
+        <a class="btn btn--ghost reveal" href={SITE.instagram} target="_blank" rel="noopener"><Icons name="instagram" />Seguir en Instagram</a>
       </div>
-      <div class="btn-row" style="margin-top:2rem">
-        <a class="btn btn--ghost" href={SITE.instagram} target="_blank" rel="noopener"><Icons name="instagram" />Seguir en Instagram</a>
-        <a class="btn btn--ghost" href={SITE.youtube} target="_blank" rel="noopener"><Icons name="youtube" />Canal de YouTube</a>
-      </div>
+      <ul class="ig-grid" data-stagger="0.08">
+        {INSTAGRAM_POSTS.map((p, i) => (
+          <li>
+            <a class="card card--link ig-card" href={p.url} target="_blank" rel="noopener">
+              <span class="ig-top"><span class="ig-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span class="tag tag--muted">{p.tipo}</span></span>
+              <h3>{p.titulo}</h3>
+              <p class="ig-det">{p.detalle}</p>
+              <span class="ig-more">Ver en Instagram <span aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
   <CtaBand />
 </Base>
 <style>
-  .ig-card { display: flex; flex-direction: column; gap: 0.5rem; }
-  .ig-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
-  .ig-top :global(.icon) { width: 22px; height: 22px; color: var(--gold); }
-  .ig-card h3 { font-size: 1.4rem; margin: 0; }
-  .ig-more { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--gold-2); font-size: 0.9rem; font-weight: 600; margin-top: 0.75rem; }
-  .ig-more :global(.icon) { width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
-  .ig-card:hover .ig-more :global(.icon) { transform: translateX(4px); }
+  /* Destacado: muerde el borde del hero. */
+  .vfeat { --over: clamp(2rem, 5vw, 4rem); position: relative; z-index: 3; margin-top: calc(var(--over) * -1); }
+  .vfeat-card :global(.vclip-name) { font-size: clamp(1.6rem, 2.8vw, 2.4rem); letter-spacing: -0.012em; }
+  @media (prefers-reduced-motion: no-preference) { .vfeat-card { animation: vfeat-in 1.2s var(--ease) 0.7s backwards; } }
+  @keyframes vfeat-in { from { opacity: 0; transform: translateY(40px) scale(0.985); } }
+
+  /* Mural */
+  .vwall-sec { padding-top: clamp(4rem, 8vw, 6.5rem); }
+  .vwall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2rem, 3.5vw, 3rem) clamp(1rem, 2vw, 1.5rem); }
+  .vwall > li { grid-column: span 5; min-width: 0; }
+  .vwall > li.tall { grid-column: span 2; }
+  .vwall > li.vwall-more { grid-column: span 7; align-self: center; padding-left: clamp(0rem, 3vw, 3rem); }
+  .vwall-more .eyebrow { margin-bottom: 0.9rem; }
+  .vm-name { display: inline-flex; align-items: center; gap: 0.9rem; min-width: 0; font-family: var(--serif); font-size: clamp(1.2rem, 2.2vw, 1.9rem); font-weight: 500; line-height: 1.1; overflow-wrap: anywhere; }
+  .vm-name :global(.icon) { width: 22px; height: 22px; flex: none; }
+  /* Las miniaturas de una misma fila comparten alto: el vertical se estira hasta el de los apaisados. */
+  @supports (grid-template-rows: subgrid) {
+    @media (min-width: 1001px) {
+      .vwall > li:not(.vwall-more) { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }
+      .vwall > li :global(.vclip) { grid-row: 1 / -1; grid-template-rows: subgrid; }
+      .vwall > li.tall :global(.vclip-thumb) { aspect-ratio: auto; min-height: 100%; }
+      .vwall > li.vwall-more { grid-row: span 2; }
+    }
+  }
+  @media (max-width: 1000px) {
+    .vwall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vwall > li, .vwall > li.tall { grid-column: span 1; }
+    .vwall > li.tall :global(.vclip-thumb) { aspect-ratio: 1 / 1; }
+    .vwall > li.vwall-more { grid-column: span 1; padding-left: 0; }
+  }
+  @media (max-width: 640px) {
+    .vwall > li { grid-column: 1 / -1; }
+    .vwall > li.tall { grid-column: span 1; }
+    .vwall > li.tall :global(.vclip-thumb) { aspect-ratio: 3 / 4; }
+    .vwall > li.vwall-more { grid-column: 1 / -1; }
+  }
+
+  /* Instagram */
+  .ig-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2rem; margin-bottom: clamp(2.25rem, 4.5vw, 4rem); }
+  .ig-head .section-head { margin-bottom: 0; }
+  .ig-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.5rem); }
+  .ig-grid li { display: grid; }
+  .ig-card { display: flex; flex-direction: column; }
+  .ig-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  .ig-n { font-family: var(--serif); font-size: 1rem; font-weight: 500; letter-spacing: 0.14em; font-variant-numeric: lining-nums; color: var(--gold); }
+  .ig-card h3 { margin: 0 0 0.6rem; font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 500; line-height: 1.08; }
+  .ig-det { flex: 1; margin: 0; font-size: 0.93rem; line-height: 1.5; color: var(--ivory-2); }
+  .ig-more { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); font-size: 0.9rem; font-weight: 500; color: var(--ivory-2); transition: color 0.3s var(--ease); }
+  .ig-more span { color: var(--gold-2); transition: translate 0.4s var(--ease); }
+  .ig-card:hover .ig-more { color: var(--ivory); }
+  .ig-card:hover .ig-more span { translate: 2px -2px; }
+  @media (max-width: 900px) { .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .ig-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -1,0 +1,66 @@
+---
+// Cuerpo de las páginas de contacto (/contacto y /en/contact): formulario de cotización, canales directos
+// y los tres pasos de la contratación. Los datos de contacto salen de data/site.ts.
+import ContactForm from './ContactForm.astro';
+import Steps from './Steps.astro';
+import Icons from './Icons.astro';
+import { SITE, waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../data/site';
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const es = lang !== 'en';
+---
+<section class="section contact">
+  <div class="container split split--wide">
+    <div class="reveal"><ContactForm lang={lang} /></div>
+    <aside class="sticky-aside contact-aside" data-stagger="0.1">
+      <div>
+        <h2 class="eyebrow">{es ? 'Directo' : 'Direct'}</h2>
+        <ul class="direct">
+          <li><a href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, es ? 'contacto' : 'contact-en')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="contact"><span class="direct-i"><Icons name="whatsapp" /></span><span><strong>WhatsApp</strong><span>{SITE.phoneDisplay}</span></span></a></li>
+          <li><a href={`tel:${SITE.phoneTel}`} data-track="call_click" data-place="contact"><span class="direct-i"><Icons name="phone" /></span><span><strong>{es ? 'Teléfono' : 'Phone'}</strong><span>{es ? 'Llamar al' : 'Call'} {SITE.phoneDisplay}</span></span></a></li>
+          <li><a href={SITE.instagram} target="_blank" rel="noopener"><span class="direct-i"><Icons name="instagram" /></span><span><strong>Instagram</strong><span>{SITE.instagramHandle}</span></span></a></li>
+          {es && <li><a href={SITE.facebook} target="_blank" rel="noopener"><span class="direct-i"><Icons name="facebook" /></span><span><strong>Facebook</strong><span>Doble Tributo a Luis Miguel por Luis Rubén</span></span></a></li>}
+        </ul>
+      </div>
+      {es ? (
+        <dl class="spec contact-spec">
+          <div><dt>Atención</dt><dd>{SITE.responseSla}. Buenos Aires, Argentina (UTC−3).</dd></div>
+          <div><dt>Productores y salas</dt><dd><a href="/para-productores">Material de prensa, repertorio y requerimientos técnicos →</a></dd></div>
+        </dl>
+      ) : (
+        <p class="contact-note">Based in Buenos Aires, Argentina (UTC−3). Enquiries in English are welcome. International bookings considered; travel costs quoted separately.</p>
+      )}
+    </aside>
+  </div>
+</section>
+
+<section class="section section--alt contact-steps">
+  <div class="container split split--aside">
+    <div data-head>
+      <p class="eyebrow">{es ? 'Cómo funciona' : 'How it works'}</p>
+      {es ? <h2>De la consulta a la fecha, en <em>tres pasos</em>.</h2> : <h2>From first message to your date, in <em>three steps</em>.</h2>}
+    </div>
+    <Steps lang={lang} />
+  </div>
+</section>
+
+<style>
+  .contact { padding-top: clamp(3rem, 7vw, 5.5rem); }
+  .contact-aside { display: grid; gap: clamp(1.75rem, 3.5vw, 2.5rem); }
+  .contact-aside .eyebrow { margin-bottom: 0.9rem; }
+  .direct { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-soft); }
+  .direct li { border-bottom: 1px solid var(--line-soft); }
+  .direct a { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 1rem; align-items: center; min-height: 72px; padding: 0.8rem 0.35rem; color: var(--ivory); transition: background 0.4s var(--ease); }
+  .direct a:hover { background: linear-gradient(90deg, rgba(201, 169, 97, 0.08), rgba(201, 169, 97, 0)); color: var(--ivory); }
+  .direct-i { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--gold-2); transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease); }
+  .direct-i :global(.icon) { width: 19px; height: 19px; }
+  .direct a:hover .direct-i { background: var(--gold); border-color: var(--gold); color: #15120a; }
+  .direct a > span:last-child { display: grid; gap: 0.1rem; min-width: 0; }
+  .direct strong { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .direct a > span:last-child > span { font-family: var(--serif); font-size: clamp(1.2rem, 1.7vw, 1.4rem); line-height: 1.2; overflow-wrap: anywhere; }
+  .contact-spec > div { grid-template-columns: minmax(0, 1fr); }
+  .contact-spec dd { font-size: 0.96rem; color: var(--ivory-2); }
+  .contact-note { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--line-soft); font-size: 0.93rem; line-height: 1.6; color: var(--ivory-2); }
+  .contact-steps h2 { margin: 0; max-width: 12ch; }
+  @media (max-width: 900px) { .contact-aside { position: static; } .contact-steps h2 { max-width: 16ch; } }
+</style>

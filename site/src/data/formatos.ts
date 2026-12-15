@@ -12,6 +12,15 @@ export interface Formato {
   seoDescription: string;
 }
 
+// Ícono de línea (components/LineIcon.astro) de cada ítem de "incluye", en el mismo orden.
+export const FORMATO_ICONOS: Record<string, string[]> = {
+  'cena-show': ['mic', 'camera', 'sliders'],
+  'eventos-corporativos': ['clock', 'spark', 'clipboard'],
+  'eventos-privados': ['gift', 'note', 'camera'],
+  'casinos-y-teatros': ['image', 'note', 'clipboard'],
+  'show-con-mariachi': ['note', 'mic', 'file'],
+};
+
 // Duraciones y line-up: TODO confirmar con el artista. Los valores son orientativos
 // a partir de registros públicos de shows de 40 a 60 minutos.
 export const FORMATOS: Formato[] = [

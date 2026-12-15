@@ -1,9 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import ContactForm from '../components/ContactForm.astro';
-import Icons from '../components/Icons.astro';
-import { SITE, waLink, WA_DEFAULT_ES } from '../data/site';
+import ContactBlock from '../components/ContactBlock.astro';
 ---
 <Base
   title="Contacto y Cotización · Tributo a Luis Miguel | Luis Rubén Daniele"
@@ -11,34 +9,6 @@ import { SITE, waLink, WA_DEFAULT_ES } from '../data/site';
   alternate={{ es: '/contacto', en: '/en/contact' }}
   hideMobileBar
 >
-  <PageHero eyebrow="Contacto" titulo="Contanos sobre tu evento." texto="Un minuto, sin registro. Recibís la propuesta directamente por WhatsApp." />
-  <section class="section">
-    <div class="container two">
-      <div><ContactForm /></div>
-      <aside class="reveal sticky-aside">
-        <div class="card">
-          <p class="eyebrow">Directo</p>
-          <ul class="direct">
-            <li><Icons name="whatsapp" /><div><strong>WhatsApp</strong><br /><a href={waLink(WA_DEFAULT_ES, 'contacto')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="contact">{SITE.phoneDisplay}</a></div></li>
-            <li><Icons name="phone" /><div><strong>Teléfono</strong><br /><a href={`tel:${SITE.phoneTel}`} data-track="call_click" data-place="contact">Llamar al {SITE.phoneDisplay}</a></div></li>
-            <li><Icons name="instagram" /><div><strong>Instagram</strong><br /><a href={SITE.instagram} target="_blank" rel="noopener">{SITE.instagramHandle}</a></div></li>
-            <li><Icons name="facebook" /><div><strong>Facebook</strong><br /><a href={SITE.facebook} target="_blank" rel="noopener">Doble Tributo a Luis Miguel por Luis Rubén</a></div></li>
-          </ul>
-          <hr class="rule" style="margin:1.5rem 0" />
-          <p class="eyebrow">Atención</p>
-          <p class="muted" style="margin:0">{SITE.responseSla}. Buenos Aires, Argentina (UTC−3).</p>
-          <hr class="rule" style="margin:1.5rem 0" />
-          <p class="eyebrow">Productores y salas</p>
-          <p class="muted" style="margin:0"><a href="/para-productores">Material de prensa, repertorio y requerimientos técnicos →</a></p>
-        </div>
-      </aside>
-    </div>
-  </section>
+  <PageHero eyebrow="Contacto" titulo="Contanos sobre tu evento." em="tu evento." texto="Un minuto, sin registro. Recibís la propuesta directamente por WhatsApp." />
+  <ContactBlock />
 </Base>
-<style>
-  .two { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1.3fr 1fr; align-items: start; }
-  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
-  .direct { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
-  .direct li { display: flex; gap: 0.9rem; align-items: flex-start; }
-  .direct :global(.icon) { width: 22px; height: 22px; color: var(--gold); margin-top: 0.2rem; }
-</style>

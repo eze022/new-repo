@@ -1,4 +1,6 @@
 ---
+// Formulario de cotización: campos de subrayado (como la mini-consulta del hero) en tres tramos numerados.
+// Al enviar arma el mensaje y abre WhatsApp; si hay SITE.formEndpoint, además manda una copia.
 import Icons from './Icons.astro';
 import { SITE, waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../data/site';
 interface Props { lang?: 'es' | 'en'; tipoInicial?: string }
@@ -8,14 +10,16 @@ const tipos = es
   ? ['Cena show', 'Evento corporativo', 'Casamiento', 'Fiesta de 15', 'Cumpleaños / aniversario', 'Casino / teatro', 'Gala solidaria', 'Show con mariachi', 'Internacional', 'Otro']
   : ['Dinner show', 'Corporate event', 'Wedding', 'Quinceañera', 'Birthday / anniversary', 'Casino / theatre', 'Charity gala', 'Show with mariachi', 'International', 'Other'];
 const t = es
-  ? { nombre: 'Nombre', wa: 'WhatsApp', tipo: 'Tipo de evento', fecha: 'Fecha del evento', ciudad: 'Ciudad / lugar', invitados: 'Cantidad de invitados', mensaje: 'Contanos sobre tu evento', enviar: 'Pedir cotización por WhatsApp', nota: 'Al enviar se abre WhatsApp con tu consulta ya escrita. Sin registro, sin spam.', elegir: 'Elegí una opción', ph: 'Horario, momento del show, si querés entrada sorpresa, etc.' }
-  : { nombre: 'Name', wa: 'WhatsApp / phone', tipo: 'Event type', fecha: 'Event date', ciudad: 'City / venue', invitados: 'Number of guests', mensaje: 'Tell us about your event', enviar: 'Request a quote on WhatsApp', nota: 'Sending opens WhatsApp with your request pre-filled. No sign-up, no spam.', elegir: 'Choose an option', ph: 'Timing, surprise entrance, special songs, etc.' };
+  ? { nombre: 'Nombre', wa: 'WhatsApp', tipo: 'Tipo de evento', fecha: 'Fecha del evento', ciudad: 'Ciudad / lugar', invitados: 'Cantidad de invitados', mensaje: 'Contanos sobre tu evento', enviar: ['Pedir cotización', ' por WhatsApp'], nota: 'Al enviar se abre WhatsApp con tu consulta ya escrita. Sin registro, sin spam.', elegir: 'Elegí una opción', ph: 'Horario, momento del show, si querés entrada sorpresa, etc.', pasos: ['Tus datos', 'El evento', 'Los detalles'], opcional: 'opcional' }
+  : { nombre: 'Name', wa: 'WhatsApp / phone', tipo: 'Event type', fecha: 'Event date', ciudad: 'City / venue', invitados: 'Number of guests', mensaje: 'Tell us about your event', enviar: ['Request a quote', ' on WhatsApp'], nota: 'Sending opens WhatsApp with your request pre-filled. No sign-up, no spam.', elegir: 'Choose an option', ph: 'Timing, surprise entrance, special songs, etc.', pasos: ['Your details', 'The event', 'The details'], opcional: 'optional' };
 ---
 <form class="form contact-form" method="post" action={SITE.formEndpoint || undefined} data-wa={SITE.whatsappNumber} data-lang={lang} novalidate>
+  <p class="form-step"><span aria-hidden="true">1</span>{t.pasos[0]}</p>
   <div class="form-row">
     <div class="field"><label for="f-nombre">{t.nombre}</label><input id="f-nombre" name="nombre" required autocomplete="name" /></div>
     <div class="field"><label for="f-wa">{t.wa}</label><input id="f-wa" name="whatsapp" type="tel" required autocomplete="tel" placeholder="+54 9 11 ..." /></div>
   </div>
+  <p class="form-step"><span aria-hidden="true">2</span>{t.pasos[1]}</p>
   <div class="form-row">
     <div class="field">
       <label for="f-tipo">{t.tipo}</label>
@@ -24,24 +28,39 @@ const t = es
         {tipos.map((x) => <option value={x} selected={x === tipoInicial}>{x}</option>)}
       </select>
     </div>
-    <div class="field"><label for="f-fecha">{t.fecha}</label><input id="f-fecha" name="fecha" type="date" /></div>
+    <div class="field"><label for="f-fecha">{t.fecha} <small>{t.opcional}</small></label><input id="f-fecha" name="fecha" type="date" /></div>
   </div>
   <div class="form-row">
-    <div class="field"><label for="f-ciudad">{t.ciudad}</label><input id="f-ciudad" name="ciudad" autocomplete="address-level2" /></div>
-    <div class="field"><label for="f-invitados">{t.invitados}</label><input id="f-invitados" name="invitados" type="number" min="1" inputmode="numeric" /></div>
+    <div class="field"><label for="f-ciudad">{t.ciudad} <small>{t.opcional}</small></label><input id="f-ciudad" name="ciudad" autocomplete="address-level2" /></div>
+    <div class="field"><label for="f-invitados">{t.invitados} <small>{t.opcional}</small></label><input id="f-invitados" name="invitados" type="number" min="1" inputmode="numeric" /></div>
   </div>
-  <div class="field"><label for="f-mensaje">{t.mensaje}</label><textarea id="f-mensaje" name="mensaje" placeholder={t.ph}></textarea></div>
+  <p class="form-step"><span aria-hidden="true">3</span>{t.pasos[2]}</p>
+  <div class="field"><label for="f-mensaje">{t.mensaje} <small>{t.opcional}</small></label><textarea id="f-mensaje" name="mensaje" placeholder={t.ph}></textarea></div>
   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
-  <div class="btn-row">
-    <button class="btn btn--lg" type="submit"><Icons name="whatsapp" />{t.enviar}</button>
+  <div class="form-send">
+    <button class="btn btn--lg" type="submit"><Icons name="whatsapp" /><span>{t.enviar[0]}<span class="form-send-wa">{t.enviar[1]}</span></span></button>
+    <p class="form-note">{t.nota}</p>
   </div>
-  <p class="small muted" style="margin:0">{t.nota}</p>
   <p class="form-error small" role="alert" hidden></p>
 </form>
 <noscript>
   <p>{es ? 'El formulario necesita JavaScript. Escribinos directo por WhatsApp:' : 'The form needs JavaScript. Message us directly on WhatsApp:'}</p>
   <p><a class="btn btn--lg" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'form-nojs')} target="_blank" rel="noopener"><Icons name="whatsapp" />{es ? 'Consultar fecha' : 'Check your date'}</a></p>
 </noscript>
+
+<style>
+  .contact-form { gap: clamp(1.25rem, 2.2vw, 1.6rem); padding: clamp(1.5rem, 3.4vw, 2.75rem); border-radius: var(--radius-lg); background: linear-gradient(180deg, rgba(28, 28, 37, 0.82), rgba(14, 14, 19, 0.9)); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(243, 237, 226, 0.06); }
+  /* Tramo numerado: numeral en itálica dorada y filete hasta el borde. */
+  .form-step { display: flex; align-items: center; gap: 0.9rem; margin: 0; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+  .form-step:not(:first-child) { margin-top: clamp(0.5rem, 1.4vw, 1rem); }
+  .form-step span { font-family: var(--serif); font-size: 2.1rem; font-style: italic; font-weight: 400; line-height: 0.8; letter-spacing: 0; font-variant-numeric: lining-nums; color: var(--gold-2); }
+  .form-step::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), rgba(201, 169, 97, 0)); }
+  .form-send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; margin-top: 0.5rem; }
+  .form-note { flex: 1 1 15rem; margin: 0; font-size: 0.86rem; line-height: 1.5; color: var(--ivory-3); }
+  @media (max-width: 640px) { .contact-form { padding-inline: 1.25rem; } .form-send .btn { width: 100%; padding-inline: 1rem; font-size: 1rem; } }
+  /* Teléfonos angostos: el ícono ya dice WhatsApp; el botón queda en un renglón. */
+  @media (max-width: 400px) { .form-send-wa { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+</style>
 
 <script>
   const form = document.querySelector<HTMLFormElement>('.contact-form');

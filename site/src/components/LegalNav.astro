@@ -1,0 +1,22 @@
+---
+// Lateral de las páginas legales: los dos documentos y el contacto. Sobrio, sin movimiento propio.
+import { SITE } from '../data/site';
+interface Props { actual: 'aviso-legal' | 'privacidad' }
+const { actual } = Astro.props;
+const docs = [['aviso-legal', 'Aviso legal'], ['privacidad', 'Política de privacidad']];
+---
+<aside class="sticky-aside legal-nav">
+  <p class="eyebrow">Documentos</p>
+  <ul class="rows">
+    {docs.map(([slug, nombre]) => <li><a href={`/${slug}`} aria-current={slug === actual ? 'page' : undefined}><span>{nombre}</span></a></li>)}
+  </ul>
+  <p class="legal-contact">Consultas sobre estos textos: WhatsApp <a href={`https://wa.me/${SITE.whatsappNumber}`} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="legal">{SITE.phoneDisplay}</a>.</p>
+</aside>
+<style>
+  .legal-nav .eyebrow { margin-bottom: 0.9rem; }
+  .legal-nav a[aria-current='page'] { color: var(--gold-2); }
+  .legal-nav a[aria-current='page']::after { content: ''; width: 7px; height: 7px; margin-right: 0.35rem; border: 1px solid var(--gold); transform: rotate(45deg); }
+  .legal-nav :global(.rows) span { font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; }
+  .legal-contact { margin: 1.5rem 0 0; font-size: 0.9rem; line-height: 1.6; color: var(--ivory-3); }
+  @media (max-width: 900px) { .legal-nav { position: static; order: 2; } }
+</style>

@@ -1,22 +1,45 @@
 ---
+// Formatos: el índice completo en renglones grandes (número, nombre, para quién es, duración) y, debajo,
+// cómo se contrata. Todo sale de data/formatos.ts.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import FormatoCard from '../../components/FormatoCard.astro';
+import HowItWorks from '../../components/home/HowItWorks.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Icons from '../../components/Icons.astro';
 import { FORMATOS } from '../../data/formatos';
+import { waLink, WA_DEFAULT_ES } from '../../data/site';
 ---
 <Base
   title="Formatos del Show Tributo a Luis Miguel | Luis Rubén Daniele"
   description="Cinco formatos del tributo a Luis Miguel: cena show, eventos corporativos, eventos privados, casinos y teatros, y show con mariachi. Duración y producción a medida."
 >
-  <PageHero eyebrow="Formatos" titulo="Un show para cada tipo de evento." texto="Cinco formatos probados en salones, casinos y empresas de Argentina. Elegí el tuyo y pedí una cotización en un minuto." />
-  <section class="section">
+  <PageHero eyebrow="Formatos" titulo="Un show para cada tipo de evento." em="cada tipo de evento." texto="Cinco formatos probados en salones, casinos y empresas de Argentina. Elegí el tuyo y pedí una cotización en un minuto." cta>
+    <div class="btn-row">
+      <a class="btn" href={waLink(WA_DEFAULT_ES, 'formatos')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="formatos"><Icons name="whatsapp" />Consultar fecha</a>
+      <a class="btn btn--ghost" href="/contacto" data-track="quote_link" data-place="formatos">Pedir cotización <Icons name="arrow" /></a>
+    </div>
+  </PageHero>
+
+  <section class="section fmt-sec" aria-labelledby="fmt-title">
     <div class="container">
-      <h2 class="sr-only">Los cinco formatos</h2>
-      <div class="grid grid--5">
-        {FORMATOS.map((f, i) => <FormatoCard formato={f} index={i} />)}
+      <div class="fmt-head">
+        <h2 class="eyebrow reveal" data-reveal="left" id="fmt-title">Los {FORMATOS.length} formatos</h2>
+        <p class="fmt-hint reveal">Duraciones orientativas: el show se adapta al cronograma de tu evento.</p>
       </div>
+      <ol class="fmt-list" data-stagger="0.1">
+        {FORMATOS.map((f, i) => <FormatoCard formato={f} index={i} />)}
+      </ol>
     </div>
   </section>
+
+  <HowItWorks />
   <CtaBand />
 </Base>
+<style>
+  .fmt-sec { padding-top: clamp(3rem, 7vw, 5.5rem); }
+  .fmt-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
+  .fmt-head .eyebrow { margin: 0; }
+  .fmt-hint { margin: 0; font-size: 0.9rem; color: var(--ivory-3); }
+  .fmt-list { list-style: none; margin: 0; padding: 0; }
+</style>

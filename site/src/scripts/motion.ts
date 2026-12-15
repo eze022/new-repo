@@ -13,6 +13,7 @@
 //   .reveal · data-reveal="rise|fade|scale|left|right|mask|mask-up|mask-x" · data-delay="0.2"
 //   data-stagger="0.08" (hijos en cascada) · .section-head / data-head (bajada + titular por líneas + texto)
 //   data-split="lines|words|chars" · data-scrub-text · data-count · data-parallax="12" · data-scrub-rise
+//   data-draw (+ data-draw-step): trazo que se dibuja con el scroll
 //   data-magnetic · data-spotlight (+ .stage-light) · data-pin-grow · data-pin-x (+ data-pin-track)
 //   .scroll-progress (filete de avance bajo el header)
 import { gsap } from 'gsap';
@@ -283,6 +284,33 @@ function setup(ctx: gsap.Context) {
       gsap.set(inner, { yPercent: 100 });
       once(el, 'top 96%', () => gsap.to(inner, { yPercent: 0, duration: 1.5, ease: EASE, clearProps: 'transform' }));
     }
+  });
+
+  // ---------------------------------------------------------------------------------------------
+  // Trazo que se dibuja con el scroll (línea de tiempo). El script pone .is-drawing, mueve --p de 0 a 1
+  // mientras el bloque cruza la pantalla y marca con .is-lit cada [data-draw-step] que el trazo ya alcanzó.
+  //   <ol class="timeline" data-draw>…<li data-draw-step>…</li>…</ol>
+  //   Opcionales: data-start="top 62%" data-end="bottom 62%"
+  // El dibujo es CSS: sin .is-drawing (sin JS, movimiento reducido) la línea está completa y todo encendido.
+  // Corre también en táctil: es una variable CSS por cuadro, sin pin.
+  // ---------------------------------------------------------------------------------------------
+  $$('[data-draw]').forEach((el) => {
+    const steps = $$('[data-draw-step]', el);
+    let lit = -1;
+    const paint = (p: number) => {
+      el.style.setProperty('--p', p.toFixed(4));
+      const box = el.getBoundingClientRect();
+      const y = box.top + p * box.height;
+      let n = 0;
+      steps.forEach((s) => { const r = s.getBoundingClientRect(); if (r.top + r.height / 2 <= y + 1) n++; });
+      if (n === lit) return;
+      lit = n;
+      steps.forEach((s, i) => s.classList.toggle('is-lit', i < n));
+    };
+    el.classList.add('is-drawing');
+    paint(0);
+    ScrollTrigger.create({ trigger: el, start: el.dataset.start || 'top 62%', end: el.dataset.end || 'bottom 62%', scrub: true, onUpdate: (self) => paint(self.progress), onRefresh: (self) => paint(self.progress) });
+    cleanups.push(() => { el.classList.remove('is-drawing'); el.style.removeProperty('--p'); steps.forEach((s) => s.classList.remove('is-lit')); });
   });
 
   // ---------------------------------------------------------------------------------------------

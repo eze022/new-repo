@@ -1,12 +1,17 @@
 ---
+// Agenda: cada fecha vigente es un ticket (el mismo de la portada, con cuenta regresiva y .ics) que muerde
+// el borde del hero; las fechas pasadas quedan como talones usados, con sello de "Agotado" cuando corresponde.
+// Solo fechas con fuente pública (data/agenda.ts).
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import TicketStrip from '../components/home/TicketStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Icons from '../components/Icons.astro';
 import { proximas, pasadas, fechaLarga } from '../data/agenda';
 import { SITE } from '../data/site';
 const prox = proximas();
 const past = pasadas();
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const partes = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return { d: String(d).padStart(2, '0'), m: MESES[m - 1], y }; };
 const jsonLd = prox.map((f) => ({
   '@context': 'https://schema.org',
   '@type': 'MusicEvent',
@@ -26,51 +31,39 @@ const jsonLd = prox.map((f) => ({
   description="Próximas fechas del doble tributo a Luis Miguel en Argentina: cena shows, casinos y galas. Entradas e información de cada presentación."
   jsonLd={jsonLd}
 >
-  <PageHero eyebrow="Agenda" titulo="Próximas fechas." texto="Cena shows y presentaciones abiertas al público. Para eventos privados y corporativos, consultá disponibilidad directamente." />
+  <PageHero eyebrow="Agenda" titulo="Próximas fechas." em="fechas." texto="Cena shows y presentaciones abiertas al público. Para eventos privados y corporativos, consultá disponibilidad directamente." />
 
-  <section class="section">
-    <div class="container">
-      <h2 class="sr-only">Próximas presentaciones</h2>
-      {prox.length === 0 && (
-        <div class="card reveal">
-          <h3>Estamos cerrando las próximas fechas.</h3>
-          <p class="muted">Seguinos en <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a> para enterarte primero, o escribinos para traer el show a tu ciudad.</p>
-        </div>
-      )}
-      <ol class="agenda">
-        {prox.map((f) => (
-          <li class="agenda-row reveal">
-            <time datetime={f.hora ? `${f.fecha}T${f.hora}:00-03:00` : f.fecha}>{fechaLarga(f.fecha)}{f.hora && <span class="hora">{f.hora} h</span>}</time>
-            <div>
-              <h3>{f.titulo}</h3>
-              <p class="muted">{f.lugar} · {f.ciudad}</p>
-              <span class:list={['tag', { 'tag--wine': f.estado === 'agotado' }]}>{f.estado === 'agotado' ? 'Agotado' : f.formato}</span>
-            </div>
-            <div class="btn-row">
-              <a class="btn btn--ghost btn--sm" href={f.url} target="_blank" rel="noopener" data-track="ticket_click" data-place="agenda">{f.urlTexto} <Icons name="arrow" /></a>
-              <a class="btn btn--ghost btn--sm" href={`/agenda/${f.fecha}.ics`} download data-track="ics_download"><Icons name="calendar" />Agregar al calendario</a>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  <TicketStrip mode="all" />
 
   {past.length > 0 && (
-    <section class="section section--alt">
+    <section class="section past-sec" aria-labelledby="past-title">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="section-head">
           <p class="eyebrow">Fechas recientes</p>
-          <h2>Dónde estuvimos.</h2>
+          <h2 id="past-title">Dónde <em>estuvimos</em>.</h2>
         </div>
-        <ul class="past">
-          {past.map((f) => (
-            <li class="reveal">
-              <time datetime={f.fecha}>{fechaLarga(f.fecha)}</time>
-              <span>{f.titulo} · <span class="muted">{f.lugar}, {f.ciudad}</span>{f.estado === 'agotado' && <span class="tag tag--wine" style="margin-left:0.6rem">Agotado</span>}</span>
-              <a href={f.url} target="_blank" rel="noopener" class="small section-link">{f.urlTexto} ↗</a>
-            </li>
-          ))}
+        <ul class="past" data-stagger="0.1">
+          {past.map((f) => {
+            const p = partes(f.fecha);
+            return (
+              <li class="stub">
+                <time class="stub-date" datetime={f.fecha}>
+                  <span class="sr-only">{fechaLarga(f.fecha)}</span>
+                  <span class="stub-day" aria-hidden="true">{p.d}</span>
+                  <span class="stub-my" aria-hidden="true"><span>{p.m}</span><span>{p.y}</span></span>
+                </time>
+                <div class="stub-info">
+                  <p class="stub-kind">{f.formato}</p>
+                  <h3>{f.titulo}</h3>
+                  <p class="stub-where">{f.lugar} · {f.ciudad}</p>
+                </div>
+                <div class="stub-side">
+                  {f.estado === 'agotado' && <span class="stamp">Agotado</span>}
+                  <a class="stub-link" href={f.url} target="_blank" rel="noopener">{f.urlTexto} <span aria-hidden="true">↗</span></a>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
@@ -79,16 +72,36 @@ const jsonLd = prox.map((f) => ({
   <CtaBand titulo="¿Querés el show en tu ciudad o tu sala?" texto="Programadores, casinos y productoras: pedí el material de prensa y coordinemos una fecha." />
 </Base>
 <style>
-  .agenda { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
-  .agenda-row { display: grid; grid-template-columns: 240px 1fr auto; gap: 1.5rem; align-items: center; padding: 1.75rem; background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius); }
-  .agenda-row time { font-family: var(--serif); font-size: 1.4rem; color: var(--gold-2); line-height: 1.2; display: flex; flex-direction: column; }
-  .agenda-row .hora { font-family: var(--sans); font-size: 0.9rem; color: var(--ivory-3); margin-top: 0.3rem; }
-  .agenda-row h3 { font-size: 1.4rem; margin-bottom: 0.2rem; }
-  .agenda-row p { margin: 0 0 0.5rem; }
-  .agenda-row .btn-row { flex-direction: column; align-items: stretch; }
-  @media (max-width: 860px) { .agenda-row { grid-template-columns: 1fr; gap: 0.75rem; } }
-  .past { list-style: none; padding: 0; margin: 0; }
-  .past li { display: grid; grid-template-columns: 280px 1fr auto; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line-soft); align-items: center; }
-  .past time { color: var(--ivory-3); font-size: 0.95rem; }
-  @media (max-width: 760px) { .past li { grid-template-columns: 1fr; gap: 0.25rem; } }
+  .past-sec { padding-top: clamp(4rem, 9vw, 7.5rem); }
+  .past { list-style: none; margin: 0; padding: 0; }
+  /* Talón usado: fecha apagada, línea de corte punteada y datos de la función. */
+  .stub { position: relative; display: grid; grid-template-columns: clamp(9.5rem, 16vw, 13rem) minmax(0, 1fr) auto; gap: 1rem clamp(1.5rem, 3.5vw, 3.5rem); align-items: center; padding: clamp(1.4rem, 2.6vw, 2rem) 0.35rem; border-top: 1px solid var(--line-soft); }
+  .stub:last-child { border-bottom: 1px solid var(--line-soft); }
+  .stub-date { position: relative; display: flex; align-items: center; gap: 0.75rem; align-self: stretch; }
+  .stub-date::after { content: ''; position: absolute; right: 0; top: 2px; bottom: 2px; width: 1px; background: repeating-linear-gradient(180deg, rgba(227, 201, 138, 0.45) 0 5px, transparent 5px 11px); }
+  .stub-day { font-family: var(--serif); font-size: clamp(3rem, 5vw, 4.2rem); font-weight: 500; line-height: 0.82; letter-spacing: -0.03em; font-variant-numeric: lining-nums; color: rgba(227, 201, 138, 0.62); }
+  .stub-my { display: flex; flex-direction: column; gap: 0.25rem; padding-left: 0.75rem; border-left: 1px solid var(--line); }
+  .stub-my span:first-child { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; line-height: 0.9; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ivory-2); }
+  .stub-my span:last-child { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; font-variant-numeric: lining-nums; color: var(--ivory-3); }
+  .stub-info { min-width: 0; }
+  .stub-kind { margin: 0 0 0.35rem; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+  .stub h3 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.05rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.014em; }
+  .stub-where { margin: 0.35rem 0 0; font-size: 0.95rem; color: var(--ivory-2); }
+  .stub-side { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.25rem); }
+  /* Sello de goma. */
+  .stamp { display: inline-block; padding: 0.42rem 0.8rem 0.36rem; rotate: -6deg; border: 1.5px solid rgba(214, 120, 135, 0.8); border-radius: 5px; outline: 1px solid rgba(214, 120, 135, 0.45); outline-offset: 2px; font-size: 0.72rem; font-weight: 700; line-height: 1; letter-spacing: 0.26em; text-transform: uppercase; color: #eda3b0; white-space: nowrap; }
+  .stub-link { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; font-size: 0.9rem; font-weight: 500; color: var(--ivory-2); text-decoration: underline; text-decoration-color: rgba(201, 169, 97, 0.45); text-decoration-thickness: 1px; text-underline-offset: 0.3em; white-space: nowrap; transition: color 0.3s var(--ease), text-decoration-color 0.3s var(--ease); }
+  .stub-link:hover { color: var(--ivory); text-decoration-color: var(--gold-2); }
+  .stub-link span { color: var(--gold-2); }
+  @media (max-width: 860px) {
+    .stub { grid-template-columns: clamp(8.5rem, 26vw, 10.5rem) minmax(0, 1fr); }
+    .stub-side { grid-column: 2; justify-content: space-between; }
+  }
+  @media (max-width: 560px) {
+    .stub { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+    .stub-date { align-self: start; padding-bottom: 0.95rem; }
+    .stub-date::after { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 1px; background: repeating-linear-gradient(90deg, rgba(227, 201, 138, 0.45) 0 5px, transparent 5px 11px); }
+    .stub-day { font-size: 2.7rem; }
+    .stub-side { grid-column: 1; }
+  }
 </style>
