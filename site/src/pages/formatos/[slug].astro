@@ -22,7 +22,15 @@ const tipoMap: Record<string, string> = { 'cena-show': 'Cena show', 'eventos-cor
 // Registro en vivo que acompaña a cada formato (video del artista y fotograma). Va con su propio título y fuente.
 const VIDEO: Record<string, [string, YtFrame?]> = { 'cena-show': ['M1qSkwZNcvs'], 'eventos-corporativos': ['gFSRsleQZos', 'hq3'], 'eventos-privados': ['gFSRsleQZos', 'hqdefault'], 'casinos-y-teatros': ['exrNzkIvEc8'], 'show-con-mariachi': ['M1qSkwZNcvs', 'hq3'] };
 const [videoId, videoFrame] = VIDEO[f.slug] ?? ['M1qSkwZNcvs'];
-const wa = waLink(`Hola Luis Rubén, quiero cotizar el formato "${f.nombre}" para un evento. ¿Me contás disponibilidad y cómo cotizás?`, 'formato');
+// Mensaje de WhatsApp por formato, escrito como lo mandaría una persona (los tres primeros son los de la portada).
+const WA_MSG: Record<string, string> = {
+  'cena-show': 'Hola Luis Rubén, quiero consultar por una cena show. ¿Me pasás disponibilidad y cómo cotizás?',
+  'eventos-corporativos': 'Hola Luis Rubén, quiero consultar por el show para un evento corporativo. ¿Me pasás disponibilidad y cómo cotizás?',
+  'eventos-privados': 'Hola Luis Rubén, quiero consultar por el show para una fiesta privada (casamiento, 15 años o cumpleaños). ¿Me pasás disponibilidad y cómo cotizás?',
+  'casinos-y-teatros': 'Hola Luis Rubén, programo una sala y quiero consultar por una fecha del show. ¿Me pasás disponibilidad y condiciones?',
+  'show-con-mariachi': 'Hola Luis Rubén, quiero consultar por el show con mariachi. ¿Me pasás disponibilidad y cómo cotizás?',
+};
+const wa = waLink(WA_MSG[f.slug] ?? 'Hola Luis Rubén, quiero consultar por el show. ¿Me pasás disponibilidad y cómo cotizás?', 'formato');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',

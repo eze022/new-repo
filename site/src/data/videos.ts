@@ -17,7 +17,7 @@ export const VIDEOS: Video[] = [
   { id: 'uFEc1xfTDVY', titulo: 'En La Taba con La Banda del Rojo', nota: 'Con La Banda del Rojo.', fuente: 'Fans Club Simplemente LM Córdoba', frame: 'hq2', vertical: true },
   { id: 'k1U7Q-wozCg', titulo: 'Tributo a Luis Miguel por Luis Rubén', nota: 'Registro de una productora de eventos.', fuente: 'Florencia Copoletti Productora', frame: 'hq3', vertical: true },
   { id: 'exrNzkIvEc8', titulo: 'Golden Jack Slots, Quilmes (2019)', nota: 'Show en sala.', fuente: 'Golden Jack Slots', frame: 'hq1' },
-  { id: '9NGrBA81yII', titulo: 'Entrevista en Pará Todo TV (Mendoza, 2023)', nota: 'El "Luis Miguel mendocino" de visita en su provincia.', fuente: 'Pará Todo TV', frame: 'hq1' },
+  { id: '9NGrBA81yII', titulo: 'Entrevista en Pará Todo TV (Mendoza, 2023)', nota: 'El "Luis Miguel mendocino" de visita en su provincia.', fuente: 'Pará Todo TV', frame: 'hq3' },
   { id: 'l6rwdbWg01Y', titulo: 'Archivo: San Telmo, 2009', nota: 'Más de quince años atrás, el mismo personaje.', fuente: 'Archivo', frame: 'hq2' },
 ];
 

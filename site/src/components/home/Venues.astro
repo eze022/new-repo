@@ -36,10 +36,11 @@ const t = es
   /* Separador: rombo dorado entre dos filetes. */
   .vq li::after { content: ''; flex: none; width: 7px; height: 7px; margin: 0 clamp(1.5rem, 2.6vw, 2.6rem); border: 1px solid var(--gold); transform: rotate(45deg); opacity: 0.8; }
   @keyframes vq-run { to { transform: translateX(-50%); } }
-  .vq:hover .vq-track, .vq:focus-within .vq-track, .vq.is-paused .vq-track { animation-play-state: paused; }
+  .vq:focus-within .vq-track, .vq.is-paused .vq-track { animation-play-state: paused; }
+  @media (hover: hover) { .vq:hover .vq-track { animation-play-state: paused; } }
 
   .vq-toggle { display: none; width: 44px; height: 44px; place-items: center; border-radius: 50%; border: 1px solid var(--line-soft); background: transparent; color: var(--ivory-2); cursor: pointer; transition: border-color 0.3s var(--ease), color 0.3s var(--ease); }
-  .vq-toggle:hover { border-color: var(--gold); color: var(--gold-2); }
+  @media (hover: hover) { .vq-toggle:hover { border-color: var(--gold); color: var(--gold-2); } }
   .vq-toggle .i-play, .vq-toggle.is-paused .i-pause { display: none; }
   .vq-toggle.is-paused .i-play { display: block; }
   @media (prefers-reduced-motion: no-preference) { :global(.js) .vq-toggle { display: grid; } }

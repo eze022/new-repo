@@ -114,6 +114,8 @@ function setup(ctx: gsap.Context) {
     if (title) {
       split = SplitText.create(title, {
         type: mode === 'lines' ? 'lines' : mode === 'words' ? 'words' : 'words,chars',
+        // aria-label solo donde ARIA lo permite (titulares); en párrafos y citas el texto partido se lee tal cual.
+        aria: /^H[1-6]$/.test(title.tagName) ? 'auto' : 'none',
         mask: mode, autoSplit: mode === 'lines', linesClass: 'split-line', wordsClass: 'split-word', charsClass: 'split-char',
         onSplit: (self: SplitText) => (tl = build(self[mode])),
       });
@@ -431,10 +433,12 @@ function setup(ctx: gsap.Context) {
       track.removeAttribute('tabindex');
       const dist = () => Math.max(0, track.scrollWidth - track.clientWidth);
       const speed = gsap.utils.clamp(0.5, 4, num(sec.dataset.pinSpeed, 1));
-      const size = () => sec.style.setProperty('--pin-x-dist', `${Math.round(dist() / speed)}px`);
+      // Descanso al final: la última parte del tramo fijo queda quieta (data-pin-hold, 12% por defecto).
+      const hold = gsap.utils.clamp(0, 0.5, num(sec.dataset.pinHold, 0.12));
+      const size = () => sec.style.setProperty('--pin-x-dist', `${Math.round(dist() / speed / (1 - hold))}px`);
       size();
       ScrollTrigger.addEventListener('refreshInit', size);
-      const tween = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true, onUpdate: (self) => sec.style.setProperty('--p', self.progress.toFixed(4)) } });
+      const tween = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => `+=${Math.max(1, Math.round(dist() / speed))}`, scrub: true, invalidateOnRefresh: true, onUpdate: (self) => sec.style.setProperty('--p', self.progress.toFixed(4)) } });
       // Teclado: al enfocar algo de la pista, la página se mueve hasta dejarlo a la vista.
       on(track, 'focusin', (e: FocusEvent) => {
         const st = tween.scrollTrigger, item = e.target as HTMLElement, d = dist();

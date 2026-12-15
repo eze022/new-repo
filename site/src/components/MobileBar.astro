@@ -38,6 +38,6 @@ const es = lang !== 'en';
     if (!anchor || !('IntersectionObserver' in window)) bar.classList.add('is-on');
     // Visible siempre que el CTA del hero no esté en pantalla (antes o después), para que nunca falte un CTA.
     // Se mide el botón dorado y se descuenta el header fijo (77px) para que no quede un tramo sin CTA.
-    else new IntersectionObserver(([e]) => bar.classList.toggle('is-on', !e.isIntersecting), { rootMargin: '-77px 0px 0px 0px', threshold: 0.5 }).observe(anchor.querySelector('.btn') ?? anchor);
+    else new IntersectionObserver(([e]) => bar.classList.toggle('is-on', !e.isIntersecting), { rootMargin: `-${Math.round(document.querySelector('.site-header')?.getBoundingClientRect().height || 77)}px 0px 0px 0px`, threshold: 0.5 }).observe(anchor.querySelector('.btn') ?? anchor);
   }
 </script>

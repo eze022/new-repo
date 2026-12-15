@@ -17,7 +17,7 @@ const t = es
   <p class="form-step"><span aria-hidden="true">1</span>{t.pasos[0]}</p>
   <div class="form-row">
     <div class="field"><label for="f-nombre">{t.nombre}</label><input id="f-nombre" name="nombre" required autocomplete="name" /></div>
-    <div class="field"><label for="f-wa">{t.wa}</label><input id="f-wa" name="whatsapp" type="tel" required autocomplete="tel" placeholder="+54 9 11 ..." /></div>
+    <div class="field"><label for="f-wa">{t.wa}{!SITE.formEndpoint && <Fragment> <small>{t.opcional}</small></Fragment>}</label><input id="f-wa" name="whatsapp" type="tel" required={Boolean(SITE.formEndpoint)} autocomplete="tel" placeholder="+54 9 11 ..." /></div>
   </div>
   <p class="form-step"><span aria-hidden="true">2</span>{t.pasos[1]}</p>
   <div class="form-row">
@@ -37,7 +37,7 @@ const t = es
   <p class="form-step"><span aria-hidden="true">3</span>{t.pasos[2]}</p>
   <div class="field"><label for="f-mensaje">{t.mensaje} <small>{t.opcional}</small></label><textarea id="f-mensaje" name="mensaje" placeholder={t.ph}></textarea></div>
   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
-  <div class="form-send">
+  <div class="form-send" data-cta-anchor>
     <button class="btn btn--lg" type="submit"><Icons name="whatsapp" /><span>{t.enviar[0]}<span class="form-send-wa">{t.enviar[1]}</span></span></button>
     <p class="form-note">{t.nota}</p>
   </div>
@@ -55,6 +55,8 @@ const t = es
   .form-step:not(:first-child) { margin-top: clamp(0.5rem, 1.4vw, 1rem); }
   .form-step span { font-family: var(--serif); font-size: 2.1rem; font-style: italic; font-weight: 400; line-height: 0.8; letter-spacing: 0; font-variant-numeric: lining-nums; color: var(--gold-2); }
   .form-step::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), rgba(201, 169, 97, 0)); }
+  /* Mientras se escribe, la barra fija de contacto no tapa el teclado ni el formulario. */
+  :global(html:has(.contact-form :is(input, select, textarea):focus) .mbar) { display: none; }
   .form-send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; margin-top: 0.5rem; }
   .form-note { flex: 1 1 15rem; margin: 0; font-size: 0.86rem; line-height: 1.5; color: var(--ivory-3); }
   @media (max-width: 640px) { .contact-form { padding-inline: 1.25rem; } .form-send .btn { width: 100%; padding-inline: 1rem; font-size: 1rem; } }
@@ -91,8 +93,8 @@ const t = es
     const es = form.dataset.lang !== 'en';
     const g = (k: string) => String(fd.get(k) || '').trim();
     const lines = es
-      ? [`Hola Luis Rubén, soy ${g('nombre')} y quiero cotizar el show.`, `• Tipo de evento: ${g('tipo')}`, g('fecha') && `• Fecha: ${fmtDate(g('fecha'), true)}`, g('ciudad') && `• Lugar: ${g('ciudad')}`, g('invitados') && `• Invitados: ${g('invitados')}`, g('mensaje') && `• Detalles: ${g('mensaje')}`, `• Mi WhatsApp: ${g('whatsapp')}`]
-      : [`Hi Luis Rubén, my name is ${g('nombre')} and I'd like a quote for your show.`, `• Event type: ${g('tipo')}`, g('fecha') && `• Date: ${fmtDate(g('fecha'), false)}`, g('ciudad') && `• Venue: ${g('ciudad')}`, g('invitados') && `• Guests: ${g('invitados')}`, g('mensaje') && `• Details: ${g('mensaje')}`, `• My contact: ${g('whatsapp')}`];
+      ? [`Hola Luis Rubén, soy ${g('nombre')} y quiero cotizar el show.`, `• Tipo de evento: ${g('tipo')}`, g('fecha') && `• Fecha: ${fmtDate(g('fecha'), true)}`, g('ciudad') && `• Lugar: ${g('ciudad')}`, g('invitados') && `• Invitados: ${g('invitados')}`, g('mensaje') && `• Detalles: ${g('mensaje')}`, g('whatsapp') && `• Mi WhatsApp: ${g('whatsapp')}`]
+      : [`Hi Luis Rubén, my name is ${g('nombre')} and I'd like a quote for your show.`, `• Event type: ${g('tipo')}`, g('fecha') && `• Date: ${fmtDate(g('fecha'), false)}`, g('ciudad') && `• Venue: ${g('ciudad')}`, g('invitados') && `• Guests: ${g('invitados')}`, g('mensaje') && `• Details: ${g('mensaje')}`, g('whatsapp') && `• My contact: ${g('whatsapp')}`];
     const text = lines.filter(Boolean).join('\n');
     const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}&utm_source=form`;
     if (form.action && form.action !== window.location.href && !form.action.endsWith('#')) {

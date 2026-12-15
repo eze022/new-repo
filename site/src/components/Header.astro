@@ -19,6 +19,8 @@ const navEn = [
   { href: '/en/contact', label: 'Contact' },
 ];
 const nav = lang === 'en' ? navEn : navEs;
+// El menú móvil suma Contacto solo si la lista no lo trae ya.
+const hasContact = nav.some((n) => /\/(contact|contacto)$/.test(n.href));
 const home = lang === 'en' ? '/en' : '/';
 const cta = lang === 'en' ? 'Check your date' : 'Consultar fecha';
 const waText = lang === 'en' ? WA_DEFAULT_EN : WA_DEFAULT_ES;
@@ -51,9 +53,9 @@ const altHref = lang === 'en' ? (alternate?.es ?? '/') : (alternate?.en ?? '/en'
   <nav class="mobile-menu" id="mobile-menu" aria-label={lang === 'en' ? 'Menu' : 'Menú'} data-lenis-prevent hidden>
     <ul>
       {nav.map((n, i) => <li style={`--i:${i}`}><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>)}
-      <li style={`--i:${nav.length}`}><a href={lang === 'en' ? '/en/contact' : '/contacto'}>{lang === 'en' ? 'Contact' : 'Contacto'}</a></li>
+      {!hasContact && <li style={`--i:${nav.length}`}><a href={lang === 'en' ? '/en/contact' : '/contacto'}>{lang === 'en' ? 'Contact' : 'Contacto'}</a></li>}
     </ul>
-    <a class="btn btn--lg" href={waMenu} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="menu" data-magnetic="off" style={`--i:${nav.length + 1}`}><Icons name="whatsapp" />{cta}</a>
+    <a class="btn btn--lg" href={waMenu} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="menu" data-magnetic="off" style={`--i:${nav.length + (hasContact ? 0 : 1)}`}><Icons name="whatsapp" />{cta}</a>
   </nav>
   {/* Filete dorado: avance de lectura (lo mueve scripts/motion.ts) y destello en las transiciones de página. */}
   <span class="scroll-progress" aria-hidden="true"><i></i></span>
@@ -89,7 +91,7 @@ const altHref = lang === 'en' ? (alternate?.es ?? '/') : (alternate?.en ?? '/en'
   .menu-toggle[aria-expanded='true'] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
   .menu-toggle[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
   .menu-toggle[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
-  .mobile-menu { display: none; position: fixed; inset: 76px 0 0 0; overflow-y: auto; padding: 1.25rem 1.25rem 2.5rem; border-top: 1px solid var(--line-soft); background: radial-gradient(ellipse 90% 50% at 50% 110%, rgba(107, 31, 42, 0.3), rgba(107, 31, 42, 0) 70%), rgba(9, 9, 12, 0.97); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .mobile-menu { display: none; position: fixed; inset: 76px 0 0 0; overflow-y: auto; padding: 1.25rem 1.25rem 2.5rem; border-top: 1px solid var(--line-soft); background: radial-gradient(ellipse 90% 50% at 50% 110%, rgba(107, 31, 42, 0.3), rgba(107, 31, 42, 0) 70%), #09090c; }
   .mobile-menu ul { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; }
   .mobile-menu a:not(.btn) { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0.35rem 0; font-family: var(--serif); font-size: clamp(1.5rem, 6.4vw, 1.9rem); font-weight: 500; line-height: 1.1; color: var(--ivory); border-bottom: 1px solid var(--line-soft); }
   .mobile-menu a:not(.btn)[aria-current='page'] { color: var(--gold-2); font-style: italic; }

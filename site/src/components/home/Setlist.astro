@@ -96,6 +96,8 @@ const t = es
   .set-bar i { display: block; height: 100%; background: linear-gradient(90deg, rgba(201, 169, 97, 0.5), var(--gold-2)); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
   .setlist:global(.is-pinned) { padding-block: 0; }
   .setlist:global(.is-pinned) .pin-x-stage { padding-top: var(--header-h); }
+  /* Los títulos que entran y salen se funden en el margen del contenedor en vez de cortarse en el borde. */
+  .setlist:global(.is-pinned) .pin-x-stage { --edge: max(1.25rem, (100vw - var(--max)) / 2); -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent); }
   .setlist:global(.is-pinned) .set-foot { display: block; margin-top: clamp(0.5rem, 2vh, 1.5rem); }
   .setlist:global(.is-pinned) .set-hint { display: none; }
   /* En modo fijo el final de la tira se alinea con el contenedor. */

@@ -318,7 +318,7 @@ p { margin: 0 0 1em; }
 .pin-grow.is-pinned .pin-grow-copy { position: absolute; inset: 0; z-index: 1; width: auto; pointer-events: none; }
 .pin-grow.is-pinned .pin-grow-copy > * { pointer-events: auto; }
 /* Piezas que entran (data-grow-in) o se van (data-grow-out) con el avance. */
-.pin-grow.is-pinned [data-grow-in] { opacity: clamp(0, (var(--p) - 0.6) * 3.4, 1); transform: translateY(calc((1 - clamp(0, (var(--p) - 0.6) * 3.4, 1)) * 28px)); }
+.pin-grow.is-pinned [data-grow-in] { opacity: clamp(0, (var(--p) - 0.82) * 6, 1); transform: translateY(calc((1 - clamp(0, (var(--p) - 0.82) * 6, 1)) * 28px)); }
 .pin-grow.is-pinned [data-grow-out] { opacity: clamp(0, 1 - var(--p) * 3, 1); transform: translateY(calc(var(--p) * -60px)); }
 
 /* Tira horizontal (data-pin-x). Por defecto es un carrusel nativo con scroll-snap. */
@@ -395,3 +395,25 @@ html.lenis { scroll-behavior: auto !important; }
   .btn-row { flex-direction: column; align-items: stretch; }
 }
 @media print { .site-header, .mbar, .intro { display: none !important; } }
+
+/* Etiquetas en mayúsculas: piso de 11 px en celulares. */
+@media (max-width: 767px) {
+  .brand-sub, .offer-dur small, .offer-label, .offer-done-k, .fmt-k, .fmt-dur small, .era-k, .stub-kind, .press-meta strong, .press-meta span, .ficha dt, .spec dt, .field label small { font-size: 0.6875rem !important; }
+  .site-header .brand { min-height: 44px; justify-content: center; }
+  .site-header .brand-sub { letter-spacing: 0.06em; }
+}
+/* 320 px: los botones largos vuelven a una línea. */
+@media (max-width: 359px) {
+  .btn--lg { padding-inline: 0.75rem; font-size: 0.96rem; }
+}
+/* Celular acostado: header y barra de contacto más bajos para no comerse la pantalla. */
+@media (orientation: landscape) and (max-height: 480px) and (max-width: 767px) {
+  :root { --header-h: 57px; }
+  html { scroll-padding-top: 70px; }
+  .site-header .header-inner { min-height: 56px !important; }
+  .site-header .brand-sub { display: none !important; }
+  .site-header .mobile-menu { inset: 56px 0 0 0 !important; }
+  .hero { --hh: 57px !important; }
+  .mbar .mbar-cell { min-height: 46px !important; font-size: 0.92rem !important; }
+  .site-footer { padding-bottom: calc(46px + env(safe-area-inset-bottom, 0px)) !important; }
+}
