@@ -1,33 +1,60 @@
 ---
+// Banda final ("gran cierre") de cada página: pregunta en itálica gigante, nota de tranquilidad y CTA dorado
+// bajo la luz de escenario. El titular entra por líneas enmascaradas (data-head, scripts/motion.ts).
+//   <CtaBand /> · <CtaBand lang="en" /> · <CtaBand titulo="Programemos una fecha." texto="…" />
 import Icons from './Icons.astro';
 import { SITE, CTA_NOTE, waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../data/site';
 interface Props { lang?: 'es' | 'en'; titulo?: string; texto?: string }
 const { lang = 'es' } = Astro.props;
 const es = lang === 'es';
-const titulo = Astro.props.titulo ?? (es ? 'Contá con un tributo a la altura de tu evento.' : 'Book a Luis Miguel tribute worthy of your event.');
+const propio = Astro.props.titulo;
 const texto = Astro.props.texto ?? (es ? `${SITE.responseSla}. Contanos tipo de evento, fecha y ciudad, y te enviamos una cotización a medida.` : `${SITE.responseSlaEn}. Tell us the event type, date and city and we will send a tailored quote.`);
+const largo = (propio ?? '').length > 26;
 ---
-<section class="cta-band">
-  <div class="container cta-inner reveal">
-    <div>
-      <p class="eyebrow">{es ? 'Contratación' : 'Booking'}</p>
-      <h2>{titulo}</h2>
-      <p class="lead">{texto}</p>
-    </div>
+<section class="cta-band" data-spotlight="50 62">
+  <div class="cta-bg" aria-hidden="true">
+    <span class="cta-beam cta-beam-1"></span>
+    <span class="cta-beam cta-beam-2"></span>
+    <span class="stage-light"></span>
+    <span class="film-grain"></span>
+  </div>
+  <div class="container cta-inner" data-head>
+    <p class="eyebrow">{es ? 'Contratación' : 'Booking'}</p>
+    <h2 class:list={['display', { largo }]}>
+      {propio ?? (es ? <>¿Hablamos de <em>tu evento</em>?</> : <>Shall we talk about <em>your event</em>?</>)}
+    </h2>
+    <p class="lead">{texto}</p>
     <div class="cta-actions">
-      <div class="btn-row">
-        <a class="btn btn--lg" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'cta')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="cta"><Icons name="whatsapp" />{es ? 'Consultar fecha' : 'Check your date'}</a>
-        <a class="btn btn--ghost" href={es ? '/contacto' : '/en/contact'} data-track="quote_link" data-place="cta">{es ? 'Pedir cotización en 1 minuto' : 'Request a quote'}</a>
-      </div>
-      <p class="cta-note">{(es ? CTA_NOTE.es : CTA_NOTE.en).map((n) => <span>{n}</span>)}</p>
+      <a class="btn btn--lg" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'cta')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="cta"><Icons name="whatsapp" />{es ? 'Consultar fecha' : 'Check your date'}</a>
+      <a class="btn btn--lg btn--ghost" href={es ? '/contacto' : '/en/contact'} data-track="quote_link" data-place="cta">{es ? 'Pedir cotización en 1 minuto' : 'Request a quote'}<Icons name="arrow" /></a>
     </div>
+    <p class="cta-note">{(es ? CTA_NOTE.es : CTA_NOTE.en).map((n) => <span>{n}</span>)}</p>
   </div>
 </section>
 <style>
-  .cta-band { position: relative; padding: clamp(4rem, 9vw, 7rem) 0; background: radial-gradient(ellipse 70% 90% at 50% 120%, rgba(107, 31, 42, 0.45), transparent 60%), radial-gradient(ellipse 60% 70% at 50% -20%, rgba(201, 169, 97, 0.18), transparent 60%), var(--bg-2); border-block: 1px solid var(--line-soft); }
-  .cta-inner { display: grid; gap: 2.5rem; grid-template-columns: 1.1fr auto; align-items: center; }
-  .cta-inner h2 { max-width: 20ch; }
-  .cta-inner .btn-row { flex-direction: column; align-items: stretch; min-width: 300px; }
-  .cta-actions .cta-note { justify-content: center; }
-  @media (max-width: 900px) { .cta-inner { grid-template-columns: 1fr; } .cta-inner .btn-row { min-width: 0; } .cta-actions .cta-note { justify-content: flex-start; } }
+  .cta-band { overflow: hidden; padding: clamp(5.5rem, 13vw, 11rem) 0 clamp(5rem, 11vw, 9.5rem); background: var(--bg-deep); text-align: center; }
+  .cta-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+    background:
+      linear-gradient(90deg, rgba(201, 169, 97, 0), var(--line) 22%, var(--line) 78%, rgba(201, 169, 97, 0)) top / 100% 1px no-repeat,
+      radial-gradient(ellipse 62% 58% at 50% 108%, rgba(107, 31, 42, 0.5), rgba(107, 31, 42, 0) 70%),
+      radial-gradient(ellipse 46% 40% at 50% 52%, rgba(201, 169, 97, 0.1), rgba(201, 169, 97, 0) 70%); }
+  .cta-bg .stage-light, .cta-bg .film-grain { z-index: auto; }
+  .cta-bg .stage-light { --light-size: 620px; --light-a: 0.12; --mx: 50%; --my: 62%; }
+  /* Dos haces que se cruzan sobre la pregunta. */
+  .cta-beam { position: absolute; top: -28%; width: min(48vw, 680px); height: 170%; transform-origin: 50% 0; background: radial-gradient(ellipse 50% 76% at 50% 0, rgba(227, 201, 138, 0.4), rgba(227, 201, 138, 0.1) 48%, rgba(227, 201, 138, 0) 100%); opacity: 0.26; }
+  .cta-beam-1 { left: 2%; transform: rotate(-24deg); }
+  .cta-beam-2 { right: 2%; transform: rotate(24deg); }
+  .cta-inner { display: flex; flex-direction: column; align-items: center; }
+  .eyebrow { margin-bottom: 1.5rem; }
+  .eyebrow::after { content: ''; flex: none; width: 32px; height: 1px; background: var(--gold); transform: scaleX(var(--ey, 1)); transform-origin: 100% 50%; }
+  .display { margin: 0; max-width: 13ch; }
+  .display.largo { font-size: clamp(2.3rem, 5.6vw, 5rem); max-width: 17ch; line-height: 1.02; }
+  .lead { margin: clamp(1.4rem, 2.6vw, 2.2rem) auto 0; max-width: 50ch; }
+  .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem 1rem; margin-top: clamp(1.9rem, 3.4vw, 2.75rem); }
+  .cta-note { justify-content: center; margin-top: 1.4rem; }
+  @media (max-width: 640px) {
+    .cta-actions { flex-direction: column; align-items: stretch; width: 100%; }
+    .cta-beam { width: 80vw; }
+    .cta-note { align-items: center; }
+  }
 </style>

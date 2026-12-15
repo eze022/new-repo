@@ -17,9 +17,12 @@ interface Props {
   hideMobileBar?: boolean;
   overHero?: boolean;
   preloadImage?: string;
+  /** Apertura "se enciende la sala". Por defecto solo en las portadas (/ y /en). */
+  intro?: boolean;
 }
 const { title, description, lang = 'es', image = '/og.jpg', jsonLd, alternate, hideMobileBar = false, overHero = false, preloadImage } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+const intro = Astro.props.intro ?? (path === '/' || path === '/en');
 const canonical = new URL(path, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
 const es = lang !== 'en';
@@ -45,11 +48,13 @@ const org = {
 const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---
 <!doctype html>
-<html lang={es ? 'es-AR' : 'en'}>
+<html lang={es ? 'es-AR' : 'en'} data-intro={intro ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    {/* Marca .js y decide la apertura antes del primer pintado: solo en la portada, solo si es la primera página
+        de la sesión y sin movimiento reducido. El telón se retira por CSS (ver "Apertura" en global.css). */}
+    <script is:inline>(function(h){h.classList.add('js');try{var s=sessionStorage,k='lrd-intro';if(!s.getItem(k)){s.setItem(k,'1');if(h.hasAttribute('data-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro-on')}}catch(e){}})(document.documentElement);</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -82,9 +87,15 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={es ? 'Luis Rubén Daniele, doble tributo a Luis Miguel' : 'Luis Rubén Daniele, Luis Miguel tribute artist'} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; } .qq, .contact-form { display: none !important; }</style></noscript>
+    <noscript><style>.qq, .contact-form { display: none !important; }</style></noscript>
   </head>
   <body class:list={{ 'has-hero': overHero }}>
+    {intro && (
+      <div class="intro" aria-hidden="true">
+        <p class="intro-name">Luis Rubén <em>Daniele</em></p>
+        <span class="intro-rule"></span>
+      </div>
+    )}
     <Header lang={lang} alternate={alternate} />
     <main id="main">
       <slot />
@@ -92,11 +103,6 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
     <Footer lang={lang} />
     {!hideMobileBar && <MobileBar lang={lang} />}
     <script>
-      // Animaciones de aparición al hacer scroll (respetan prefers-reduced-motion vía CSS; sin JS todo es visible).
-      const io = new IntersectionObserver((entries) => {
-        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
       // Header transparente sobre el hero: pasa a sólido al empezar a scrollear.
       const header = document.querySelector('.site-header');
       const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -118,6 +124,11 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
         const d = (ev as CustomEvent<{ name: string; place: string }>).detail;
         if (d?.name) send(d.name, d.place || '');
       });
+    </script>
+    <script>
+      // Movimiento (GSAP + Lenis): módulo diferido, no bloquea el primer pintado. Si no carga o falla,
+      // la página queda completa y quieta. Documentado en src/scripts/motion.ts.
+      import '../scripts/motion.ts';
     </script>
   </body>
 </html>

@@ -8,10 +8,10 @@ const es = lang === 'es';
 ---
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-grid">
-      <div>
+    <div class="footer-grid" data-stagger="0.1">
+      <div class="footer-about">
         <p class="footer-brand">Luis Rubén <em>Daniele</em></p>
-        <p class="muted small">{es ? 'Doble Tributo a Luis Miguel · Buenos Aires, Argentina' : 'Luis Miguel Tribute Artist · Buenos Aires, Argentina'}</p>
+        <p class="footer-tag">{es ? 'Doble Tributo a Luis Miguel · Buenos Aires, Argentina' : 'Luis Miguel Tribute Artist · Buenos Aires, Argentina'}</p>
         <div class="socials">
           <a href={SITE.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icons name="instagram" /></a>
           <a href={SITE.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icons name="facebook" /></a>
@@ -53,31 +53,43 @@ const es = lang === 'es';
       </nav>
     </div>
     <hr class="rule" />
-    <p class="disclaimer small">{es ? DISCLAIMER.es : DISCLAIMER.en}</p>
-    <div class="footer-bottom small muted">
+    <p class="disclaimer">{es ? DISCLAIMER.es : DISCLAIMER.en}</p>
+    <div class="footer-bottom">
       <span>© {year} Luis Rubén Daniele. {es ? 'Todos los derechos reservados.' : 'All rights reserved.'}</span>
       <span><a href="/aviso-legal" lang={es ? undefined : 'es'}>{es ? 'Aviso legal' : 'Legal notice (Spanish)'}</a> · <a href="/privacidad" lang={es ? undefined : 'es'}>{es ? 'Privacidad' : 'Privacy (Spanish)'}</a></span>
     </div>
   </div>
+  {/* Nombre de borde a borde: sube desde su máscara al llegar al final (data-scrub-rise). Decorativo. */}
+  <p class="footer-giant" aria-hidden="true" data-scrub-rise><span>Luis Rubén Daniele</span></p>
 </footer>
 
 <style>
-  .site-footer { background: #07070a; border-top: 1px solid var(--line-soft); padding: clamp(3rem, 6vw, 5rem) 0 2rem; }
-  .footer-grid { display: grid; gap: 2.5rem; grid-template-columns: 1.4fr 1fr 1fr; margin-bottom: 2.5rem; }
-  .footer-brand { font-family: var(--serif); font-size: 1.8rem; font-weight: 600; margin-bottom: 0.25rem; }
-  .footer-brand em { color: var(--gold-2); font-weight: 500; }
-  .socials { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
-  .socials a { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line-soft); border-radius: 50%; color: var(--ivory-2); }
-  .socials a:hover { border-color: var(--gold); color: var(--gold); }
+  .site-footer { position: relative; overflow: hidden; background: #060608; border-top: 1px solid var(--line-soft); padding: clamp(3.5rem, 7vw, 6rem) 0 0; }
+  .footer-grid { display: grid; gap: 2.5rem clamp(2rem, 5vw, 5rem); grid-template-columns: 1.5fr 1fr 1fr; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .footer-brand { font-family: var(--serif); font-size: clamp(2rem, 3.2vw, 2.7rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 0.6rem; }
+  .footer-brand em { color: var(--gold-2); font-weight: 400; }
+  .footer-tag { margin: 0; max-width: 34ch; font-size: 0.92rem; color: var(--ivory-3); }
+  .socials { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+  .socials a { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--line-soft); border-radius: 50%; color: var(--ivory-2); transition: border-color 0.4s var(--ease), color 0.4s var(--ease), background 0.4s var(--ease), translate 0.4s var(--ease); }
+  .socials a:hover { border-color: var(--gold); color: var(--gold-2); background: rgba(201, 169, 97, 0.08); translate: 0 -2px; }
   .socials :global(.icon) { width: 18px; height: 18px; }
-  .footer-title { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .footer-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
   ul { list-style: none; padding: 0; margin: 0; }
-  ul a { display: inline-block; padding-block: 0.55rem; color: var(--ivory-2); font-size: 0.95rem; }
+  ul a { display: inline-block; padding-block: 0.6rem; color: var(--ivory-2); font-size: 0.96rem; }
   ul a:hover { color: var(--ivory); }
-  .disclaimer { color: var(--ivory-2); max-width: 90ch; margin: 1.75rem 0 1.25rem; line-height: 1.6; }
-  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
-  .footer-bottom a { display: inline-block; padding-block: 0.55rem; color: var(--ivory-3); }
-  .footer-bottom a:hover { color: var(--gold); }
+  /* El aviso legal tiene que leerse: mismo contraste que el texto, no letra chica gris. */
+  .disclaimer { color: var(--ivory-2); font-size: 0.9rem; max-width: 86ch; margin: clamp(1.75rem, 3vw, 2.5rem) 0 1.25rem; padding-left: 1rem; border-left: 2px solid var(--line); line-height: 1.6; }
+  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 1.5rem; font-size: 0.86rem; color: var(--ivory-3); }
+  .footer-bottom a { display: inline-block; padding-block: 0.75rem; color: var(--ivory-3); text-decoration: underline; text-decoration-color: rgba(243, 237, 226, 0.25); text-underline-offset: 0.2em; }
+  .footer-bottom a:hover { color: var(--gold-2); text-decoration-color: currentColor; }
+  /* Nombre gigante: máscara (overflow) + relleno que se apaga hacia abajo, cortado por el borde. */
+  .footer-giant { margin: clamp(1rem, 3vw, 2.5rem) 0 0; overflow: hidden; text-align: center; white-space: nowrap; font-family: var(--serif); font-weight: 500; font-size: 10.1vw; line-height: 0.86; letter-spacing: -0.012em; text-transform: uppercase; user-select: none; pointer-events: none; }
+  .footer-giant > span { display: block; padding-top: 0.08em; margin-bottom: -0.1em; color: rgba(201, 169, 97, 0.2); }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .footer-giant > span { background: linear-gradient(180deg, var(--gold-2) 0%, rgba(201, 169, 97, 0.55) 45%, rgba(201, 169, 97, 0.06) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  }
+  @media (forced-colors: active) { .footer-giant { display: none; } }
   @media (max-width: 780px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
-  @media (max-width: 767px) { .site-footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); } }
+  /* En celulares el pie deja lugar a la barra fija de contacto. */
+  @media (max-width: 767px) { .site-footer { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); } }
 </style>

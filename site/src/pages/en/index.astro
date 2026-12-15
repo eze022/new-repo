@@ -55,7 +55,7 @@ const formats = [
       <div class="section-head reveal"><p class="eyebrow">Formats</p><h2>A show for every kind of event.</h2></div>
       <div class="grid grid--5">
         {formats.map((f, i) => (
-          <div class="card reveal" style={`transition-delay:${i * 60}ms`}>
+          <div class="card reveal">
             <span class="tag tag--muted">{f.dur}</span>
             <h3 style="margin-top:0.9rem">{f.name}</h3>
             <p class="muted" style="margin:0">{f.text}</p>

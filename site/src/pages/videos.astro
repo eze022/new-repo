@@ -45,7 +45,7 @@ const jsonLd = VIDEOS.filter((v) => v.uploadDate).map((v) => ({
       </div>
       <div class="grid grid-3">
         {INSTAGRAM_POSTS.map((p, i) => (
-          <a class="card card--link ig-card reveal" href={p.url} target="_blank" rel="noopener" style={`transition-delay:${i * 50}ms`}>
+          <a class="card card--link ig-card reveal" href={p.url} target="_blank" rel="noopener">
             <span class="ig-top"><Icons name="instagram" /><span class="tag tag--muted">{p.tipo}</span></span>
             <h3>{p.titulo}</h3>
             <p class="small muted" style="margin:0">{p.detalle}</p>

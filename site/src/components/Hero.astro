@@ -1,7 +1,8 @@
 ---
 // Hero "Noche de Gala": fondo de cine (fotograma tratado o loop propio), titular cinético por líneas enmascaradas,
-// un único CTA dorado, mini-consulta y luz de escenario. Todo el movimiento es CSS y respeta prefers-reduced-motion;
-// sin JS el contenido se ve completo.
+// un único CTA dorado, mini-consulta y luz de escenario. La entrada es CSS y respeta prefers-reduced-motion;
+// sin JS el contenido se ve completo. El foco que sigue al cursor lo mueve scripts/motion.ts (data-spotlight).
+// Si hay apertura (html.intro-on), --intro-d retrasa la entrada del texto para que empiece cuando sube el telón.
 import Icons from './Icons.astro';
 import Disclaimer from './Disclaimer.astro';
 import QuickQuote from './QuickQuote.astro';
@@ -30,7 +31,7 @@ const t = es
     };
 const note = es ? CTA_NOTE.es : CTA_NOTE.en;
 ---
-<section class="hero" data-hero>
+<section class="hero" data-hero data-spotlight="70 36">
   <div class="hero-bg" aria-hidden="true">
     {hasVideo ? (
       <video class="hero-media" muted loop playsinline preload="none" poster={HERO.poster} data-hero-video>
@@ -151,14 +152,14 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
     .hero-media { animation: hero-fade 1.8s ease-out both, kenburns 32s ease-in-out 1.8s infinite alternate; }
     :global(.js) .bg-toggle { display: grid; }
     /* Relleno hacia atrás: al terminar no queda ninguna animación activa (el desenfoque de la tarjeta necesita ver la foto). */
-    .kinetic .line > span { animation: line-up 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.2s + var(--i) * 0.12s) backwards; }
-    .hero-in { animation: fade-up 0.8s var(--ease) calc(0.3s + var(--d) * 0.09s) backwards; }
+    .kinetic .line > span { animation: line-up 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--intro-d, 0s) + 0.2s + var(--i) * 0.12s) backwards; }
+    .hero-in { animation: fade-up 0.8s var(--ease) calc(var(--intro-d, 0s) + 0.3s + var(--d) * 0.09s) backwards; }
     .beam-1 { animation: sway-a 13s ease-in-out infinite alternate; }
     .beam-2 { animation: sway-b 17s ease-in-out infinite alternate; }
-    .giant { animation: giant-in 2s var(--ease) 0.3s backwards; }
-    .play-ring::after { animation: ring 2.8s ease-out 2s 3; }
+    .giant { animation: giant-in 2s var(--ease) calc(var(--intro-d, 0s) + 0.3s) backwards; }
+    .play-ring::after { animation: ring 2.8s ease-out calc(var(--intro-d, 0s) + 2s) 3; }
     @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-      .kinetic em { background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold-2) 38%, #fff7df 50%, var(--gold-2) 62%, var(--gold-2) 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: sweep 2.4s ease-out 1.3s both; }
+      .kinetic em { background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold-2) 38%, #fff7df 50%, var(--gold-2) 62%, var(--gold-2) 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: sweep 2.4s ease-out calc(var(--intro-d, 0s) + 1.3s) both; }
     }
   }
   @keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
@@ -205,19 +206,8 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
 </style>
 
 <script>
-  // Luz de escenario: el foco sigue al cursor (solo mouse, solo si no se pidió reducir movimiento).
   const hero = document.querySelector<HTMLElement>('[data-hero]');
-  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (hero && fine && !calm) {
-    const spot = hero.querySelector<HTMLElement>('.spot');
-    let raf = 0, x = 0, y = 0;
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      x = ((e.clientX - r.left) / r.width) * 100; y = ((e.clientY - r.top) / r.height) * 100;
-      if (!raf) raf = requestAnimationFrame(() => { raf = 0; spot?.style.setProperty('--mx', `${x.toFixed(1)}%`); spot?.style.setProperty('--my', `${y.toFixed(1)}%`); });
-    }, { passive: true });
-  }
   // Loop de video propio (cuando exista): solo en pantallas grandes, con buena conexión y sin movimiento reducido.
   const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
   const toggle = document.querySelector<HTMLButtonElement>('[data-hero-toggle]');

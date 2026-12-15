@@ -106,7 +106,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: `${
       </div>
       <div class="grid grid--5">
         {TESTIMONIOS.map((t, i) => (
-          <blockquote class="card quote-card reveal" style={`transition-delay:${i * 60}ms`}>
+          <blockquote class="card quote-card reveal">
             <p class="quote">“{t.cita}”</p>
             <footer>
               <strong>{t.autor}</strong>
