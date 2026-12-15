@@ -6,14 +6,16 @@ import Icons from '../components/Icons.astro';
 import { SITE, waLink, WA_DEFAULT_ES } from '../data/site';
 ---
 <Base
-  title="Contacto y Cotización · Doble Tributo a Luis Miguel | Luis Rubén Daniele"
-  description="Consultá disponibilidad y pedí una cotización del show tributo a Luis Miguel para tu evento en Buenos Aires o toda Argentina. Respuesta en menos de 24 horas."
+  title="Contacto y Cotización · Tributo a Luis Miguel | Luis Rubén Daniele"
+  description="Consultá disponibilidad y pedí una cotización del show tributo a Luis Miguel para tu evento en Buenos Aires o toda Argentina."
+  alternate={{ es: '/contacto', en: '/en/contact' }}
+  hideFab
 >
-  <PageHero eyebrow="Contacto" titulo="Contanos sobre tu evento." texto="Un minuto, sin registro. Recibís la propuesta por WhatsApp en menos de 24 horas." />
+  <PageHero eyebrow="Contacto" titulo="Contanos sobre tu evento." texto="Un minuto, sin registro. Recibís la propuesta directamente por WhatsApp." />
   <section class="section">
     <div class="container two">
-      <div class="reveal"><ContactForm /></div>
-      <aside class="reveal">
+      <div><ContactForm /></div>
+      <aside class="reveal sticky-aside">
         <div class="card">
           <p class="eyebrow">Directo</p>
           <ul class="direct">
@@ -22,8 +24,8 @@ import { SITE, waLink, WA_DEFAULT_ES } from '../data/site';
             <li><Icons name="facebook" /><div><strong>Facebook</strong><br /><a href={SITE.facebook} target="_blank" rel="noopener">Doble Tributo a Luis Miguel por Luis Rubén</a></div></li>
           </ul>
           <hr class="rule" style="margin:1.5rem 0" />
-          <p class="eyebrow">Horario</p>
-          <p class="muted" style="margin:0">Lunes a sábados, de 10 a 20 h (Argentina). {SITE.responseSla.toLowerCase()}.</p>
+          <p class="eyebrow">Atención</p>
+          <p class="muted" style="margin:0">{SITE.responseSla}. Buenos Aires, Argentina (UTC−3).</p>
           <hr class="rule" style="margin:1.5rem 0" />
           <p class="eyebrow">Productores y salas</p>
           <p class="muted" style="margin:0"><a href="/para-productores">Material de prensa, repertorio y requerimientos técnicos →</a></p>
@@ -37,5 +39,5 @@ import { SITE, waLink, WA_DEFAULT_ES } from '../data/site';
   @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
   .direct { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
   .direct li { display: flex; gap: 0.9rem; align-items: flex-start; }
-  .direct svg { width: 22px; height: 22px; color: var(--gold); flex: none; margin-top: 0.2rem; }
+  .direct :global(.icon) { width: 22px; height: 22px; color: var(--gold); margin-top: 0.2rem; }
 </style>

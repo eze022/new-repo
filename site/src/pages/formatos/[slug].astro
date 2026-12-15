@@ -12,11 +12,11 @@ export function getStaticPaths() {
 const { f } = Astro.props;
 const otros = FORMATOS.filter((x) => x.slug !== f.slug);
 const tipoMap: Record<string, string> = { 'cena-show': 'Cena show', 'eventos-corporativos': 'Evento corporativo', 'eventos-privados': 'Casamiento', 'casinos-y-teatros': 'Casino / teatro', 'show-con-mariachi': 'Show con mariachi' };
-const wa = waLink(`Hola Luis Rubén, quiero cotizar el formato "${f.nombre}". Fecha: ___ · Ciudad: ___ · Invitados aprox.: ___`, 'formato');
+const wa = waLink(`Hola Luis Rubén, quiero cotizar el formato "${f.nombre}" para un evento. ¿Me contás disponibilidad y cómo cotizás?`, 'formato');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: `${f.nombre} · Tributo a Luis Miguel`,
+  name: `${f.nombre} · Luis Rubén Daniele, tributo a Luis Miguel`,
   description: f.seoDescription,
   provider: { '@id': 'https://luisrubendaniele.com/#artist' },
   areaServed: 'Argentina',
@@ -41,14 +41,13 @@ const jsonLd = {
         <h3 style="margin-top:2rem">Incluye</h3>
         <ul class="list-check">{f.incluye.map((x) => <li>{x}</li>)}</ul>
       </div>
-      <aside class="reveal">
+      <aside class="reveal sticky-aside">
         <div class="card">
           <p class="eyebrow">Ficha</p>
           <dl class="ficha">
             <dt>Duración</dt><dd>{f.duracion}</dd>
-            <dt>Voz</dt><dd>En vivo</dd>
             <dt>Zona</dt><dd>Buenos Aires y toda Argentina</dd>
-            <dt>Respuesta</dt><dd>Menos de 24 horas</dd>
+            <dt>Consultas</dt><dd>Por WhatsApp o formulario</dd>
           </dl>
           <hr class="rule" style="margin:1.25rem 0" />
           <p class="eyebrow">Lo hicimos en</p>
@@ -65,15 +64,15 @@ const jsonLd = {
       <div class="reveal">
         <p class="eyebrow">Cotización</p>
         <h2>Contanos sobre tu evento.</h2>
-        <p class="lead">Un minuto, sin registro. Recibís la propuesta por WhatsApp en menos de 24 horas.</p>
+        <p class="lead">Un minuto, sin registro. Recibís la propuesta directamente por WhatsApp.</p>
       </div>
-      <div class="reveal"><ContactForm tipoInicial={tipoMap[f.slug]} /></div>
+      <div><ContactForm tipoInicial={tipoMap[f.slug]} /></div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <p class="eyebrow">Otros formatos</p>
+      <h2 class="eyebrow">Otros formatos</h2>
       <div class="grid grid-2">
         {otros.map((o) => (
           <a class="card card--link" href={`/formatos/${o.slug}`}>
@@ -92,6 +91,7 @@ const jsonLd = {
   .ficha dt { color: var(--ivory-3); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; padding-top: 0.15rem; }
   .ficha dd { margin: 0; color: var(--ivory); }
   .evid { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
-  .evid a { color: var(--ivory-2); font-size: 0.95rem; }
+  h2.eyebrow { font-family: var(--sans); font-size: 0.78rem; }
+  .evid a { color: var(--ivory-2); font-size: 0.95rem; text-decoration: underline; text-underline-offset: 0.18em; }
   .evid a:hover { color: var(--gold); }
 </style>

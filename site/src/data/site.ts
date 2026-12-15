@@ -18,20 +18,20 @@ export const SITE = {
   youtube: 'https://www.youtube.com/@luisrubendaniele9442',
   // Endpoint de formulario (Formspree / Worker). Vacío = el formulario arma el mensaje y abre WhatsApp.
   formEndpoint: '',
-  responseSla: 'Respondemos en menos de 24 horas',
+  // TODO: SLA de respuesta a acordar con el artista (PLAN.md §12.18). Hasta entonces, redacción no comprometida.
+  responseSla: 'Respondemos a la brevedad por WhatsApp',
+  responseSlaEn: 'We reply as soon as possible on WhatsApp',
 };
 
 export const DISCLAIMER = {
   es: 'Luis Rubén Daniele es un artista tributo independiente. Este espectáculo es un homenaje y no está afiliado, patrocinado ni avalado por Luis Miguel ni por su equipo. El nombre "Luis Miguel" se utiliza únicamente para identificar al artista homenajeado.',
-  en: 'Luis Rubén Daniele is an independent tribute artist. This show is a homage and is not affiliated with, sponsored or endorsed by Luis Miguel or his team. The name "Luis Miguel" is used solely to identify the artist being honoured.',
+  en: 'Luis Rubén Daniele is an independent tribute artist. This show is a homage and is not affiliated with, sponsored or endorsed by Luis Miguel or his team. The name "Luis Miguel" is used solely to identify the artist being honored.',
 };
 
 export function waLink(text: string, source = 'web') {
-  const msg = `${text}`.trim();
-  return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(msg)}&utm_source=${source}`;
+  return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(text.trim())}&utm_source=${source}`;
 }
 
-export const WA_DEFAULT_ES =
-  'Hola Luis Rubén, quiero consultar disponibilidad para el show. Tipo de evento: ___ · Fecha: ___ · Ciudad: ___ · Invitados aprox.: ___';
-export const WA_DEFAULT_EN =
-  'Hi Luis Rubén, I would like to check availability for your show. Event type: ___ · Date: ___ · City: ___ · Guests approx.: ___';
+// Mensajes completos, sin huecos para editar en el celular.
+export const WA_DEFAULT_ES = 'Hola Luis Rubén, quiero consultar disponibilidad y precio del show para un evento. ¿Me contás cómo cotizás?';
+export const WA_DEFAULT_EN = 'Hi Luis Rubén, I would like to check availability and pricing for your show for an event. Could you tell me how you quote?';

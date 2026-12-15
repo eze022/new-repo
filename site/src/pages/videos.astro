@@ -6,29 +6,30 @@ import CtaBand from '../components/CtaBand.astro';
 import Icons from '../components/Icons.astro';
 import { VIDEOS, INSTAGRAM_POSTS } from '../data/videos';
 import { SITE } from '../data/site';
-const jsonLd = VIDEOS.slice(0, 3).map((v) => ({
+const jsonLd = VIDEOS.filter((v) => v.uploadDate).map((v) => ({
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
   name: v.titulo,
   description: v.nota,
   thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
   embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
-  uploadDate: '2020-01-01',
+  uploadDate: v.uploadDate,
 }));
 ---
 <Base
-  title="Videos del Show Tributo a Luis Miguel | Luis Rubén Daniele"
+  title="Videos · Tributo a Luis Miguel en vivo | Luis Rubén Daniele"
   description="Videos en vivo del doble tributo a Luis Miguel: Trilenium Casino, Telefe, shows con banda y los últimos reels de Instagram."
   jsonLd={jsonLd}
 >
   <PageHero eyebrow="Videos" titulo="Así se vive el show." texto="Registros en vivo de casinos, televisión y eventos. Todos los videos se reproducen al hacer clic." />
   <section class="section">
     <div class="container">
+      <h2 class="sr-only">Videos en YouTube</h2>
       <div class="grid grid-2">
         {VIDEOS.map((v, i) => (
           <div class="reveal">
             <VideoEmbed id={v.id} title={v.titulo} eager={i < 2} />
-            <h3 style="margin-top:1rem;font-size:1.35rem">{v.titulo}</h3>
+            <h3 class="clip-title">{v.titulo}</h3>
             <p class="small muted">{v.nota} · {v.fuente}</p>
           </div>
         ))}
@@ -39,8 +40,8 @@ const jsonLd = VIDEOS.slice(0, 3).map((v) => ({
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Instagram</p>
-        <h2>Lo último en {SITE.instagramHandle}</h2>
-        <p>Reels y fotos publicados por el propio artista.</p>
+        <h2>Destacados de Instagram</h2>
+        <p>Reels y fotos publicados por el propio artista en {SITE.instagramHandle}.</p>
       </div>
       <div class="grid grid-3">
         {INSTAGRAM_POSTS.map((p, i) => (
@@ -63,9 +64,9 @@ const jsonLd = VIDEOS.slice(0, 3).map((v) => ({
 <style>
   .ig-card { display: flex; flex-direction: column; gap: 0.5rem; }
   .ig-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
-  .ig-top svg { width: 22px; height: 22px; color: var(--gold); }
+  .ig-top :global(.icon) { width: 22px; height: 22px; color: var(--gold); }
   .ig-card h3 { font-size: 1.4rem; margin: 0; }
   .ig-more { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--gold-2); font-size: 0.9rem; font-weight: 600; margin-top: 0.75rem; }
-  .ig-more svg { width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
-  .ig-card:hover .ig-more svg { transform: translateX(4px); }
+  .ig-more :global(.icon) { width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
+  .ig-card:hover .ig-more :global(.icon) { transform: translateX(4px); }
 </style>

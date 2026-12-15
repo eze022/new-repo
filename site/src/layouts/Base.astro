@@ -4,6 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
 import { SITE } from '../data/site';
+import cormorantUrl from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -11,20 +13,25 @@ interface Props {
   lang?: 'es' | 'en';
   image?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
-  noindex?: boolean;
   alternate?: { es?: string; en?: string };
+  hideFab?: boolean;
 }
-const { title, description, lang = 'es', image = '/og.jpg', jsonLd, noindex = false, alternate } = Astro.props;
-const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), SITE.url).href;
+const { title, description, lang = 'es', image = '/og.jpg', jsonLd, alternate, hideFab = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+const canonical = new URL(path, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
+const es = lang !== 'en';
 
 const org = {
   '@context': 'https://schema.org',
   '@type': 'PerformingGroup',
   '@id': `${SITE.url}/#artist`,
   name: 'Luis Rubén Daniele – Doble Tributo a Luis Miguel',
-  alternateName: ['Luis Ruben Daniele', 'Luis Rubén', 'Doble Tributo a Luis Miguel'],
-  description: 'Artista tributo independiente a Luis Miguel con más de 25 años de trayectoria. Cena shows, eventos corporativos y privados en Buenos Aires y toda Argentina.',
+  alternateName: ['Luis Ruben Daniele', 'Luis Rubén', 'Luisru'],
+  description: es
+    ? 'Artista tributo independiente a Luis Miguel con más de 25 años de trayectoria. Cena shows, eventos corporativos y privados en Buenos Aires y toda Argentina.'
+    : 'Independent Luis Miguel tribute artist with more than 25 years on stage. Dinner shows, corporate and private events in Buenos Aires and across Argentina.',
+  inLanguage: es ? 'es-AR' : 'en',
   url: SITE.url,
   telephone: SITE.phoneDisplay,
   genre: ['Pop latino', 'Bolero', 'Tributo'],
@@ -36,43 +43,53 @@ const org = {
 const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---
 <!doctype html>
-<html lang={lang === 'en' ? 'en' : 'es-AR'}>
+<html lang={es ? 'es-AR' : 'en'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex,follow" />}
     {alternate?.es && <link rel="alternate" hreflang="es-AR" href={new URL(alternate.es, SITE.url).href} />}
     {alternate?.en && <link rel="alternate" hreflang="en" href={new URL(alternate.en, SITE.url).href} />}
     {alternate?.es && <link rel="alternate" hreflang="x-default" href={new URL(alternate.es, SITE.url).href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#0b0b0f" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={cormorantUrl} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={interUrl} />
+    <link rel="preconnect" href="https://i.ytimg.com" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={`${SITE.name} · ${SITE.tagline}`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_AR'} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={es ? 'Luis Rubén Daniele, doble tributo a Luis Miguel' : 'Luis Rubén Daniele, Luis Miguel tribute artist'} />
+    <meta property="og:locale" content={es ? 'es_AR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={es ? 'en_US' : 'es_AR'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="preconnect" href="https://i.ytimg.com" />
+    <meta name="twitter:image:alt" content={es ? 'Luis Rubén Daniele, doble tributo a Luis Miguel' : 'Luis Rubén Daniele, Luis Miguel tribute artist'} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   </head>
   <body>
-    <Header lang={lang} />
+    <Header lang={lang} alternate={alternate} />
     <main id="main">
       <slot />
     </main>
     <Footer lang={lang} />
-    <WhatsAppFab lang={lang} />
+    {!hideFab && <WhatsAppFab lang={lang} />}
     <script>
-      // Animaciones de aparición al hacer scroll (respetan prefers-reduced-motion vía CSS).
+      // Animaciones de aparición al hacer scroll (respetan prefers-reduced-motion vía CSS; sin JS todo es visible).
       const io = new IntersectionObserver((entries) => {
         for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
@@ -82,8 +99,9 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
         const t = (ev.target as HTMLElement).closest<HTMLElement>('[data-track]');
         if (!t) return;
         const w = window as unknown as { plausible?: (n: string, o?: unknown) => void; gtag?: (...a: unknown[]) => void };
-        w.plausible?.(t.dataset.track!, { props: { path: location.pathname } });
-        w.gtag?.('event', t.dataset.track);
+        const props = { path: location.pathname, place: t.dataset.place || '' };
+        w.plausible?.(t.dataset.track!, { props });
+        w.gtag?.('event', t.dataset.track, props);
       });
     </script>
   </body>

@@ -6,13 +6,14 @@ import CtaBand from '../../components/CtaBand.astro';
 import { FORMATOS } from '../../data/formatos';
 ---
 <Base
-  title="Formatos del Show Tributo a Luis Miguel | Cena Show, Corporativos, Privados, Casinos"
-  description="Cinco formatos del tributo a Luis Miguel de Luis Rubén Daniele: cena show, eventos corporativos, eventos privados, casinos y teatros, y show con mariachi. Duraciones y producción adaptadas a cada evento."
+  title="Formatos del Show Tributo a Luis Miguel | Luis Rubén Daniele"
+  description="Cinco formatos del tributo a Luis Miguel: cena show, eventos corporativos, eventos privados, casinos y teatros, y show con mariachi. Duración y producción a medida."
 >
   <PageHero eyebrow="Formatos" titulo="Un show para cada tipo de evento." texto="Cinco formatos probados en salones, casinos y empresas de Argentina. Elegí el tuyo y pedí una cotización en un minuto." />
   <section class="section">
     <div class="container">
-      <div class="grid grid-3">
+      <h2 class="sr-only">Los cinco formatos</h2>
+      <div class="grid grid--5">
         {FORMATOS.map((f, i) => <FormatoCard formato={f} index={i} />)}
       </div>
     </div>

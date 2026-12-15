@@ -20,7 +20,7 @@ const es = lang === 'es';
       </div>
       {es ? (
         <nav aria-label="Secciones">
-          <h4>Sitio</h4>
+          <p class="footer-title">Sitio</p>
           <ul>
             <li><a href="/el-show">El show</a></li>
             <li><a href="/formatos">Formatos</a></li>
@@ -32,23 +32,23 @@ const es = lang === 'es';
         </nav>
       ) : (
         <nav aria-label="Sections">
-          <h4>Site</h4>
+          <p class="footer-title">Site</p>
           <ul>
             <li><a href="/en#show">The show</a></li>
             <li><a href="/en#formats">Formats</a></li>
             <li><a href="/en#videos">Videos</a></li>
             <li><a href="/en/contact">Contact</a></li>
-            <li><a href="/" lang="es">Sitio en español</a></li>
+            <li><a href="/" lang="es" hreflang="es">Sitio en español</a></li>
           </ul>
         </nav>
       )}
       <nav aria-label={es ? 'Contratación' : 'Booking'}>
-        <h4>{es ? 'Contratación' : 'Booking'}</h4>
+        <p class="footer-title">{es ? 'Contratación' : 'Booking'}</p>
         <ul>
           <li><a href={es ? '/contacto' : '/en/contact'}>{es ? 'Contacto y cotización' : 'Contact & quote'}</a></li>
-          <li><a href={es ? '/para-productores' : '/para-productores'}>{es ? 'Para productores (EPK)' : 'For promoters (EPK)'}</a></li>
-          <li><a href={es ? '/preguntas-frecuentes' : '/preguntas-frecuentes'}>{es ? 'Preguntas frecuentes' : 'FAQ (Spanish)'}</a></li>
-          <li><a href={`https://wa.me/${SITE.whatsappNumber}`} target="_blank" rel="noopener">WhatsApp {SITE.phoneDisplay}</a></li>
+          <li><a href="/para-productores" lang={es ? undefined : 'es'} hreflang={es ? undefined : 'es'}>{es ? 'Para productores (EPK)' : 'For promoters (EPK, Spanish)'}</a></li>
+          <li><a href="/preguntas-frecuentes" lang={es ? undefined : 'es'} hreflang={es ? undefined : 'es'}>{es ? 'Preguntas frecuentes' : 'FAQ (Spanish)'}</a></li>
+          <li><a href={`https://wa.me/${SITE.whatsappNumber}`} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="footer">WhatsApp {SITE.phoneDisplay}</a></li>
         </ul>
       </nav>
     </div>
@@ -56,7 +56,7 @@ const es = lang === 'es';
     <p class="disclaimer small">{es ? DISCLAIMER.es : DISCLAIMER.en}</p>
     <div class="footer-bottom small muted">
       <span>© {year} Luis Rubén Daniele. {es ? 'Todos los derechos reservados.' : 'All rights reserved.'}</span>
-      <span><a href="/aviso-legal">{es ? 'Aviso legal' : 'Legal notice'}</a> · <a href="/privacidad">{es ? 'Privacidad' : 'Privacy'}</a></span>
+      <span><a href="/aviso-legal" lang={es ? undefined : 'es'}>{es ? 'Aviso legal' : 'Legal notice (Spanish)'}</a> · <a href="/privacidad" lang={es ? undefined : 'es'}>{es ? 'Privacidad' : 'Privacy (Spanish)'}</a></span>
     </div>
   </div>
 </footer>
@@ -67,16 +67,17 @@ const es = lang === 'es';
   .footer-brand { font-family: var(--serif); font-size: 1.8rem; font-weight: 600; margin-bottom: 0.25rem; }
   .footer-brand em { color: var(--gold-2); font-weight: 500; }
   .socials { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
-  .socials a { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line-soft); border-radius: 50%; color: var(--ivory-2); }
+  .socials a { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line-soft); border-radius: 50%; color: var(--ivory-2); }
   .socials a:hover { border-color: var(--gold); color: var(--gold); }
-  .socials svg { width: 18px; height: 18px; }
-  h4 { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
-  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
-  ul a { color: var(--ivory-2); font-size: 0.95rem; }
+  .socials :global(.icon) { width: 18px; height: 18px; }
+  .footer-title { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  ul a { display: inline-block; padding-block: 0.55rem; color: var(--ivory-2); font-size: 0.95rem; }
   ul a:hover { color: var(--ivory); }
-  .disclaimer { color: var(--ivory-3); max-width: 90ch; margin: 1.75rem 0 1.25rem; line-height: 1.6; }
+  .disclaimer { color: var(--ivory-2); max-width: 90ch; margin: 1.75rem 0 1.25rem; line-height: 1.6; }
   .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
-  .footer-bottom a { color: var(--ivory-3); }
+  .footer-bottom a { display: inline-block; padding-block: 0.55rem; color: var(--ivory-3); }
   .footer-bottom a:hover { color: var(--gold); }
   @media (max-width: 780px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
+  @media (max-width: 640px) { .site-footer { padding-bottom: 5.5rem; } }
 </style>

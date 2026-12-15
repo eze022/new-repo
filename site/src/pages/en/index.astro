@@ -6,7 +6,7 @@ import Disclaimer from '../../components/Disclaimer.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { SITE, waLink, WA_DEFAULT_EN } from '../../data/site';
 import { VIDEOS } from '../../data/videos';
-import { CLIENTES } from '../../data/contenido';
+import { CLIENTES, REPERTORIO } from '../../data/contenido';
 const destacado = VIDEOS.find((v) => v.destacado)!;
 const clips = VIDEOS.filter((v) => !v.destacado).slice(0, 3);
 const formats = [
@@ -19,16 +19,17 @@ const formats = [
 ---
 <Base
   lang="en"
-  title="Luis Miguel Tribute Show in Argentina | Luis Rubén Daniele · Dinner Shows, Corporate & Private Events"
-  description="Luis Rubén Daniele, Argentina's longest-running Luis Miguel tribute artist with 25+ years on stage. Sold-out dinner shows, corporate and private events in Buenos Aires and across Argentina. Available for international bookings."
+  title="Luis Miguel Tribute Show in Argentina | Luis Rubén Daniele"
+  description="Luis Rubén Daniele, Luis Miguel tribute artist with more than 25 years on Argentine stages. Sold-out dinner shows, corporate and private events in Buenos Aires and beyond."
   alternate={{ es: '/', en: '/en' }}
 >
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"><span class="glow glow-1"></span><span class="glow glow-2"></span></div>
     <div class="container hero-inner">
+      <div class="hero-text">
       <p class="eyebrow">Luis Rubén Daniele · Buenos Aires, Argentina</p>
       <h1>The Luis Miguel tribute that <em>sounds and looks</em> like the original.</h1>
-      <p class="lead">Argentina's longest-running Luis Miguel tribute artist, with more than 25 years on stage. Sold-out dinner shows, corporate galas and private celebrations. Available for international bookings.</p>
+      <p class="lead">A Luis Miguel tribute artist with more than 25 years on Argentine stages. Sold-out dinner shows, corporate galas and private celebrations. International bookings considered.</p>
       <div class="btn-row">
         <a class="btn btn--wa" href={waLink(WA_DEFAULT_EN, 'hero-en')} target="_blank" rel="noopener" data-track="whatsapp_click"><Icons name="whatsapp" />Check availability</a>
         <a class="btn btn--ghost" href="#show"><Icons name="play" />Watch the show</a>
@@ -39,6 +40,11 @@ const formats = [
         <li><strong>As seen on</strong><span>Telefe TV & Para Ti magazine</span></li>
       </ul>
       <Disclaimer lang="en" compact />
+      </div>
+      <div class="hero-media">
+        <VideoEmbed id={destacado.id} title="Live at Trilenium Casino, Tigre" eager lang="en" />
+        <p class="video-caption">Live at Trilenium Casino, Tigre · TL Producciones</p>
+      </div>
     </div>
   </section>
 
@@ -51,21 +57,25 @@ const formats = [
       <div class="reveal">
         <p class="eyebrow">The show</p>
         <h2>An evening with the classics of the "Sol de México", sung live.</h2>
-        <p class="lead">From "La Incondicional" to "No sé tú": a journey through every era of Luis Miguel, with the voice, the gestures and the elegance that made Luis Rubén the most in-demand tribute in Buenos Aires.</p>
+        <p class="lead">From "La Incondicional" to "No sé tú": a journey through every era of Luis Miguel, with the voice, the gestures and the elegance that fill rooms like Trilenium Casino.</p>
         <ul class="list-check">
           <li>Repertoire by era: 80s and 90s pop, Romances and boleros, Mexican classics.</li>
           <li>Sets from 30 to 90 minutes, with an optional surprise entrance.</li>
           <li>Audience interaction and photos at the end.</li>
         </ul>
       </div>
-      <div class="reveal"><VideoEmbed id={destacado.id} title={destacado.titulo} eager /><p class="small muted" style="margin-top:0.75rem">Live at Trilenium Casino, Tigre</p></div>
+      <div class="reveal rep">
+        <p class="eyebrow">Repertoire</p>
+        {REPERTORIO.map((r) => (<div class="rep-row"><h3 lang="es">{r.epoca}</h3><p class="muted" lang="es">{r.temas.join(' · ')}</p></div>))}
+        <p class="small muted">Published selection. The final setlist is agreed with the organizer for each event.</p>
+      </div>
     </div>
   </section>
 
   <section class="section section--alt" id="formats">
     <div class="container">
       <div class="section-head reveal"><p class="eyebrow">Formats</p><h2>A show for every kind of event.</h2></div>
-      <div class="grid grid-3">
+      <div class="grid grid--5">
         {formats.map((f, i) => (
           <div class="card reveal" style={`transition-delay:${i * 60}ms`}>
             <span class="tag tag--muted">{f.dur}</span>
@@ -74,7 +84,7 @@ const formats = [
           </div>
         ))}
       </div>
-      <p class="small muted" style="margin-top:1.5rem">Full format details are available in Spanish at <a href="/formatos">/formatos</a>. Ask us for an English quote.</p>
+      <p class="small muted" style="margin-top:1.5rem">Full format details are available in Spanish at <a href="/formatos" hreflang="es" lang="es">Formatos</a>. Ask us for an English quote.</p>
     </div>
   </section>
 
@@ -82,35 +92,41 @@ const formats = [
     <div class="container">
       <div class="section-head reveal"><p class="eyebrow">Videos</p><h2>Live footage.</h2></div>
       <div class="grid grid-3">
-        {clips.map((v) => (<div class="reveal"><VideoEmbed id={v.id} title={v.titulo} /><h4 style="margin-top:1rem">{v.titulo}</h4><p class="small muted">{v.fuente}</p></div>))}
+        {clips.map((v) => (<div class="reveal"><VideoEmbed id={v.id} title={v.titulo} lang="en" /><h3 class="clip-title" lang="es">{v.titulo}</h3><p class="small muted">{v.fuente}</p></div>))}
       </div>
       <div class="btn-row" style="margin-top:2rem"><a class="btn btn--ghost" href={SITE.instagram} target="_blank" rel="noopener"><Icons name="instagram" />Follow on Instagram</a><a class="btn btn--ghost" href={SITE.youtube} target="_blank" rel="noopener"><Icons name="youtube" />YouTube channel</a></div>
     </div>
   </section>
 
   <section class="section section--alt">
-    <div class="container prose reveal">
+    <div class="container"><div class="prose reveal">
       <p class="eyebrow">About</p>
       <h2>It started with a case of mistaken identity.</h2>
-      <p>In 1994, at 17, a group of journalists at a Brazilian airport mistook him for Luis Miguel. He went back home to Mendoza and set out to study the artist everyone saw in him. Three decades later, Luis Rubén Daniele has performed thousands of shows across Argentina, appeared on national television and built a reputation for doing it, in his own words, "with respect and admiration for the artist".</p>
-    </div>
+      <p>In 1994, at 17, a group of journalists at a Brazilian airport mistook him for Luis Miguel. He went back home to Mendoza and set out to study the artist everyone saw in him. More than 25 years later, Luis Rubén Daniele has performed in casinos, ballrooms and on national television across Argentina, and built a reputation for doing it, in his own words, "with respect and admiration for the artist".</p>
+    </div></div>
   </section>
 
   <CtaBand lang="en" />
 </Base>
 <style>
-  .hero { position: relative; overflow: hidden; padding: clamp(5rem, 12vw, 9.5rem) 0 clamp(3.5rem, 7vw, 6rem); min-height: 82vh; display: flex; align-items: center; }
+  .hero { position: relative; overflow: hidden; padding: clamp(4rem, 9vw, 7.5rem) 0 clamp(3rem, 6vw, 5rem); min-height: 80vh; display: flex; align-items: center; }
   .hero-bg { position: absolute; inset: 0; pointer-events: none; }
   .glow { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55; }
   .glow-1 { width: 60vw; height: 60vw; max-width: 900px; max-height: 900px; right: -15vw; top: -25vw; background: radial-gradient(circle, rgba(201, 169, 97, 0.45), transparent 65%); }
   .glow-2 { width: 50vw; height: 50vw; max-width: 760px; max-height: 760px; left: -20vw; bottom: -30vw; background: radial-gradient(circle, rgba(107, 31, 42, 0.6), transparent 65%); }
-  .hero-inner { position: relative; max-width: 900px; }
+  .hero-inner { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .hero h1 { max-width: 15ch; }
+  .hero-media .video-frame { box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--line); }
+  @media (max-width: 960px) { .hero-inner { grid-template-columns: 1fr; } .hero { min-height: 0; } .hero h1 { max-width: none; } }
+  .rep-row { padding: 1rem 0; border-top: 1px solid var(--line-soft); }
+  .rep-row h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
+  .rep-row p { margin: 0; font-size: 0.95rem; }
   .hero h1 em { font-style: italic; font-weight: 500; color: var(--gold-2); }
-  .hero .lead { margin-bottom: 2rem; }
-  .proof { list-style: none; padding: 0; margin: 2.75rem 0 2rem; display: flex; flex-wrap: wrap; gap: 2.5rem; }
+  .hero .lead { margin-bottom: 2rem; max-width: 52ch; }
+  .proof { list-style: none; padding: 0; margin: 2.5rem 0 1.75rem; display: flex; flex-wrap: wrap; gap: 2.5rem; }
   .proof li { display: flex; flex-direction: column; line-height: 1.2; padding-left: 1rem; border-left: 1px solid var(--line); }
   .proof strong { font-family: var(--serif); font-size: 1.7rem; font-weight: 600; }
-  .proof span { font-size: 0.85rem; color: var(--ivory-3); margin-top: 0.2rem; }
+  .proof span { font-size: 0.9rem; color: var(--ivory-3); margin-top: 0.2rem; }
   .marquee-wrap { border-block: 1px solid var(--line-soft); background: var(--bg-2); padding-block: 1.25rem; }
   .show-grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1fr 1fr; align-items: center; }
   @media (max-width: 900px) { .show-grid { grid-template-columns: 1fr; } }

@@ -3,46 +3,44 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icons from '../components/Icons.astro';
-import { AGENDA } from '../data/agenda';
+import { proximas, pasadas, fechaLarga } from '../data/agenda';
 import { SITE } from '../data/site';
-const hoy = new Date('2026-12-15');
-const proximas = AGENDA.filter((f) => new Date(f.fecha) >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
-const pasadas = AGENDA.filter((f) => new Date(f.fecha) < hoy).sort((a, b) => b.fecha.localeCompare(a.fecha));
-const fmt = (iso: string) => new Date(iso + 'T12:00:00-03:00').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-const jsonLd = proximas.map((f) => ({
+const prox = proximas();
+const past = pasadas();
+const jsonLd = prox.map((f) => ({
   '@context': 'https://schema.org',
   '@type': 'MusicEvent',
-  name: `${f.titulo} · Tributo a Luis Miguel por Luis Rubén Daniele`,
-  startDate: `${f.fecha}T21:00:00-03:00`,
+  name: `${f.titulo} · Luis Rubén Daniele`,
+  startDate: `${f.fecha}T${f.hora ?? '21:00'}:00-03:00`,
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   location: { '@type': 'Place', name: f.lugar, address: { '@type': 'PostalAddress', addressLocality: f.ciudad, addressCountry: 'AR' } },
-  performer: { '@id': `${SITE.url}/#artist` },
-  organizer: { '@type': 'Organization', name: f.lugar },
+  performer: { '@type': 'PerformingGroup', '@id': `${SITE.url}/#artist`, name: 'Luis Rubén Daniele – Doble Tributo a Luis Miguel' },
   offers: { '@type': 'Offer', url: f.url, availability: f.estado === 'agotado' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock' },
   image: `${SITE.url}/og.jpg`,
   description: `${f.formato} en ${f.lugar}, ${f.ciudad}.`,
 }));
 ---
 <Base
-  title="Agenda y Entradas · Tributo a Luis Miguel por Luis Rubén Daniele"
-  description="Próximas fechas del doble tributo a Luis Miguel en Buenos Aires y Argentina: cena shows, casinos y galas. Entradas e información de cada presentación."
+  title="Agenda y Entradas · Tributo a Luis Miguel | Luis Rubén Daniele"
+  description="Próximas fechas del doble tributo a Luis Miguel en Argentina: cena shows, casinos y galas. Entradas e información de cada presentación."
   jsonLd={jsonLd}
 >
   <PageHero eyebrow="Agenda" titulo="Próximas fechas." texto="Cena shows y presentaciones abiertas al público. Para eventos privados y corporativos, consultá disponibilidad directamente." />
 
   <section class="section">
     <div class="container">
-      {proximas.length === 0 && (
+      <h2 class="sr-only">Próximas presentaciones</h2>
+      {prox.length === 0 && (
         <div class="card reveal">
           <h3>Estamos cerrando las próximas fechas.</h3>
           <p class="muted">Seguinos en <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a> para enterarte primero, o escribinos para traer el show a tu ciudad.</p>
         </div>
       )}
       <ol class="agenda">
-        {proximas.map((f) => (
+        {prox.map((f) => (
           <li class="agenda-row reveal">
-            <time datetime={f.fecha}>{fmt(f.fecha)}</time>
+            <time datetime={f.hora ? `${f.fecha}T${f.hora}:00-03:00` : f.fecha}>{fechaLarga(f.fecha)}{f.hora && <span class="hora">{f.hora} h</span>}</time>
             <div>
               <h3>{f.titulo}</h3>
               <p class="muted">{f.lugar} · {f.ciudad}</p>
@@ -58,7 +56,7 @@ const jsonLd = proximas.map((f) => ({
     </div>
   </section>
 
-  {pasadas.length > 0 && (
+  {past.length > 0 && (
     <section class="section section--alt">
       <div class="container">
         <div class="section-head reveal">
@@ -66,11 +64,11 @@ const jsonLd = proximas.map((f) => ({
           <h2>Dónde estuvimos.</h2>
         </div>
         <ul class="past">
-          {pasadas.map((f) => (
+          {past.map((f) => (
             <li class="reveal">
-              <time datetime={f.fecha}>{fmt(f.fecha)}</time>
+              <time datetime={f.fecha}>{fechaLarga(f.fecha)}</time>
               <span>{f.titulo} · <span class="muted">{f.lugar}, {f.ciudad}</span>{f.estado === 'agotado' && <span class="tag tag--wine" style="margin-left:0.6rem">Agotado</span>}</span>
-              <a href={f.url} target="_blank" rel="noopener" class="small">{f.urlTexto} ↗</a>
+              <a href={f.url} target="_blank" rel="noopener" class="small section-link">{f.urlTexto} ↗</a>
             </li>
           ))}
         </ul>
@@ -82,14 +80,15 @@ const jsonLd = proximas.map((f) => ({
 </Base>
 <style>
   .agenda { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
-  .agenda-row { display: grid; grid-template-columns: 220px 1fr auto; gap: 1.5rem; align-items: center; padding: 1.75rem; background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius); }
-  .agenda-row time { font-family: var(--serif); font-size: 1.4rem; color: var(--gold-2); text-transform: capitalize; line-height: 1.2; }
+  .agenda-row { display: grid; grid-template-columns: 240px 1fr auto; gap: 1.5rem; align-items: center; padding: 1.75rem; background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius); }
+  .agenda-row time { font-family: var(--serif); font-size: 1.4rem; color: var(--gold-2); line-height: 1.2; display: flex; flex-direction: column; }
+  .agenda-row .hora { font-family: var(--sans); font-size: 0.9rem; color: var(--ivory-3); margin-top: 0.3rem; }
   .agenda-row h3 { font-size: 1.4rem; margin-bottom: 0.2rem; }
   .agenda-row p { margin: 0 0 0.5rem; }
   .agenda-row .btn-row { flex-direction: column; align-items: stretch; }
   @media (max-width: 860px) { .agenda-row { grid-template-columns: 1fr; gap: 0.75rem; } }
   .past { list-style: none; padding: 0; margin: 0; }
-  .past li { display: grid; grid-template-columns: 260px 1fr auto; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line-soft); align-items: center; }
-  .past time { color: var(--ivory-3); text-transform: capitalize; font-size: 0.95rem; }
+  .past li { display: grid; grid-template-columns: 280px 1fr auto; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line-soft); align-items: center; }
+  .past time { color: var(--ivory-3); font-size: 0.95rem; }
   @media (max-width: 760px) { .past li { grid-template-columns: 1fr; gap: 0.25rem; } }
 </style>

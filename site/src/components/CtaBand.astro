@@ -4,8 +4,8 @@ import { SITE, waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../data/site';
 interface Props { lang?: 'es' | 'en'; titulo?: string; texto?: string }
 const { lang = 'es' } = Astro.props;
 const es = lang === 'es';
-const titulo = Astro.props.titulo ?? (es ? 'Contá con el mejor tributo para tu evento.' : 'Book the finest Luis Miguel tribute for your event.');
-const texto = Astro.props.texto ?? (es ? `${SITE.responseSla}. Contanos tipo de evento, fecha y ciudad, y te enviamos una cotización a medida.` : 'We reply within 24 hours. Tell us the event type, date and city and we will send a tailored quote.');
+const titulo = Astro.props.titulo ?? (es ? 'Contá con un tributo a la altura de tu evento.' : 'Book a Luis Miguel tribute worthy of your event.');
+const texto = Astro.props.texto ?? (es ? `${SITE.responseSla}. Contanos tipo de evento, fecha y ciudad, y te enviamos una cotización a medida.` : `${SITE.responseSlaEn}. Tell us the event type, date and city and we will send a tailored quote.`);
 ---
 <section class="cta-band">
   <div class="container cta-inner reveal">
@@ -15,15 +15,15 @@ const texto = Astro.props.texto ?? (es ? `${SITE.responseSla}. Contanos tipo de 
       <p class="lead">{texto}</p>
     </div>
     <div class="btn-row">
-      <a class="btn btn--wa" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'cta')} target="_blank" rel="noopener" data-track="whatsapp_click"><Icons name="whatsapp" />{es ? 'Consultar por WhatsApp' : 'Chat on WhatsApp'}</a>
+      <a class="btn btn--wa" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'cta')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="cta"><Icons name="whatsapp" />{es ? 'Consultar por WhatsApp' : 'Chat on WhatsApp'}</a>
       <a class="btn btn--ghost" href={es ? '/contacto' : '/en/contact'}>{es ? 'Pedir cotización en 1 minuto' : 'Request a quote'}</a>
     </div>
   </div>
 </section>
 <style>
   .cta-band { position: relative; padding: clamp(4rem, 9vw, 7rem) 0; background: radial-gradient(ellipse 70% 90% at 50% 120%, rgba(107, 31, 42, 0.45), transparent 60%), radial-gradient(ellipse 60% 70% at 50% -20%, rgba(201, 169, 97, 0.18), transparent 60%), var(--bg-2); border-block: 1px solid var(--line-soft); }
-  .cta-inner { display: grid; gap: 2.5rem; grid-template-columns: 1.3fr 1fr; align-items: center; }
-  .cta-inner h2 { max-width: 16ch; }
-  .cta-inner .btn-row { justify-content: flex-end; }
-  @media (max-width: 900px) { .cta-inner { grid-template-columns: 1fr; } .cta-inner .btn-row { justify-content: flex-start; } }
+  .cta-inner { display: grid; gap: 2.5rem; grid-template-columns: 1.1fr auto; align-items: center; }
+  .cta-inner h2 { max-width: 20ch; }
+  .cta-inner .btn-row { flex-direction: column; align-items: stretch; min-width: 300px; }
+  @media (max-width: 900px) { .cta-inner { grid-template-columns: 1fr; } .cta-inner .btn-row { min-width: 0; } }
 </style>

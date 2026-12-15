@@ -6,10 +6,10 @@ import Icons from '../components/Icons.astro';
 import { SITE, waLink } from '../data/site';
 import { REPERTORIO, PRENSA } from '../data/contenido';
 import { VIDEOS } from '../data/videos';
-const wa = waLink('Hola Luis Rubén, soy productor/programador y quiero recibir el material de prensa y coordinar una fecha. Sala: ___ · Ciudad: ___ · Fecha tentativa: ___', 'productores');
+const wa = waLink('Hola Luis Rubén, soy productor/programador y quiero recibir el material de prensa para coordinar una fecha en mi sala. ¿Me lo pasás?', 'productores');
 ---
 <Base
-  title="Para Productores y Salas · EPK del Tributo a Luis Miguel | Luis Rubén Daniele"
+  title="Para Productores · EPK Tributo a Luis Miguel | Luis Rubén Daniele"
   description="Material para programadores, casinos y productoras: bio, repertorio, videos, prensa y requerimientos técnicos del tributo a Luis Miguel de Luis Rubén Daniele."
 >
   <PageHero eyebrow="Para productores" titulo="Un espectáculo con público propio, listo para programar." texto="Todo lo que necesita un programador para evaluar y anunciar una fecha. El kit descargable con fotos en alta y rider se envía a pedido.">
@@ -23,23 +23,23 @@ const wa = waLink('Hola Luis Rubén, soy productor/programador y quiero recibir 
     <div class="container two">
       <div class="prose reveal">
         <p class="eyebrow">Biografía corta</p>
-        <p>Luis Rubén Daniele es el doble y tributo a Luis Miguel con mayor trayectoria de la Argentina: más de 25 años de shows en casinos, teatros, salones y televisión. Nacido en Mendoza, convirtió un parecido descubierto en 1994 en un espectáculo que recorre las épocas del Sol de México con voz en vivo, puesta elegante y un cierre que levanta al público. Agotó localidades en Trilenium Casino, fue convocado por Telefe y Revista Para Ti le dedicó una nota por sus 28 años de carrera.</p>
-        <p class="small muted">Texto para gacetillas: 95 palabras. Versión en inglés y variantes de 30 y 200 palabras a pedido.</p>
+        <p>Luis Rubén Daniele es doble y tributo a Luis Miguel desde mediados de los años 90: más de 25 años de shows en casinos, salones y televisión de la Argentina. Nacido en Mendoza, convirtió un parecido descubierto en 1994 en un espectáculo que recorre las épocas del Sol de México con voz en vivo, puesta elegante y un cierre que levanta al público. Agotó localidades en Trilenium Casino, fue convocado por Telefe y Revista Para Ti le dedicó una nota por sus 28 años de carrera. Luis Rubén Daniele es un artista tributo independiente, sin vinculación con Luis Miguel ni su equipo.</p>
+        <p class="small muted">Texto listo para gacetillas. Versión en inglés y variantes más cortas a pedido.</p>
         <p class="eyebrow" style="margin-top:2rem">Datos clave</p>
         <ul class="list-check">
-          <li>Formato: solista con voz en vivo; acompañamiento con pistas de alta calidad o músicos según la sala.</li>
-          <li>Duración: 60 a 90 minutos en sala; adaptable a cena show con pausas.</li>
-          <li>Público: adultos 35 a 65, mayoría femenina, alto índice de reserva anticipada.</li>
+          <li>Formato: solista con voz en vivo; acompañamiento con pistas o músicos según la sala (a confirmar en cada propuesta).</li>
+          <li>Duración: 60 a 90 minutos en sala, orientativo; adaptable a cena show con pausas.</li>
+          <li>Antecedentes: localidades agotadas en Trilenium Casino (2026); cena shows en Arena Golf Tortugas y Chipica; galas corporativas y solidarias.</li>
           <li>Zona: Buenos Aires y GBA; viaja a todo el país.</li>
         </ul>
       </div>
-      <aside class="reveal">
+      <aside class="reveal sticky-aside">
         <div class="card">
           <p class="eyebrow">Kit de prensa</p>
           <ul class="kit">
             <li><Icons name="download" /> Fotos en alta resolución <span class="tag tag--muted">a pedido</span></li>
             <li><Icons name="download" /> Logo y gráfica base <span class="tag tag--muted">a pedido</span></li>
-            <li><Icons name="download" /> Rider técnico <span class="tag tag--muted">a pedido</span></li>
+            <li><Icons name="download" /> Rider técnico <span class="tag tag--muted">con la propuesta</span></li>
             <li><Icons name="download" /> Bio ES/EN en texto plano</li>
             <li><Icons name="play" /> Videos en vivo (abajo)</li>
           </ul>
@@ -74,26 +74,23 @@ const wa = waLink('Hola Luis Rubén, soy productor/programador y quiero recibir 
   </section>
 
   <section class="section section--alt">
-    <div class="container prose reveal">
-      <p class="eyebrow">Requerimientos técnicos (resumen)</p>
+    <div class="container"><div class="prose reveal">
+      <p class="eyebrow">Requerimientos técnicos</p>
+      <p>El rider técnico (sonido, iluminación, camarín y tiempos de prueba) se envía junto con la propuesta para cada sala.</p>
       <ul>
-        <li>Sonido: PA acorde a la sala, 1 micrófono inalámbrico de mano, 1 monitor de piso o in-ear, entrada de línea para pistas.</li>
-        <li>Luces: escenario iluminado con luz cálida; seguidor opcional.</li>
-        <li>Camarín con espejo y acceso al escenario; prueba de sonido 60 minutos antes de la apertura de puertas.</li>
-        <li>Derechos de ejecución pública (SADAIC): a cargo del organizador o la sala, como con cualquier espectáculo musical.</li>
+        <li>Derechos de ejecución pública (SADAIC): a cargo del organizador o la sala, como con cualquier espectáculo musical. Los eventos privados están exentos.</li>
       </ul>
-      <p class="small muted">El rider completo se envía con la propuesta.</p>
-    </div>
+    </div></div>
   </section>
 
-  <CtaBand titulo="Programemos una fecha." texto="Escribinos con sala, ciudad y fecha tentativa. Respondemos en menos de 24 horas con material y condiciones." />
+  <CtaBand titulo="Programemos una fecha." texto="Escribinos con sala, ciudad y fecha tentativa y te enviamos material y condiciones." />
 </Base>
 <style>
   .two { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1.3fr 1fr; align-items: start; }
   @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
   .kit { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
   .kit li { display: flex; align-items: center; gap: 0.7rem; color: var(--ivory-2); flex-wrap: wrap; }
-  .kit svg { width: 18px; height: 18px; color: var(--gold); flex: none; }
+  .kit :global(.icon) { width: 18px; height: 18px; color: var(--gold); }
   .vlist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
   .vlist a { display: flex; gap: 1rem; align-items: center; color: var(--ivory); padding: 0.75rem; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--card); }
   .vlist a:hover { border-color: var(--line); color: var(--ivory); }

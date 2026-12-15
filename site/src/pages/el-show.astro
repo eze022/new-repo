@@ -10,7 +10,7 @@ const v = VIDEOS.find((x) => x.id === 'gFSRsleQZos')!;
 ---
 <Base
   title="El Show · Tributo a Luis Miguel en vivo | Luis Rubén Daniele"
-  description="Cómo es el show tributo a Luis Miguel de Luis Rubén Daniele: repertorio por épocas, voz en vivo, entrada sorpresa y una puesta elegante para cena shows, eventos corporativos y fiestas privadas."
+  description="Cómo es el show tributo a Luis Miguel de Luis Rubén Daniele: repertorio por épocas, voz en vivo, entrada sorpresa y puesta elegante para cada tipo de evento."
 >
   <PageHero eyebrow="El show" titulo="Una noche con los clásicos de Luis Miguel, cantados en vivo." texto="Más que un parecido: un espectáculo con repertorio, puesta y oficio construidos durante más de 25 años de shows." />
 
@@ -24,9 +24,9 @@ const v = VIDEOS.find((x) => x.id === 'gFSRsleQZos')!;
         <h3>Entrada sorpresa</h3>
         <p>El momento más pedido en casamientos, cumpleaños y fiestas de empresa: Luis Rubén aparece entre los invitados cantando, sin anuncio previo. Lo coordinamos con el organizador para que nadie se entere antes.</p>
       </div>
-      <div class="reveal">
+      <div class="reveal sticky-aside">
         <VideoEmbed id={v.id} title={v.titulo} eager />
-        <p class="small muted" style="margin-top:0.75rem">{v.titulo}</p>
+        <p class="video-caption">{v.titulo}</p>
       </div>
     </div>
   </section>
@@ -38,7 +38,7 @@ const v = VIDEOS.find((x) => x.id === 'gFSRsleQZos')!;
         <h2>Los temas que no pueden faltar.</h2>
         <p>Selección publicada del repertorio. El setlist final se arma con el organizador según el tipo de evento y la duración. Se aceptan temas a pedido.</p>
       </div>
-      <div class="grid grid-3">
+      <div class="grid grid-3" style="align-items:start">
         {REPERTORIO.map((r) => (
           <div class="card reveal">
             <h3>{r.epoca}</h3>
@@ -57,7 +57,7 @@ const v = VIDEOS.find((x) => x.id === 'gFSRsleQZos')!;
       </div>
       <div class="grid grid-3">
         <div class="card reveal"><h3>Sonido</h3><p class="muted">Sistema acorde al espacio, micrófono inalámbrico y un retorno. Si el lugar no tiene equipamiento, lo coordinamos.</p></div>
-        <div class="card reveal"><h3>Iluminación</h3><p class="muted">Un escenario o espacio definido con luz cálida. Para cena shows y salas enviamos rider técnico completo.</p></div>
+        <div class="card reveal"><h3>Iluminación</h3><p class="muted">Un escenario o espacio definido con luz cálida. Para cena shows y salas, el rider técnico se envía con la propuesta.</p></div>
         <div class="card reveal"><h3>Tiempos</h3><p class="muted">Llegada y prueba de sonido con anticipación. El show se ajusta al cronograma del evento, minuto a minuto.</p></div>
       </div>
       <div class="btn-row" style="margin-top:2rem">
