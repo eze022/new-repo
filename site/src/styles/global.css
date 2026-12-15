@@ -350,6 +350,8 @@ html.lenis { scroll-behavior: auto !important; }
   @view-transition { navigation: auto; }
   ::view-transition-old(root) { animation: vt-out 0.22s ease-in both; }
   ::view-transition-new(root) { animation: vt-in 0.45s ease-out 0.08s both; }
+  /* El header no participa del fundido: queda quieto mientras cambia la página. */
+  .site-header { view-transition-name: site-header; }
   .scroll-progress { view-transition-name: vt-line; }
   ::view-transition-group(vt-line) { animation-duration: 0.01s; }
   ::view-transition-old(vt-line) { display: none; }

@@ -38,6 +38,15 @@ Por defecto el formulario arma el mensaje y lo abre en WhatsApp (sin backend). P
 
 Funciona igual en Netlify o Vercel con los mismos parámetros.
 
+## Movimiento
+
+Todo el movimiento es mejora progresiva: sin JavaScript, con `prefers-reduced-motion` o si el script falla, la página se ve completa y quieta.
+
+- `src/scripts/motion.ts` (GSAP + ScrollTrigger + SplitText, y Lenis solo en escritorio) se carga una vez desde `layouts/Base.astro`. Las páginas no escriben JS: piden movimiento con clases y atributos (`.reveal`, `data-reveal`, `data-stagger`, `.section-head` / `data-head`, `data-split`, `data-scrub-text`, `data-count`, `data-parallax`, `data-magnetic`, `data-spotlight`, `data-pin-grow`, `data-pin-x`). Cada uno está documentado con un ejemplo en el propio archivo.
+- `src/pages/_motion-demo.astro` es un banco de pruebas con todos los atributos (no se publica).
+- La apertura "se enciende la sala" (solo portada, primera página de la sesión) y las transiciones entre páginas (View Transitions nativas) son CSS: ver las secciones 11 y 12 de `src/styles/global.css`.
+- Las cifras con `data-count` llevan el número final en el HTML: tiene que salir de `src/data/`, nunca inventarse.
+
 ## Analítica
 
 Los botones de conversión llevan `data-track` (`whatsapp_click`, `form_submit`, `ticket_click`, `ics_download`). Al instalar Plausible o GA4 en `src/layouts/Base.astro`, los eventos se envían automáticamente.

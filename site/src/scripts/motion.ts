@@ -325,7 +325,7 @@ function setup(ctx: gsap.Context) {
       on(el, 'pointermove', (e: PointerEvent) => {
         const r = el.getBoundingClientRect();
         xTo(clamp((e.clientX - (r.left + r.width / 2)) * k));
-        yTo(clamp((e.clientY - (r.top + r.height / 2)) * k));
+        yTo(clamp((e.clientY - (r.top + r.height / 2)) * k) - 2); // -2: el "lift" del hover, que GSAP anula al tomar el transform
       }, { passive: true });
       on(el, 'pointerleave', () => { xTo(0); yTo(0); }, { passive: true });
       cleanups.push(() => gsap.set(el, { clearProps: 'transform' }));
