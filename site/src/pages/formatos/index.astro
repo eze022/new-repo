@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FormatoCard from '../../components/FormatoCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { FORMATOS } from '../../data/formatos';
+---
+<Base
+  title="Formatos del Show Tributo a Luis Miguel | Cena Show, Corporativos, Privados, Casinos"
+  description="Cinco formatos del tributo a Luis Miguel de Luis Rubén Daniele: cena show, eventos corporativos, eventos privados, casinos y teatros, y show con mariachi. Duraciones y producción adaptadas a cada evento."
+>
+  <PageHero eyebrow="Formatos" titulo="Un show para cada tipo de evento." texto="Cinco formatos probados en salones, casinos y empresas de Argentina. Elegí el tuyo y pedí una cotización en un minuto." />
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        {FORMATOS.map((f, i) => <FormatoCard formato={f} index={i} />)}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

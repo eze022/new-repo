@@ -1,0 +1,82 @@
+---
+import Icons from './Icons.astro';
+import { SITE, DISCLAIMER } from '../data/site';
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const year = new Date().getFullYear();
+const es = lang === 'es';
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Luis Rubén <em>Daniele</em></p>
+        <p class="muted small">{es ? 'Doble Tributo a Luis Miguel · Buenos Aires, Argentina' : 'Luis Miguel Tribute Artist · Buenos Aires, Argentina'}</p>
+        <div class="socials">
+          <a href={SITE.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icons name="instagram" /></a>
+          <a href={SITE.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icons name="facebook" /></a>
+          <a href={SITE.youtube} target="_blank" rel="noopener" aria-label="YouTube"><Icons name="youtube" /></a>
+        </div>
+      </div>
+      {es ? (
+        <nav aria-label="Secciones">
+          <h4>Sitio</h4>
+          <ul>
+            <li><a href="/el-show">El show</a></li>
+            <li><a href="/formatos">Formatos</a></li>
+            <li><a href="/agenda">Agenda</a></li>
+            <li><a href="/videos">Videos</a></li>
+            <li><a href="/prensa-y-opiniones">Prensa y opiniones</a></li>
+            <li><a href="/biografia">Biografía</a></li>
+          </ul>
+        </nav>
+      ) : (
+        <nav aria-label="Sections">
+          <h4>Site</h4>
+          <ul>
+            <li><a href="/en#show">The show</a></li>
+            <li><a href="/en#formats">Formats</a></li>
+            <li><a href="/en#videos">Videos</a></li>
+            <li><a href="/en/contact">Contact</a></li>
+            <li><a href="/" lang="es">Sitio en español</a></li>
+          </ul>
+        </nav>
+      )}
+      <nav aria-label={es ? 'Contratación' : 'Booking'}>
+        <h4>{es ? 'Contratación' : 'Booking'}</h4>
+        <ul>
+          <li><a href={es ? '/contacto' : '/en/contact'}>{es ? 'Contacto y cotización' : 'Contact & quote'}</a></li>
+          <li><a href={es ? '/para-productores' : '/para-productores'}>{es ? 'Para productores (EPK)' : 'For promoters (EPK)'}</a></li>
+          <li><a href={es ? '/preguntas-frecuentes' : '/preguntas-frecuentes'}>{es ? 'Preguntas frecuentes' : 'FAQ (Spanish)'}</a></li>
+          <li><a href={`https://wa.me/${SITE.whatsappNumber}`} target="_blank" rel="noopener">WhatsApp {SITE.phoneDisplay}</a></li>
+        </ul>
+      </nav>
+    </div>
+    <hr class="rule" />
+    <p class="disclaimer small">{es ? DISCLAIMER.es : DISCLAIMER.en}</p>
+    <div class="footer-bottom small muted">
+      <span>© {year} Luis Rubén Daniele. {es ? 'Todos los derechos reservados.' : 'All rights reserved.'}</span>
+      <span><a href="/aviso-legal">{es ? 'Aviso legal' : 'Legal notice'}</a> · <a href="/privacidad">{es ? 'Privacidad' : 'Privacy'}</a></span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: #07070a; border-top: 1px solid var(--line-soft); padding: clamp(3rem, 6vw, 5rem) 0 2rem; }
+  .footer-grid { display: grid; gap: 2.5rem; grid-template-columns: 1.4fr 1fr 1fr; margin-bottom: 2.5rem; }
+  .footer-brand { font-family: var(--serif); font-size: 1.8rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .footer-brand em { color: var(--gold-2); font-weight: 500; }
+  .socials { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
+  .socials a { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line-soft); border-radius: 50%; color: var(--ivory-2); }
+  .socials a:hover { border-color: var(--gold); color: var(--gold); }
+  .socials svg { width: 18px; height: 18px; }
+  h4 { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  ul a { color: var(--ivory-2); font-size: 0.95rem; }
+  ul a:hover { color: var(--ivory); }
+  .disclaimer { color: var(--ivory-3); max-width: 90ch; margin: 1.75rem 0 1.25rem; line-height: 1.6; }
+  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+  .footer-bottom a { color: var(--ivory-3); }
+  .footer-bottom a:hover { color: var(--gold); }
+  @media (max-width: 780px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
+</style>

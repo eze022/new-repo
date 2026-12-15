@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import Icons from '../../components/Icons.astro';
+import { SITE, waLink, WA_DEFAULT_EN } from '../../data/site';
+---
+<Base lang="en" title="Contact & Booking · Luis Miguel Tribute | Luis Rubén Daniele" description="Check availability and request a quote for the Luis Miguel tribute show for your event in Argentina or abroad. We reply within 24 hours." alternate={{ es: '/contacto', en: '/en/contact' }}>
+  <PageHero eyebrow="Contact" titulo="Tell us about your event." texto="One minute, no sign-up. You get a proposal on WhatsApp within 24 hours." />
+  <section class="section"><div class="container two">
+    <div class="reveal"><ContactForm lang="en" /></div>
+    <aside class="reveal"><div class="card">
+      <p class="eyebrow">Direct</p>
+      <ul class="direct">
+        <li><Icons name="whatsapp" /><div><strong>WhatsApp</strong><br /><a href={waLink(WA_DEFAULT_EN, 'contact-en')} target="_blank" rel="noopener" data-track="whatsapp_click">{SITE.phoneDisplay}</a></div></li>
+        <li><Icons name="instagram" /><div><strong>Instagram</strong><br /><a href={SITE.instagram} target="_blank" rel="noopener">{SITE.instagramHandle}</a></div></li>
+      </ul>
+      <hr class="rule" style="margin:1.5rem 0" />
+      <p class="muted small" style="margin:0">Based in Buenos Aires, Argentina (UTC−3). Spanish and English spoken. International bookings welcome; travel costs quoted separately.</p>
+    </div></aside>
+  </div></section>
+</Base>
+<style>
+  .two { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1.3fr 1fr; align-items: start; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  .direct { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+  .direct li { display: flex; gap: 0.9rem; align-items: flex-start; }
+  .direct svg { width: 22px; height: 22px; color: var(--gold); flex: none; margin-top: 0.2rem; }
+</style>

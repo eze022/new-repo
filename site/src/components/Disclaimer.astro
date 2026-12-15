@@ -1,0 +1,10 @@
+---
+import { DISCLAIMER } from '../data/site';
+interface Props { lang?: 'es' | 'en'; compact?: boolean }
+const { lang = 'es', compact = false } = Astro.props;
+---
+<p class:list={['disclaimer-inline', { compact }]}>{lang === 'en' ? DISCLAIMER.en : DISCLAIMER.es}</p>
+<style>
+  .disclaimer-inline { font-size: 0.82rem; color: var(--ivory-3); line-height: 1.55; max-width: 78ch; border-left: 2px solid var(--line); padding-left: 0.9rem; margin: 0; }
+  .compact { font-size: 0.76rem; }
+</style>

@@ -1,0 +1,63 @@
+---
+import Icons from './Icons.astro';
+import { SITE } from '../data/site';
+interface Props { lang?: 'es' | 'en'; tipoInicial?: string }
+const { lang = 'es', tipoInicial = '' } = Astro.props;
+const es = lang === 'es';
+const tipos = es
+  ? ['Cena show', 'Evento corporativo', 'Casamiento', 'Fiesta de 15', 'Cumpleaños / aniversario', 'Casino / teatro', 'Gala solidaria', 'Show con mariachi', 'Internacional', 'Otro']
+  : ['Dinner show', 'Corporate event', 'Wedding', 'Quinceañera', 'Birthday / anniversary', 'Casino / theatre', 'Charity gala', 'Show with mariachi', 'International', 'Other'];
+const t = es
+  ? { nombre: 'Nombre', wa: 'WhatsApp', tipo: 'Tipo de evento', fecha: 'Fecha del evento', ciudad: 'Ciudad / lugar', invitados: 'Cantidad de invitados', mensaje: 'Contanos sobre tu evento', enviar: 'Pedir cotización por WhatsApp', nota: 'Al enviar se abre WhatsApp con tu consulta ya escrita. Sin registro, sin spam.', elegir: 'Elegí una opción', ph: 'Horario, momento del show, si querés entrada sorpresa, etc.' }
+  : { nombre: 'Name', wa: 'WhatsApp / phone', tipo: 'Event type', fecha: 'Event date', ciudad: 'City / venue', invitados: 'Number of guests', mensaje: 'Tell us about your event', enviar: 'Request a quote on WhatsApp', nota: 'Sending opens WhatsApp with your request pre-filled. No sign-up, no spam.', elegir: 'Choose an option', ph: 'Timing, surprise entrance, special songs, etc.' };
+---
+<form class="form contact-form" method="post" action={SITE.formEndpoint || undefined} data-wa={SITE.whatsappNumber} data-lang={lang} novalidate>
+  <div class="form-row">
+    <div class="field"><label for="f-nombre">{t.nombre}</label><input id="f-nombre" name="nombre" required autocomplete="name" /></div>
+    <div class="field"><label for="f-wa">{t.wa}</label><input id="f-wa" name="whatsapp" type="tel" required autocomplete="tel" placeholder="+54 9 11 ..." /></div>
+  </div>
+  <div class="form-row">
+    <div class="field">
+      <label for="f-tipo">{t.tipo}</label>
+      <select id="f-tipo" name="tipo" required>
+        <option value="" disabled selected={!tipoInicial}>{t.elegir}</option>
+        {tipos.map((x) => <option value={x} selected={x === tipoInicial}>{x}</option>)}
+      </select>
+    </div>
+    <div class="field"><label for="f-fecha">{t.fecha}</label><input id="f-fecha" name="fecha" type="date" /></div>
+  </div>
+  <div class="form-row">
+    <div class="field"><label for="f-ciudad">{t.ciudad}</label><input id="f-ciudad" name="ciudad" autocomplete="address-level2" /></div>
+    <div class="field"><label for="f-invitados">{t.invitados}</label><input id="f-invitados" name="invitados" type="number" min="1" inputmode="numeric" /></div>
+  </div>
+  <div class="field"><label for="f-mensaje">{t.mensaje}</label><textarea id="f-mensaje" name="mensaje" placeholder={t.ph}></textarea></div>
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+  <div class="btn-row">
+    <button class="btn btn--wa" type="submit" data-track="form_submit"><Icons name="whatsapp" />{t.enviar}</button>
+  </div>
+  <p class="small muted" style="margin:0">{t.nota}</p>
+  <p class="form-error small" role="alert" hidden></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const err = form.querySelector<HTMLElement>('.form-error')!;
+    err.hidden = true;
+    if (!form.reportValidity()) return;
+    const fd = new FormData(form);
+    if (fd.get('_gotcha')) return;
+    const es = form.dataset.lang !== 'en';
+    const g = (k: string) => String(fd.get(k) || '').trim();
+    const lines = es
+      ? [`Hola Luis Rubén, soy ${g('nombre')} y quiero cotizar el show.`, `• Tipo de evento: ${g('tipo')}`, g('fecha') && `• Fecha: ${g('fecha')}`, g('ciudad') && `• Lugar: ${g('ciudad')}`, g('invitados') && `• Invitados: ${g('invitados')}`, g('mensaje') && `• Detalles: ${g('mensaje')}`, `• Mi WhatsApp: ${g('whatsapp')}`]
+      : [`Hi Luis Rubén, my name is ${g('nombre')} and I'd like a quote for your show.`, `• Event type: ${g('tipo')}`, g('fecha') && `• Date: ${g('fecha')}`, g('ciudad') && `• Venue: ${g('ciudad')}`, g('invitados') && `• Guests: ${g('invitados')}`, g('mensaje') && `• Details: ${g('mensaje')}`, `• My contact: ${g('whatsapp')}`];
+    const text = lines.filter(Boolean).join('\n');
+    const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}&utm_source=form`;
+    if (form.action && form.action !== window.location.href && !form.action.endsWith('#')) {
+      fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }).catch(() => {});
+    }
+    window.open(url, '_blank', 'noopener');
+  });
+</script>

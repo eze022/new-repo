@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { DISCLAIMER, SITE } from '../data/site';
+---
+<Base title="Aviso Legal · Luis Rubén Daniele" description="Aviso legal del sitio de Luis Rubén Daniele, artista tributo independiente a Luis Miguel." noindex>
+  <PageHero eyebrow="Legal" titulo="Aviso legal." />
+  <section class="section"><div class="container prose">
+    <h2>Naturaleza del espectáculo</h2>
+    <p>{DISCLAIMER.es}</p>
+    <p>Las referencias a "Luis Miguel" en este sitio tienen carácter exclusivamente descriptivo e informativo, para identificar al artista cuyo repertorio se interpreta en el espectáculo. "Luis Miguel" es una marca y un nombre artístico de su titular. Este sitio no utiliza fotografías, logotipos, arte de tapa ni grabaciones del artista original.</p>
+    <h2>Titularidad del sitio</h2>
+    <p>Este sitio es operado por Luis Rubén Daniele, artista independiente con domicilio en Buenos Aires, Argentina. Contacto: WhatsApp {SITE.phoneDisplay}.</p>
+    <h2>Contenidos de terceros</h2>
+    <p>Los videos embebidos pertenecen a sus respectivos autores y se muestran mediante el reproductor oficial de YouTube, sujeto a los términos de esa plataforma. Los enlaces a Instagram y Facebook dirigen a publicaciones públicas del artista. Las menciones a salas, empresas y medios se realizan a título informativo sobre presentaciones realizadas.</p>
+    <h2>Propiedad intelectual</h2>
+    <p>Los textos, el diseño y el material propio de este sitio son propiedad de Luis Rubén Daniele. Se prohíbe su reproducción sin autorización. Los derechos de ejecución pública de las obras musicales interpretadas en vivo se gestionan ante SADAIC por el organizador o la sala de cada evento, conforme a la normativa argentina.</p>
+  </div></section>
+</Base>

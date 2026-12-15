@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { PRENSA, TESTIMONIOS, CLIENTES } from '../data/contenido';
+---
+<Base
+  title="Prensa y Opiniones · Luis Rubén Daniele, Doble Tributo a Luis Miguel"
+  description="Notas de prensa, apariciones en televisión y opiniones del público sobre el tributo a Luis Miguel de Luis Rubén Daniele: Revista Para Ti, Telefe, Pará Todo TV."
+>
+  <PageHero eyebrow="Prensa y opiniones" titulo="Lo que dicen los medios, las salas y el público." />
+  <section class="section">
+    <div class="container two">
+      <div class="reveal">
+        <VideoEmbed id="ZRGOf8AvYNk" title='Luis Rubén en "Versus" (Telefe)' eager />
+        <p class="small muted" style="margin-top:0.75rem">Telefe · "Versus" · más de 180.000 reproducciones en YouTube</p>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">En los medios</p>
+        <ul class="press">
+          {PRENSA.map((p) => (
+            <li>
+              <span class="small muted">{p.medio} · {p.fecha}</span>
+              <a href={p.url} target="_blank" rel="noopener"><h3>{p.titulo}</h3></a>
+              <p class="muted" style="margin:0">{p.cita}{p.autor && ` — ${p.autor}`}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head reveal"><p class="eyebrow">Opiniones</p><h2>Del público y de los clientes.</h2></div>
+      <div class="grid grid-3">
+        {TESTIMONIOS.map((t) => (
+          <blockquote class="card tq reveal">
+            <p>“{t.cita}”</p>
+            <footer><strong>{t.autor}</strong><br /><span class="small muted">{t.contexto} · <a href={t.url} target="_blank" rel="noopener">ver</a></span></footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal"><p class="eyebrow">Salas y clientes</p><h2>Dónde se presentó.</h2></div>
+      <ul class="logos reveal">{CLIENTES.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .two { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1fr 1fr; align-items: start; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  .press { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; }
+  .press li { border-bottom: 1px solid var(--line-soft); padding-bottom: 1.5rem; }
+  .press h3 { font-size: 1.35rem; margin: 0.25rem 0 0.4rem; color: var(--ivory); }
+  .press a:hover h3 { color: var(--gold-2); }
+  .tq { margin: 0; }
+  .tq p { font-family: var(--serif); font-size: 1.45rem; line-height: 1.3; }
+  .logos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
+  .logos li { background: var(--bg); padding: 1.75rem 1.25rem; text-align: center; font-family: var(--serif); font-size: 1.2rem; color: var(--ivory-2); }
+</style>

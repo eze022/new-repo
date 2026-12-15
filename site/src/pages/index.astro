@@ -1,0 +1,236 @@
+---
+import Base from '../layouts/Base.astro';
+import Icons from '../components/Icons.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+import FormatoCard from '../components/FormatoCard.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, waLink, WA_DEFAULT_ES } from '../data/site';
+import { FORMATOS } from '../data/formatos';
+import { VIDEOS } from '../data/videos';
+import { AGENDA } from '../data/agenda';
+import { TESTIMONIOS, CLIENTES, FAQ } from '../data/contenido';
+
+const destacado = VIDEOS.find((v) => v.destacado)!;
+const clips = VIDEOS.filter((v) => !v.destacado).slice(0, 3);
+const proximas = AGENDA.filter((f) => f.estado !== 'pasado' && new Date(f.fecha) >= new Date('2026-12-15')).slice(0, 3);
+const fmt = (iso: string) => new Date(iso + 'T12:00:00-03:00').toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const faqHome = FAQ.slice(0, 4);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: `${SITE.name} · ${SITE.tagline}`,
+  url: SITE.url,
+  inLanguage: 'es-AR',
+};
+---
+<Base
+  title="Doble Tributo a Luis Miguel | Luis Rubén Daniele · Cena Show, Eventos y Casinos | Buenos Aires"
+  description="Luis Rubén Daniele, doble tributo a Luis Miguel con más de 25 años de trayectoria. Cena shows con localidades agotadas, eventos corporativos y privados en Buenos Aires y toda Argentina. Consultá disponibilidad por WhatsApp."
+  jsonLd={jsonLd}
+  alternate={{ es: '/', en: '/en' }}
+>
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="glow glow-1"></span><span class="glow glow-2"></span><span class="grain"></span>
+    </div>
+    <div class="container hero-inner">
+      <p class="eyebrow">Luis Rubén Daniele · Buenos Aires</p>
+      <h1>El tributo a Luis Miguel que <em>suena y se ve</em> como el original.</h1>
+      <p class="lead">Doble y tributo a Luis Miguel con más de 25 años en escenarios de Argentina. Cena shows con localidades agotadas, eventos corporativos y fiestas privadas.</p>
+      <div class="btn-row">
+        <a class="btn btn--wa" href={waLink(WA_DEFAULT_ES, 'hero')} target="_blank" rel="noopener" data-track="whatsapp_click"><Icons name="whatsapp" />Consultar disponibilidad</a>
+        <a class="btn btn--ghost" href="#show"><Icons name="play" />Ver el show</a>
+      </div>
+      <ul class="proof" aria-label="Credenciales">
+        <li><strong>+25</strong><span>años de trayectoria</span></li>
+        <li><strong>Sala llena</strong><span>en Trilenium Casino</span></li>
+        <li><strong>Visto en</strong><span>Telefe y Revista Para Ti</span></li>
+      </ul>
+      <Disclaimer compact />
+    </div>
+  </section>
+
+  <section class="section--tight marquee-wrap" aria-label="Salas y clientes">
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>{CLIENTES.map((c) => <span>{c}</span>)}</span>
+        <span aria-hidden="true">{CLIENTES.map((c) => <span>{c}</span>)}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="show">
+    <div class="container">
+      <div class="show-grid">
+        <div class="reveal">
+          <p class="eyebrow">El show</p>
+          <h2>Una noche con los clásicos del Sol de México, cantados en vivo.</h2>
+          <p class="lead">De "La Incondicional" a "No sé tú": un recorrido por las épocas de Luis Miguel, con la voz, el gesto y la elegancia que hicieron de Luis Rubén el tributo más convocante de Buenos Aires.</p>
+          <ul class="list-check">
+            <li>Repertorio por épocas: pop de los 80 y 90, Romances y boleros, México.</li>
+            <li>Formatos de 30 a 90 minutos, con entrada sorpresa opcional.</li>
+            <li>Interacción con el público y fotos al cierre.</li>
+          </ul>
+          <div class="btn-row" style="margin-top:1.75rem">
+            <a class="btn btn--ghost" href="/el-show">Conocer el show <Icons name="arrow" /></a>
+          </div>
+        </div>
+        <div class="reveal">
+          <VideoEmbed id={destacado.id} title={destacado.titulo} eager />
+          <p class="small muted" style="margin-top:0.75rem">{destacado.titulo} · {destacado.fuente}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="formatos">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Formatos</p>
+        <h2>Un show para cada tipo de evento.</h2>
+        <p>Cinco formatos probados, con duración y producción adaptadas a la ocasión. Elegí el tuyo y pedí una cotización.</p>
+      </div>
+      <div class="grid grid-3">
+        {FORMATOS.map((f, i) => <FormatoCard formato={f} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="videos">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Videos</p>
+        <h2>Así se vive el show.</h2>
+      </div>
+      <div class="grid grid-3">
+        {clips.map((v) => (
+          <div class="reveal">
+            <VideoEmbed id={v.id} title={v.titulo} />
+            <h4 style="margin-top:1rem">{v.titulo}</h4>
+            <p class="small muted">{v.nota}</p>
+          </div>
+        ))}
+      </div>
+      <div class="btn-row" style="margin-top:2rem">
+        <a class="btn btn--ghost" href="/videos">Ver todos los videos <Icons name="arrow" /></a>
+        <a class="btn btn--ghost" href={SITE.instagram} target="_blank" rel="noopener"><Icons name="instagram" />Seguir en Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="opiniones">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Opiniones</p>
+        <h2>Lo que dicen el público, las salas y los clientes.</h2>
+      </div>
+      <div class="grid grid-3">
+        {TESTIMONIOS.map((t, i) => (
+          <blockquote class="card testimonial reveal" style={`transition-delay:${i * 60}ms`}>
+            <p class="quote">“{t.cita}”</p>
+            <footer>
+              <strong>{t.autor}</strong>
+              <span class="small muted">{t.contexto} · <a href={t.url} target="_blank" rel="noopener">ver</a></span>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {proximas.length > 0 && (
+    <section class="section" id="agenda">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Agenda</p>
+          <h2>Próximas fechas.</h2>
+        </div>
+        <ol class="agenda-list">
+          {proximas.map((f) => (
+            <li class="agenda-item reveal">
+              <time datetime={f.fecha}>{fmt(f.fecha)}</time>
+              <div>
+                <h3>{f.titulo}</h3>
+                <p class="muted">{f.lugar} · {f.ciudad} · <span class="tag tag--wine">{f.formato}</span></p>
+              </div>
+              <a class="btn btn--ghost btn--sm" href={f.url} target="_blank" rel="noopener" data-track="ticket_click">{f.urlTexto} <Icons name="arrow" /></a>
+            </li>
+          ))}
+        </ol>
+        <p style="margin-top:1.5rem"><a href="/agenda">Ver toda la agenda y fechas recientes →</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--alt" id="historia">
+    <div class="container bio-grid">
+      <div class="reveal">
+        <p class="eyebrow">La historia</p>
+        <h2>Empezó con una confusión en un aeropuerto. Siguió por más de 25 años.</h2>
+      </div>
+      <div class="reveal prose">
+        <p>En 1994, con 17 años, un grupo de periodistas lo confundió con Luis Miguel en un aeropuerto de Brasil. Volvió a Mendoza decidido a estudiar al artista que todos veían en él. Desde entonces, Luis Rubén Daniele convirtió ese parecido en un oficio: miles de shows, televisión, casinos y una regla que repite en cada entrevista: hacerlo con respeto y admiración por el original.</p>
+        <a class="btn btn--ghost" href="/biografia">Conocé la historia completa <Icons name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container faq-grid">
+      <div class="reveal">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2>Lo que todos preguntan antes de contratar.</h2>
+        <p><a href="/preguntas-frecuentes">Ver todas las preguntas →</a></p>
+      </div>
+      <div class="reveal">
+        {faqHome.map((f) => (
+          <details class="faq">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding: clamp(5rem, 12vw, 9.5rem) 0 clamp(3.5rem, 7vw, 6rem); min-height: 82vh; display: flex; align-items: center; }
+  .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+  .glow { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55; }
+  .glow-1 { width: 60vw; height: 60vw; max-width: 900px; max-height: 900px; right: -15vw; top: -25vw; background: radial-gradient(circle, rgba(201, 169, 97, 0.45), transparent 65%); animation: drift 18s ease-in-out infinite alternate; }
+  .glow-2 { width: 50vw; height: 50vw; max-width: 760px; max-height: 760px; left: -20vw; bottom: -30vw; background: radial-gradient(circle, rgba(107, 31, 42, 0.6), transparent 65%); animation: drift 22s ease-in-out infinite alternate-reverse; }
+  .grain { position: absolute; inset: 0; opacity: 0.07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: soft-light; }
+  @keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-6%, 8%, 0) scale(1.08); } }
+  @media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
+  .hero-inner { position: relative; max-width: 900px; }
+  .hero h1 { margin-bottom: 1.25rem; }
+  .hero h1 em { font-style: italic; font-weight: 500; color: var(--gold-2); }
+  .hero .lead { margin-bottom: 2rem; }
+  .proof { list-style: none; padding: 0; margin: 2.75rem 0 2rem; display: flex; flex-wrap: wrap; gap: 2.5rem; }
+  .proof li { display: flex; flex-direction: column; line-height: 1.2; padding-left: 1rem; border-left: 1px solid var(--line); }
+  .proof strong { font-family: var(--serif); font-size: 1.7rem; font-weight: 600; color: var(--ivory); }
+  .proof span { font-size: 0.85rem; color: var(--ivory-3); margin-top: 0.2rem; }
+  .marquee-wrap { border-block: 1px solid var(--line-soft); background: var(--bg-2); padding-block: 1.25rem; }
+  .show-grid, .bio-grid, .faq-grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1fr 1fr; align-items: center; }
+  .faq-grid { align-items: start; }
+  @media (max-width: 900px) { .show-grid, .bio-grid, .faq-grid { grid-template-columns: 1fr; } }
+  .testimonial { margin: 0; display: flex; flex-direction: column; }
+  .testimonial .quote { font-family: var(--serif); font-size: 1.5rem; line-height: 1.3; color: var(--ivory); flex: 1; }
+  .testimonial footer { display: flex; flex-direction: column; gap: 0.15rem; }
+  .agenda-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
+  .agenda-item { display: grid; grid-template-columns: 180px 1fr auto; gap: 1.5rem; align-items: center; padding: 1.5rem; background: var(--bg); }
+  .agenda-item time { font-family: var(--serif); font-size: 1.35rem; color: var(--gold-2); text-transform: capitalize; }
+  .agenda-item h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
+  .agenda-item p { margin: 0; }
+  @media (max-width: 760px) { .agenda-item { grid-template-columns: 1fr; gap: 0.75rem; } }
+  .faq { border-bottom: 1px solid var(--line-soft); padding: 0.25rem 0; }
+  .faq summary { cursor: pointer; list-style: none; padding: 1rem 2rem 1rem 0; font-family: var(--serif); font-size: 1.3rem; font-weight: 600; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 1.6rem; font-weight: 300; transition: transform 0.3s var(--ease); }
+  .faq[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  .faq p { color: var(--ivory-2); margin: 0 0 1.25rem; }
+</style>

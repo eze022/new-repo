@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icons from '../components/Icons.astro';
+import { SITE, waLink } from '../data/site';
+import { REPERTORIO, PRENSA } from '../data/contenido';
+import { VIDEOS } from '../data/videos';
+const wa = waLink('Hola Luis Rubén, soy productor/programador y quiero recibir el material de prensa y coordinar una fecha. Sala: ___ · Ciudad: ___ · Fecha tentativa: ___', 'productores');
+---
+<Base
+  title="Para Productores y Salas · EPK del Tributo a Luis Miguel | Luis Rubén Daniele"
+  description="Material para programadores, casinos y productoras: bio, repertorio, videos, prensa y requerimientos técnicos del tributo a Luis Miguel de Luis Rubén Daniele."
+>
+  <PageHero eyebrow="Para productores" titulo="Un espectáculo con público propio, listo para programar." texto="Todo lo que necesita un programador para evaluar y anunciar una fecha. El kit descargable con fotos en alta y rider se envía a pedido.">
+    <div class="btn-row" style="margin-top:1.5rem">
+      <a class="btn btn--wa" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click"><Icons name="whatsapp" />Pedir el kit de prensa</a>
+      <a class="btn btn--ghost" href="#bio">Ver el material</a>
+    </div>
+  </PageHero>
+
+  <section class="section" id="bio">
+    <div class="container two">
+      <div class="prose reveal">
+        <p class="eyebrow">Biografía corta</p>
+        <p>Luis Rubén Daniele es el doble y tributo a Luis Miguel con mayor trayectoria de la Argentina: más de 25 años de shows en casinos, teatros, salones y televisión. Nacido en Mendoza, convirtió un parecido descubierto en 1994 en un espectáculo que recorre las épocas del Sol de México con voz en vivo, puesta elegante y un cierre que levanta al público. Agotó localidades en Trilenium Casino, fue convocado por Telefe y Revista Para Ti le dedicó una nota por sus 28 años de carrera.</p>
+        <p class="small muted">Texto para gacetillas: 95 palabras. Versión en inglés y variantes de 30 y 200 palabras a pedido.</p>
+        <p class="eyebrow" style="margin-top:2rem">Datos clave</p>
+        <ul class="list-check">
+          <li>Formato: solista con voz en vivo; acompañamiento con pistas de alta calidad o músicos según la sala.</li>
+          <li>Duración: 60 a 90 minutos en sala; adaptable a cena show con pausas.</li>
+          <li>Público: adultos 35 a 65, mayoría femenina, alto índice de reserva anticipada.</li>
+          <li>Zona: Buenos Aires y GBA; viaja a todo el país.</li>
+        </ul>
+      </div>
+      <aside class="reveal">
+        <div class="card">
+          <p class="eyebrow">Kit de prensa</p>
+          <ul class="kit">
+            <li><Icons name="download" /> Fotos en alta resolución <span class="tag tag--muted">a pedido</span></li>
+            <li><Icons name="download" /> Logo y gráfica base <span class="tag tag--muted">a pedido</span></li>
+            <li><Icons name="download" /> Rider técnico <span class="tag tag--muted">a pedido</span></li>
+            <li><Icons name="download" /> Bio ES/EN en texto plano</li>
+            <li><Icons name="play" /> Videos en vivo (abajo)</li>
+          </ul>
+          <a class="btn btn--wa" style="width:100%;margin-top:1rem" href={wa} target="_blank" rel="noopener"><Icons name="whatsapp" />Solicitar por WhatsApp</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head reveal"><p class="eyebrow">Videos en vivo</p><h2>Para evaluar el show.</h2></div>
+      <ul class="vlist">
+        {VIDEOS.slice(0, 6).map((v) => (
+          <li class="reveal"><a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener"><img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" width="160" height="90" loading="lazy" /><span><strong>{v.titulo}</strong><br /><span class="small muted">{v.fuente}</span></span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two">
+      <div class="reveal">
+        <p class="eyebrow">Repertorio</p>
+        {REPERTORIO.map((r) => (<p><strong>{r.epoca}:</strong> <span class="muted">{r.temas.join(' · ')}</span></p>))}
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Prensa</p>
+        <ul class="list-check">{PRENSA.map((p) => <li><a href={p.url} target="_blank" rel="noopener">{p.medio} · {p.titulo}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container prose reveal">
+      <p class="eyebrow">Requerimientos técnicos (resumen)</p>
+      <ul>
+        <li>Sonido: PA acorde a la sala, 1 micrófono inalámbrico de mano, 1 monitor de piso o in-ear, entrada de línea para pistas.</li>
+        <li>Luces: escenario iluminado con luz cálida; seguidor opcional.</li>
+        <li>Camarín con espejo y acceso al escenario; prueba de sonido 60 minutos antes de la apertura de puertas.</li>
+        <li>Derechos de ejecución pública (SADAIC): a cargo del organizador o la sala, como con cualquier espectáculo musical.</li>
+      </ul>
+      <p class="small muted">El rider completo se envía con la propuesta.</p>
+    </div>
+  </section>
+
+  <CtaBand titulo="Programemos una fecha." texto="Escribinos con sala, ciudad y fecha tentativa. Respondemos en menos de 24 horas con material y condiciones." />
+</Base>
+<style>
+  .two { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1.3fr 1fr; align-items: start; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  .kit { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+  .kit li { display: flex; align-items: center; gap: 0.7rem; color: var(--ivory-2); flex-wrap: wrap; }
+  .kit svg { width: 18px; height: 18px; color: var(--gold); flex: none; }
+  .vlist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
+  .vlist a { display: flex; gap: 1rem; align-items: center; color: var(--ivory); padding: 0.75rem; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--card); }
+  .vlist a:hover { border-color: var(--line); color: var(--ivory); }
+  .vlist img { width: 120px; height: 68px; object-fit: cover; border-radius: 6px; flex: none; }
+</style>

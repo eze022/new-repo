@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import Icons from '../../components/Icons.astro';
+import { FORMATOS } from '../../data/formatos';
+import { waLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return FORMATOS.map((f) => ({ params: { slug: f.slug }, props: { f } }));
+}
+const { f } = Astro.props;
+const otros = FORMATOS.filter((x) => x.slug !== f.slug);
+const tipoMap: Record<string, string> = { 'cena-show': 'Cena show', 'eventos-corporativos': 'Evento corporativo', 'eventos-privados': 'Casamiento', 'casinos-y-teatros': 'Casino / teatro', 'show-con-mariachi': 'Show con mariachi' };
+const wa = waLink(`Hola Luis Rubén, quiero cotizar el formato "${f.nombre}". Fecha: ___ · Ciudad: ___ · Invitados aprox.: ___`, 'formato');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `${f.nombre} · Tributo a Luis Miguel`,
+  description: f.seoDescription,
+  provider: { '@id': 'https://luisrubendaniele.com/#artist' },
+  areaServed: 'Argentina',
+  serviceType: 'Espectáculo tributo en vivo',
+};
+---
+<Base title={f.seoTitle} description={f.seoDescription} jsonLd={jsonLd}>
+  <PageHero eyebrow={`Formato · ${f.nombre}`} titulo={f.corto}>
+    <div class="btn-row" style="margin-top:1.5rem">
+      <a class="btn btn--wa" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click"><Icons name="whatsapp" />Consultar este formato</a>
+      <a class="btn btn--ghost" href="#cotizar">Pedir cotización</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container two">
+      <div class="prose reveal">
+        <h2>Cómo es</h2>
+        <p>{f.descripcion}</p>
+        <h3>Ideal para</h3>
+        <ul class="list-check">{f.ideal.map((x) => <li>{x}</li>)}</ul>
+        <h3 style="margin-top:2rem">Incluye</h3>
+        <ul class="list-check">{f.incluye.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <aside class="reveal">
+        <div class="card">
+          <p class="eyebrow">Ficha</p>
+          <dl class="ficha">
+            <dt>Duración</dt><dd>{f.duracion}</dd>
+            <dt>Voz</dt><dd>En vivo</dd>
+            <dt>Zona</dt><dd>Buenos Aires y toda Argentina</dd>
+            <dt>Respuesta</dt><dd>Menos de 24 horas</dd>
+          </dl>
+          <hr class="rule" style="margin:1.25rem 0" />
+          <p class="eyebrow">Lo hicimos en</p>
+          <ul class="evid">
+            {f.evidencia.map((e) => <li><a href={e.url} target="_blank" rel="noopener">{e.texto} ↗</a></li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="cotizar">
+    <div class="container two">
+      <div class="reveal">
+        <p class="eyebrow">Cotización</p>
+        <h2>Contanos sobre tu evento.</h2>
+        <p class="lead">Un minuto, sin registro. Recibís la propuesta por WhatsApp en menos de 24 horas.</p>
+      </div>
+      <div class="reveal"><ContactForm tipoInicial={tipoMap[f.slug]} /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Otros formatos</p>
+      <div class="grid grid-2">
+        {otros.map((o) => (
+          <a class="card card--link" href={`/formatos/${o.slug}`}>
+            <h3>{o.nombre}</h3>
+            <p class="muted" style="margin:0">{o.corto}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .two { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1.2fr 1fr; align-items: start; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  .ficha { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.25rem; margin: 0; }
+  .ficha dt { color: var(--ivory-3); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; padding-top: 0.15rem; }
+  .ficha dd { margin: 0; color: var(--ivory); }
+  .evid { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .evid a { color: var(--ivory-2); font-size: 0.95rem; }
+  .evid a:hover { color: var(--gold); }
+</style>

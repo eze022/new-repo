@@ -1,0 +1,36 @@
+---
+// Embed "lite" de YouTube: carga el iframe solo al hacer clic (rendimiento + privacidad, dominio nocookie).
+interface Props { id: string; title: string; eager?: boolean }
+const { id, title, eager = false } = Astro.props;
+const thumb = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+---
+<div class="video-frame lite-yt" data-id={id} data-title={title}>
+  <button type="button" class="lite-yt-btn" aria-label={`Reproducir: ${title}`}>
+    <img src={thumb} alt="" width="480" height="360" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <span class="lite-yt-play" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
+    </span>
+  </button>
+</div>
+<style>
+  .lite-yt-btn { all: unset; position: absolute; inset: 0; cursor: pointer; display: block; }
+  .lite-yt-btn img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) brightness(0.8); transition: transform 0.6s var(--ease), filter 0.4s; }
+  .lite-yt-btn:hover img { transform: scale(1.03); filter: saturate(1) brightness(0.9); }
+  .lite-yt-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+  .lite-yt-play { position: absolute; left: 50%; top: 50%; width: 78px; height: 78px; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(11, 11, 15, 0.72); border: 1px solid var(--gold); display: grid; place-items: center; color: var(--gold-2); backdrop-filter: blur(6px); transition: transform 0.4s var(--ease), background 0.3s; }
+  .lite-yt-play svg { width: 30px; height: 30px; margin-left: 4px; }
+  .lite-yt-btn:hover .lite-yt-play { transform: translate(-50%, -50%) scale(1.06); background: var(--gold); color: #15120a; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.lite-yt').forEach((el) => {
+    el.querySelector('button')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1&rel=0&modestbranding=1`;
+      iframe.title = el.dataset.title || 'Video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      el.replaceChildren(iframe);
+    });
+  });
+</script>

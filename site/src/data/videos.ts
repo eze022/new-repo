@@ -1,0 +1,30 @@
+export interface Video {
+  id: string;
+  titulo: string;
+  nota: string;
+  fuente: string;
+  destacado?: boolean;
+}
+
+// IDs verificados vía oEmbed de YouTube el 15/12/2026.
+export const VIDEOS: Video[] = [
+  { id: 'M1qSkwZNcvs', titulo: 'Tributo a Luis Miguel en Trilenium Casino', nota: 'Show completo en vivo en Tigre.', fuente: 'TL Producciones', destacado: true },
+  { id: 'ZRGOf8AvYNk', titulo: 'Luis Rubén en "Versus" (Telefe)', nota: 'Segmento televisivo con más de 180.000 reproducciones.', fuente: 'Telefe' },
+  { id: 'gFSRsleQZos', titulo: '"Como Imaginar" en vivo', nota: 'Una de las interpretaciones más vistas en YouTube.', fuente: 'YouTube' },
+  { id: 'uFEc1xfTDVY', titulo: 'En La Taba con La Banda del Rojo', nota: 'Show con banda en vivo.', fuente: 'Fans Club Simplemente LM Córdoba' },
+  { id: 'k1U7Q-wozCg', titulo: 'Tributo a Luis Miguel por Luis Rubén', nota: 'Registro de una productora de eventos.', fuente: 'Florencia Copoletti Productora' },
+  { id: 'exrNzkIvEc8', titulo: 'Golden Jack Slots, Quilmes (2019)', nota: 'Show completo en sala.', fuente: 'Golden Jack Slots' },
+  { id: '9NGrBA81yII', titulo: 'Entrevista en Pará Todo TV (Mendoza, 2023)', nota: 'El "Luis Miguel mendocino" de visita en su provincia.', fuente: 'Pará Todo TV' },
+  { id: 'l6rwdbWg01Y', titulo: 'Archivo: San Telmo, 2009', nota: 'Más de quince años atrás, el mismo personaje.', fuente: 'Archivo' },
+];
+
+// Publicaciones propias de Instagram destacadas (enlazan a la publicación; sin embed para evitar cookies de Meta y cajas blancas).
+export interface IgPost { url: string; titulo: string; detalle: string; tipo: 'Reel' | 'Foto' }
+export const INSTAGRAM_POSTS: IgPost[] = [
+  { url: 'https://www.instagram.com/p/DVcARBmkWWa/', titulo: 'Show en vivo en Mendoza', detalle: 'Marzo 2026 · 7.100 reproducciones', tipo: 'Reel' },
+  { url: 'https://www.instagram.com/p/DOy2lsUEWlY/', titulo: '"Sin dudas el mejor tributo"', detalle: 'Septiembre 2025 · 4.500 reproducciones', tipo: 'Reel' },
+  { url: 'https://www.instagram.com/p/DdiYO88Ri-4/', titulo: 'Concierto completo, 3 minutos', detalle: 'Septiembre 2026 · "Un señor en el escenario"', tipo: 'Reel' },
+  { url: 'https://www.instagram.com/p/De5Rk4zxLM4/', titulo: 'Clip de show, 59 segundos', detalle: 'Octubre 2026 · 3.200 reproducciones', tipo: 'Reel' },
+  { url: 'https://www.instagram.com/p/DdRVjZkRkay/', titulo: 'En vivo, 3 minutos y medio', detalle: 'Septiembre 2026', tipo: 'Reel' },
+  { url: 'https://www.instagram.com/p/Df-_V-FAZAx/', titulo: 'Centro Naval', detalle: 'Noviembre 2026 · 758 me gusta', tipo: 'Foto' },
+];

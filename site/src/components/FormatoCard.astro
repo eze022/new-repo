@@ -1,0 +1,24 @@
+---
+import Icons from './Icons.astro';
+import type { Formato } from '../data/formatos';
+interface Props { formato: Formato; index: number }
+const { formato: f, index } = Astro.props;
+---
+<a class="card card--link formato-card reveal" href={`/formatos/${f.slug}`} style={`transition-delay:${index * 70}ms`}>
+  <span class="num">0{index + 1}</span>
+  <h3>{f.nombre}</h3>
+  <p class="muted">{f.corto}</p>
+  <div class="meta">
+    <span class="tag tag--muted">{f.duracion.replace(' (orientativo)', '')}</span>
+    <span class="more">Ver formato <Icons name="arrow" /></span>
+  </div>
+</a>
+<style>
+  .formato-card { display: flex; flex-direction: column; min-height: 100%; }
+  .num { font-family: var(--serif); font-size: 0.95rem; color: var(--gold); letter-spacing: 0.1em; }
+  .formato-card p { flex: 1; }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+  .more { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--gold-2); font-size: 0.9rem; font-weight: 600; }
+  .more svg { width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
+  .formato-card:hover .more svg { transform: translateX(4px); }
+</style>
