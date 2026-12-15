@@ -2,16 +2,15 @@
 import Base from '../layouts/Base.astro';
 import Icons from '../components/Icons.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
+import Hero from '../components/Hero.astro';
 import FormatoCard from '../components/FormatoCard.astro';
-import Disclaimer from '../components/Disclaimer.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { SITE, waLink, WA_DEFAULT_ES } from '../data/site';
+import { SITE, HERO } from '../data/site';
 import { FORMATOS } from '../data/formatos';
 import { VIDEOS } from '../data/videos';
 import { proximas, fechaCorta } from '../data/agenda';
 import { TESTIMONIOS, CLIENTES, FAQ, REPERTORIO } from '../data/contenido';
 
-const destacado = VIDEOS.find((v) => v.destacado)!;
 const clips = VIDEOS.filter((v) => !v.destacado).slice(0, 3);
 const agenda = proximas().slice(0, 3);
 const faqHome = FAQ.slice(0, 4);
@@ -22,33 +21,10 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: `${
   description="Luis Rubén Daniele, doble tributo a Luis Miguel con más de 25 años de trayectoria. Cena shows, eventos corporativos y privados en Buenos Aires y toda Argentina."
   jsonLd={jsonLd}
   alternate={{ es: '/', en: '/en' }}
+  overHero
+  preloadImage={HERO.poster}
 >
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <span class="glow glow-1"></span><span class="glow glow-2"></span><span class="grain"></span>
-    </div>
-    <div class="container hero-inner">
-      <div class="hero-text">
-        <p class="eyebrow">Luis Rubén Daniele · Buenos Aires</p>
-        <h1>El tributo a Luis Miguel que <em>suena y se ve</em> como el original.</h1>
-        <p class="lead">Doble y tributo a Luis Miguel con más de 25 años en escenarios de Argentina. Cena shows con localidades agotadas, eventos corporativos y fiestas privadas.</p>
-        <div class="btn-row">
-          <a class="btn btn--wa" href={waLink(WA_DEFAULT_ES, 'hero')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="hero"><Icons name="whatsapp" />Consultar disponibilidad</a>
-          <a class="btn btn--ghost" href="#show"><Icons name="play" />Ver el show</a>
-        </div>
-        <ul class="proof" aria-label="Credenciales">
-          <li><strong>+25</strong><span>años de trayectoria</span></li>
-          <li><strong>Sala llena</strong><span>en Trilenium Casino</span></li>
-          <li><strong>Visto en</strong><span>Telefe y Revista Para Ti</span></li>
-        </ul>
-        <Disclaimer compact />
-      </div>
-      <div class="hero-media">
-        <VideoEmbed id={destacado.id} title={destacado.titulo} eager />
-        <p class="video-caption">{destacado.titulo} · {destacado.fuente}</p>
-      </div>
-    </div>
-  </section>
+  <Hero />
 
   <section class="section--tight marquee-wrap" aria-label="Salas y clientes">
     <div class="marquee">
@@ -202,25 +178,6 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: `${
 </Base>
 
 <style>
-  .hero { position: relative; overflow: hidden; padding: clamp(4rem, 9vw, 7.5rem) 0 clamp(3rem, 6vw, 5rem); min-height: 80vh; display: flex; align-items: center; }
-  .hero-bg { position: absolute; inset: 0; pointer-events: none; }
-  .glow { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.65; }
-  .glow-1 { width: 60vw; height: 60vw; max-width: 900px; max-height: 900px; right: -15vw; top: -25vw; background: radial-gradient(circle, rgba(201, 169, 97, 0.5), transparent 65%); animation: drift 18s ease-in-out infinite alternate; }
-  .glow-2 { width: 50vw; height: 50vw; max-width: 760px; max-height: 760px; left: -20vw; bottom: -30vw; background: radial-gradient(circle, rgba(107, 31, 42, 0.65), transparent 65%); animation: drift 22s ease-in-out infinite alternate-reverse; }
-  .grain { position: absolute; inset: 0; opacity: 0.07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: soft-light; }
-  @keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-6%, 8%, 0) scale(1.08); } }
-  @media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
-  .hero-inner { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-  .hero h1 { margin-bottom: 1.25rem; max-width: 15ch; }
-  .hero h1 em { font-style: italic; font-weight: 500; color: var(--gold-2); }
-  .hero .lead { margin-bottom: 2rem; max-width: 52ch; }
-  .hero-media { position: relative; }
-  .hero-media .video-frame { box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--line); }
-  .proof { list-style: none; padding: 0; margin: 2.5rem 0 1.75rem; display: flex; flex-wrap: wrap; gap: 2.25rem; }
-  .proof li { display: flex; flex-direction: column; line-height: 1.2; padding-left: 1rem; border-left: 1px solid var(--line); }
-  .proof strong { font-family: var(--serif); font-size: 1.7rem; font-weight: 600; color: var(--ivory); }
-  .proof span { font-size: 0.9rem; color: var(--ivory-3); margin-top: 0.2rem; }
-  @media (max-width: 960px) { .hero-inner { grid-template-columns: 1fr; } .hero { min-height: 0; } .hero h1 { max-width: none; } }
   .marquee-wrap { border-block: 1px solid var(--line-soft); background: var(--bg-2); padding-block: 1.25rem; }
   .show-grid, .bio-grid, .faq-grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1fr 1fr; align-items: center; }
   .faq-grid { align-items: start; }

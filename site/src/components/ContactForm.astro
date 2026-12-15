@@ -33,7 +33,7 @@ const t = es
   <div class="field"><label for="f-mensaje">{t.mensaje}</label><textarea id="f-mensaje" name="mensaje" placeholder={t.ph}></textarea></div>
   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
   <div class="btn-row">
-    <button class="btn btn--wa" type="submit" data-track="form_submit"><Icons name="whatsapp" />{t.enviar}</button>
+    <button class="btn btn--lg" type="submit" data-track="form_submit" data-place="contact-form"><Icons name="whatsapp" />{t.enviar}</button>
   </div>
   <p class="small muted" style="margin:0">{t.nota}</p>
   <p class="form-error small" role="alert" hidden></p>
@@ -41,6 +41,19 @@ const t = es
 
 <script>
   const form = document.querySelector<HTMLFormElement>('.contact-form');
+  const fmtDate = (iso: string, es: boolean) => {
+    const d = new Date(`${iso}T12:00:00`);
+    return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(es ? 'es-AR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+  };
+  // Si se llega desde la mini-consulta sin JS (o con un link), completar los campos con los parámetros de la URL.
+  if (form) {
+    const q = new URLSearchParams(location.search);
+    for (const k of ['tipo', 'fecha', 'ciudad']) {
+      const el = form.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | null;
+      const v = q.get(k);
+      if (el && v) el.value = v;
+    }
+  }
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
     const err = form.querySelector<HTMLElement>('.form-error')!;
@@ -51,8 +64,8 @@ const t = es
     const es = form.dataset.lang !== 'en';
     const g = (k: string) => String(fd.get(k) || '').trim();
     const lines = es
-      ? [`Hola Luis Rubén, soy ${g('nombre')} y quiero cotizar el show.`, `• Tipo de evento: ${g('tipo')}`, g('fecha') && `• Fecha: ${g('fecha')}`, g('ciudad') && `• Lugar: ${g('ciudad')}`, g('invitados') && `• Invitados: ${g('invitados')}`, g('mensaje') && `• Detalles: ${g('mensaje')}`, `• Mi WhatsApp: ${g('whatsapp')}`]
-      : [`Hi Luis Rubén, my name is ${g('nombre')} and I'd like a quote for your show.`, `• Event type: ${g('tipo')}`, g('fecha') && `• Date: ${g('fecha')}`, g('ciudad') && `• Venue: ${g('ciudad')}`, g('invitados') && `• Guests: ${g('invitados')}`, g('mensaje') && `• Details: ${g('mensaje')}`, `• My contact: ${g('whatsapp')}`];
+      ? [`Hola Luis Rubén, soy ${g('nombre')} y quiero cotizar el show.`, `• Tipo de evento: ${g('tipo')}`, g('fecha') && `• Fecha: ${fmtDate(g('fecha'), true)}`, g('ciudad') && `• Lugar: ${g('ciudad')}`, g('invitados') && `• Invitados: ${g('invitados')}`, g('mensaje') && `• Detalles: ${g('mensaje')}`, `• Mi WhatsApp: ${g('whatsapp')}`]
+      : [`Hi Luis Rubén, my name is ${g('nombre')} and I'd like a quote for your show.`, `• Event type: ${g('tipo')}`, g('fecha') && `• Date: ${fmtDate(g('fecha'), false)}`, g('ciudad') && `• Venue: ${g('ciudad')}`, g('invitados') && `• Guests: ${g('invitados')}`, g('mensaje') && `• Details: ${g('mensaje')}`, `• My contact: ${g('whatsapp')}`];
     const text = lines.filter(Boolean).join('\n');
     const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}&utm_source=form`;
     if (form.action && form.action !== window.location.href && !form.action.endsWith('#')) {

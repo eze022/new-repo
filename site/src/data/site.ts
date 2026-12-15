@@ -21,6 +21,24 @@ export const SITE = {
   // TODO: SLA de respuesta a acordar con el artista (PLAN.md §12.18). Hasta entonces, redacción no comprometida.
   responseSla: 'Respondemos a la brevedad por WhatsApp',
   responseSlaEn: 'We reply as soon as possible on WhatsApp',
+  phoneTel: '+5491140649087',
+};
+
+// Hero de la home. Hoy usa un fotograma del video público del show (fachada del embed de YouTube).
+// Cuando el artista entregue un loop propio (6 a 10 s, sin audio, menos de 1,5 MB), cargar las rutas en
+// `videoWebm` / `videoMp4` (archivos en /public) y el hero pasa a video automáticamente.
+export const HERO = {
+  youtubeId: 'M1qSkwZNcvs',
+  poster: 'https://i.ytimg.com/vi/M1qSkwZNcvs/maxresdefault.jpg',
+  posterSmall: 'https://i.ytimg.com/vi/M1qSkwZNcvs/sddefault.jpg',
+  credit: 'Show en Trilenium Casino · TL Producciones',
+  videoWebm: '',
+  videoMp4: '',
+};
+
+export const CTA_NOTE = {
+  es: ['Respuesta directa por WhatsApp', 'Cotización sin compromiso'],
+  en: ['Direct reply on WhatsApp', 'No-obligation quote'],
 };
 
 export const DISCLAIMER = {

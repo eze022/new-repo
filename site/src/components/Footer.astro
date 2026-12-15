@@ -79,5 +79,5 @@ const es = lang === 'es';
   .footer-bottom a { display: inline-block; padding-block: 0.55rem; color: var(--ivory-3); }
   .footer-bottom a:hover { color: var(--gold); }
   @media (max-width: 780px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
-  @media (max-width: 640px) { .site-footer { padding-bottom: 5.5rem; } }
+  @media (max-width: 767px) { .site-footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); } }
 </style>

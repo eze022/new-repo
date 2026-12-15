@@ -2,12 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import Icons from '../../components/Icons.astro';
 import VideoEmbed from '../../components/VideoEmbed.astro';
-import Disclaimer from '../../components/Disclaimer.astro';
+import Hero from '../../components/Hero.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { SITE, waLink, WA_DEFAULT_EN } from '../../data/site';
+import { SITE, HERO } from '../../data/site';
 import { VIDEOS } from '../../data/videos';
 import { CLIENTES, REPERTORIO } from '../../data/contenido';
-const destacado = VIDEOS.find((v) => v.destacado)!;
 const clips = VIDEOS.filter((v) => !v.destacado).slice(0, 3);
 const formats = [
   { name: 'Dinner Show', text: 'The full experience: dinner, live show and dancing. Sold-out nights at Trilenium Casino.', dur: '60–75 min' },
@@ -22,31 +21,10 @@ const formats = [
   title="Luis Miguel Tribute Show in Argentina | Luis Rubén Daniele"
   description="Luis Rubén Daniele, Luis Miguel tribute artist with more than 25 years on Argentine stages. Sold-out dinner shows, corporate and private events in Buenos Aires and beyond."
   alternate={{ es: '/', en: '/en' }}
+  overHero
+  preloadImage={HERO.poster}
 >
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true"><span class="glow glow-1"></span><span class="glow glow-2"></span></div>
-    <div class="container hero-inner">
-      <div class="hero-text">
-      <p class="eyebrow">Luis Rubén Daniele · Buenos Aires, Argentina</p>
-      <h1>The Luis Miguel tribute that <em>sounds and looks</em> like the original.</h1>
-      <p class="lead">A Luis Miguel tribute artist with more than 25 years on Argentine stages. Sold-out dinner shows, corporate galas and private celebrations. International bookings considered.</p>
-      <div class="btn-row">
-        <a class="btn btn--wa" href={waLink(WA_DEFAULT_EN, 'hero-en')} target="_blank" rel="noopener" data-track="whatsapp_click"><Icons name="whatsapp" />Check availability</a>
-        <a class="btn btn--ghost" href="#show"><Icons name="play" />Watch the show</a>
-      </div>
-      <ul class="proof" aria-label="Credentials">
-        <li><strong>25+</strong><span>years on stage</span></li>
-        <li><strong>Sold out</strong><span>Trilenium Casino, 2026</span></li>
-        <li><strong>As seen on</strong><span>Telefe TV & Para Ti magazine</span></li>
-      </ul>
-      <Disclaimer lang="en" compact />
-      </div>
-      <div class="hero-media">
-        <VideoEmbed id={destacado.id} title="Live at Trilenium Casino, Tigre" eager lang="en" />
-        <p class="video-caption">Live at Trilenium Casino, Tigre · TL Producciones</p>
-      </div>
-    </div>
-  </section>
+  <Hero lang="en" />
 
   <section class="section--tight marquee-wrap" aria-label="Venues and clients">
     <div class="marquee"><div class="marquee-track"><span>{CLIENTES.map((c) => <span>{c}</span>)}</span><span aria-hidden="true">{CLIENTES.map((c) => <span>{c}</span>)}</span></div></div>
@@ -109,24 +87,6 @@ const formats = [
   <CtaBand lang="en" />
 </Base>
 <style>
-  .hero { position: relative; overflow: hidden; padding: clamp(4rem, 9vw, 7.5rem) 0 clamp(3rem, 6vw, 5rem); min-height: 80vh; display: flex; align-items: center; }
-  .hero-bg { position: absolute; inset: 0; pointer-events: none; }
-  .glow { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55; }
-  .glow-1 { width: 60vw; height: 60vw; max-width: 900px; max-height: 900px; right: -15vw; top: -25vw; background: radial-gradient(circle, rgba(201, 169, 97, 0.45), transparent 65%); }
-  .glow-2 { width: 50vw; height: 50vw; max-width: 760px; max-height: 760px; left: -20vw; bottom: -30vw; background: radial-gradient(circle, rgba(107, 31, 42, 0.6), transparent 65%); }
-  .hero-inner { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-  .hero h1 { max-width: 15ch; }
-  .hero-media .video-frame { box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--line); }
-  @media (max-width: 960px) { .hero-inner { grid-template-columns: 1fr; } .hero { min-height: 0; } .hero h1 { max-width: none; } }
-  .rep-row { padding: 1rem 0; border-top: 1px solid var(--line-soft); }
-  .rep-row h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
-  .rep-row p { margin: 0; font-size: 0.95rem; }
-  .hero h1 em { font-style: italic; font-weight: 500; color: var(--gold-2); }
-  .hero .lead { margin-bottom: 2rem; max-width: 52ch; }
-  .proof { list-style: none; padding: 0; margin: 2.5rem 0 1.75rem; display: flex; flex-wrap: wrap; gap: 2.5rem; }
-  .proof li { display: flex; flex-direction: column; line-height: 1.2; padding-left: 1rem; border-left: 1px solid var(--line); }
-  .proof strong { font-family: var(--serif); font-size: 1.7rem; font-weight: 600; }
-  .proof span { font-size: 0.9rem; color: var(--ivory-3); margin-top: 0.2rem; }
   .marquee-wrap { border-block: 1px solid var(--line-soft); background: var(--bg-2); padding-block: 1.25rem; }
   .show-grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1fr 1fr; align-items: center; }
   @media (max-width: 900px) { .show-grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,40 @@
+---
+// Barra fija inferior en pantallas chicas: WhatsApp | Llamar. Reemplaza al botón flotante.
+// Se muestra cuando el CTA del hero no está en pantalla (si la página no tiene hero, está siempre). Sin JS queda visible.
+import Icons from './Icons.astro';
+import { SITE, waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../data/site';
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const es = lang !== 'en';
+---
+<aside class="mbar" data-mbar aria-label={es ? 'Contacto rápido' : 'Quick contact'}>
+  <a class="mbar-cell mbar-wa" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'mobile-bar')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="mobile-bar">
+    <Icons name="whatsapp" /><span>{es ? 'Consultar fecha' : 'Check your date'}</span>
+  </a>
+  <a class="mbar-cell mbar-call" href={`tel:${SITE.phoneTel}`} data-track="call_click" data-place="mobile-bar">
+    <Icons name="phone" /><span>{es ? 'Llamar' : 'Call'}</span>
+  </a>
+</aside>
+<style>
+  .mbar { display: none; }
+  @media (max-width: 767px) {
+    .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; display: grid; grid-template-columns: 1.7fr 1fr; padding-bottom: env(safe-area-inset-bottom, 0px); background: rgba(11, 11, 15, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); transition: transform 0.45s var(--ease), visibility 0.45s; }
+    :global(.js) .mbar:not(.is-on) { transform: translateY(105%); visibility: hidden; }
+    :global(html.menu-open) .mbar { display: none; }
+    .mbar-cell { display: flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 58px; font-weight: 600; font-size: 0.98rem; text-decoration: none; }
+    .mbar-wa { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: #15120a; }
+    .mbar-wa :global(.icon) { width: 20px; height: 20px; }
+    .mbar-call { color: var(--ivory); border-left: 1px solid var(--line); }
+    .mbar-call :global(.icon) { width: 18px; height: 18px; color: var(--gold-2); }
+  }
+  @media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
+</style>
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-mbar]');
+  const anchor = document.querySelector<HTMLElement>('[data-cta-anchor]');
+  if (bar) {
+    if (!anchor || !('IntersectionObserver' in window)) bar.classList.add('is-on');
+    // Visible siempre que el CTA del hero no esté en pantalla (antes o después), para que nunca falte un CTA.
+    else new IntersectionObserver(([e]) => bar.classList.toggle('is-on', !e.isIntersecting), { threshold: 0.6 }).observe(anchor);
+  }
+</script>

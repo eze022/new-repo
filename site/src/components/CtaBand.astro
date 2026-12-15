@@ -1,6 +1,6 @@
 ---
 import Icons from './Icons.astro';
-import { SITE, waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../data/site';
+import { SITE, CTA_NOTE, waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../data/site';
 interface Props { lang?: 'es' | 'en'; titulo?: string; texto?: string }
 const { lang = 'es' } = Astro.props;
 const es = lang === 'es';
@@ -14,9 +14,12 @@ const texto = Astro.props.texto ?? (es ? `${SITE.responseSla}. Contanos tipo de 
       <h2>{titulo}</h2>
       <p class="lead">{texto}</p>
     </div>
-    <div class="btn-row">
-      <a class="btn btn--wa" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'cta')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="cta"><Icons name="whatsapp" />{es ? 'Consultar por WhatsApp' : 'Chat on WhatsApp'}</a>
-      <a class="btn btn--ghost" href={es ? '/contacto' : '/en/contact'}>{es ? 'Pedir cotización en 1 minuto' : 'Request a quote'}</a>
+    <div class="cta-actions">
+      <div class="btn-row">
+        <a class="btn btn--lg" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'cta')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="cta"><Icons name="whatsapp" />{es ? 'Consultar fecha' : 'Check your date'}</a>
+        <a class="btn btn--ghost" href={es ? '/contacto' : '/en/contact'}>{es ? 'Pedir cotización en 1 minuto' : 'Request a quote'}</a>
+      </div>
+      <p class="cta-note">{(es ? CTA_NOTE.es : CTA_NOTE.en).map((n) => <span>{n}</span>)}</p>
     </div>
   </div>
 </section>
@@ -25,5 +28,6 @@ const texto = Astro.props.texto ?? (es ? `${SITE.responseSla}. Contanos tipo de 
   .cta-inner { display: grid; gap: 2.5rem; grid-template-columns: 1.1fr auto; align-items: center; }
   .cta-inner h2 { max-width: 20ch; }
   .cta-inner .btn-row { flex-direction: column; align-items: stretch; min-width: 300px; }
-  @media (max-width: 900px) { .cta-inner { grid-template-columns: 1fr; } .cta-inner .btn-row { min-width: 0; } }
+  .cta-actions .cta-note { justify-content: center; }
+  @media (max-width: 900px) { .cta-inner { grid-template-columns: 1fr; } .cta-inner .btn-row { min-width: 0; } .cta-actions .cta-note { justify-content: flex-start; } }
 </style>

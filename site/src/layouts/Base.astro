@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import WhatsAppFab from '../components/WhatsAppFab.astro';
+import MobileBar from '../components/MobileBar.astro';
 import { SITE } from '../data/site';
 import cormorantUrl from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
 import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
@@ -15,8 +15,10 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   alternate?: { es?: string; en?: string };
   hideFab?: boolean;
+  overHero?: boolean;
+  preloadImage?: string;
 }
-const { title, description, lang = 'es', image = '/og.jpg', jsonLd, alternate, hideFab = false } = Astro.props;
+const { title, description, lang = 'es', image = '/og.jpg', jsonLd, alternate, hideFab = false, overHero = false, preloadImage } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
 const canonical = new URL(path, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
@@ -62,6 +64,7 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
     <link rel="preload" as="font" type="font/woff2" crossorigin href={cormorantUrl} />
     <link rel="preload" as="font" type="font/woff2" crossorigin href={interUrl} />
     <link rel="preconnect" href="https://i.ytimg.com" />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={`${SITE.name} · ${SITE.tagline}`} />
     <meta property="og:title" content={title} />
@@ -81,19 +84,24 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   </head>
-  <body>
+  <body class:list={{ 'has-hero': overHero }}>
     <Header lang={lang} alternate={alternate} />
     <main id="main">
       <slot />
     </main>
     <Footer lang={lang} />
-    {!hideFab && <WhatsAppFab lang={lang} />}
+    {!hideFab && <MobileBar lang={lang} />}
     <script>
       // Animaciones de aparición al hacer scroll (respetan prefers-reduced-motion vía CSS; sin JS todo es visible).
       const io = new IntersectionObserver((entries) => {
         for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      // Header transparente sobre el hero: pasa a sólido al empezar a scrollear.
+      const header = document.querySelector('.site-header');
+      const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
       // Eventos de conversión (listos para Plausible / GA4 cuando se instale analítica).
       document.addEventListener('click', (ev) => {
         const t = (ev.target as HTMLElement).closest<HTMLElement>('[data-track]');

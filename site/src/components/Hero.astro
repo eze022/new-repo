@@ -1,0 +1,216 @@
+---
+// Hero "Noche de Gala": fondo de cine (fotograma tratado o loop propio), titular cinético por líneas enmascaradas,
+// un único CTA dorado, mini-consulta y luz de escenario. Todo el movimiento es CSS y respeta prefers-reduced-motion;
+// sin JS el contenido se ve completo.
+import Icons from './Icons.astro';
+import Disclaimer from './Disclaimer.astro';
+import QuickQuote from './QuickQuote.astro';
+import VideoLightbox from './VideoLightbox.astro';
+import { HERO, CTA_NOTE, waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../data/site';
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const es = lang !== 'en';
+const hasVideo = Boolean(HERO.videoWebm || HERO.videoMp4);
+const t = es
+  ? {
+      eyebrow: 'Luis Rubén Daniele · Buenos Aires',
+      l1: 'El tributo a Luis Miguel', l2a: 'que ', l2em: 'suena y se ve', l3: 'como el original.',
+      lead: 'Doble y tributo a Luis Miguel con más de 25 años en escenarios de Argentina. Cena shows con localidades agotadas, eventos corporativos y fiestas privadas.',
+      cta: 'Consultar fecha', play: 'Ver el show', playTitle: 'Tributo a Luis Miguel en Trilenium Casino',
+      proof: [['+25', 'años de trayectoria'], ['Sala llena', 'en Trilenium Casino'], ['Visto en', 'Telefe y Revista Para Ti']],
+      proofLabel: 'Credenciales', credit: `Imagen: ${HERO.credit}`, pause: 'Pausar video de fondo', resume: 'Reanudar video de fondo',
+    }
+  : {
+      eyebrow: 'Luis Rubén Daniele · Buenos Aires, Argentina',
+      l1: 'The Luis Miguel tribute', l2a: 'that ', l2em: 'sounds and looks', l3: 'like the original.',
+      lead: 'A Luis Miguel tribute artist with more than 25 years on Argentine stages. Sold-out dinner shows, corporate galas and private celebrations. International bookings considered.',
+      cta: 'Check your date', play: 'Watch the show', playTitle: 'Live at Trilenium Casino, Tigre',
+      proof: [['25+', 'years on stage'], ['Sold out', 'Trilenium Casino, 2026'], ['As seen on', 'Telefe TV & Para Ti magazine']],
+      proofLabel: 'Credentials', credit: 'Image: live at Trilenium Casino · TL Producciones', pause: 'Pause background video', resume: 'Resume background video',
+    };
+const note = es ? CTA_NOTE.es : CTA_NOTE.en;
+---
+<section class="hero" data-hero>
+  <div class="hero-bg" aria-hidden="true">
+    {hasVideo ? (
+      <video class="hero-media" muted loop playsinline preload="none" poster={HERO.poster} data-hero-video>
+        {HERO.videoWebm && <source src={HERO.videoWebm} type="video/webm" />}
+        {HERO.videoMp4 && <source src={HERO.videoMp4} type="video/mp4" />}
+      </video>
+    ) : (
+      <img class="hero-media" src={HERO.poster} srcset={`${HERO.posterSmall} 640w, ${HERO.poster} 1280w`} sizes="100vw" alt="" width="1280" height="720" fetchpriority="high" decoding="async" />
+    )}
+    <span class="veil"></span>
+    <span class="beam beam-1"></span>
+    <span class="beam beam-2"></span>
+    <span class="spot"></span>
+    <span class="grain"></span>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-head">
+      <p class="eyebrow hero-in" style="--d:0">{t.eyebrow}</p>
+      <h1 class="kinetic">
+        <span class="line"><span style="--i:0">{t.l1}</span></span>{' '}
+        <span class="line"><span style="--i:1">{t.l2a}<em>{t.l2em}</em></span></span>{' '}
+        <span class="line"><span style="--i:2">{t.l3}</span></span>
+      </h1>
+    </div>
+    <div class="hero-copy">
+      <p class="lead hero-in" style="--d:5">{t.lead}</p>
+      <div class="hero-cta hero-in" style="--d:6" data-cta-anchor>
+        <a class="btn btn--lg" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'hero')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="hero"><Icons name="whatsapp" />{t.cta}</a>
+        <button type="button" class="play" data-lightbox={HERO.youtubeId} data-lightbox-title={t.playTitle} data-track="video_open" data-place="hero">
+          <span class="play-ring" aria-hidden="true"><Icons name="play" /></span>
+          <span>{t.play}</span>
+        </button>
+      </div>
+      <p class="cta-note hero-in" style="--d:7">{note.map((n) => <span>{n}</span>)}</p>
+      <ul class="proof hero-in" style="--d:9" aria-label={t.proofLabel}>
+        {t.proof.map(([a, b]) => <li><strong>{a}</strong><span>{b}</span></li>)}
+      </ul>
+    </div>
+    <div class="hero-side hero-in" style="--d:8">
+      <QuickQuote lang={lang} />
+    </div>
+  </div>
+
+  <div class="container hero-foot hero-in" style="--d:10">
+    <Disclaimer lang={lang} compact />
+  </div>
+
+  <p class="giant" aria-hidden="true">Luis Rubén Daniele</p>
+  <p class="credit">{t.credit}</p>
+  {hasVideo && (
+    <button type="button" class="bg-toggle" data-hero-toggle data-pause={t.pause} data-resume={t.resume} aria-label={t.pause} aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+    </button>
+  )}
+</section>
+<VideoLightbox lang={lang} />
+
+<style>
+  .hero { --hh: 77px; position: relative; isolation: isolate; overflow: hidden; margin-top: calc(var(--hh) * -1); padding: calc(var(--hh) + clamp(2rem, 6vh, 4.5rem)) 0 clamp(6rem, 11.5vw, 10rem); min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(1.75rem, 4vh, 3rem); background: #07070a; }
+
+  /* Fondo de cine */
+  .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 22% 26%; filter: saturate(0.74) sepia(0.3) contrast(1.08) brightness(0.9); transform: scale(1.03); }
+  .veil { position: absolute; inset: 0; background:
+      linear-gradient(90deg, rgba(8, 8, 11, 0.95) 0%, rgba(8, 8, 11, 0.84) 30%, rgba(8, 8, 11, 0.36) 56%, rgba(8, 8, 11, 0.16) 70%, rgba(8, 8, 11, 0.5) 100%),
+      linear-gradient(180deg, rgba(8, 8, 11, 0.8) 0%, rgba(8, 8, 11, 0) 20%, rgba(8, 8, 11, 0) 55%, rgba(11, 11, 15, 0.85) 86%, #0b0b0f 100%); }
+  .beam { position: absolute; top: -30%; width: 34vw; height: 160%; background: linear-gradient(180deg, rgba(227, 201, 138, 0.42), rgba(227, 201, 138, 0) 72%); filter: blur(38px); mix-blend-mode: screen; opacity: 0.32; transform-origin: 50% 0; }
+  .beam-1 { right: 20%; transform: rotate(16deg); }
+  .beam-2 { right: -6%; transform: rotate(-12deg); opacity: 0.2; background: linear-gradient(180deg, rgba(138, 42, 56, 0.6), rgba(138, 42, 56, 0) 70%); }
+  .spot { position: absolute; inset: 0; background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 36%), rgba(227, 201, 138, 0.2), rgba(227, 201, 138, 0) 62%); mix-blend-mode: screen; }
+  .grain { position: absolute; inset: 0; opacity: 0.09; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* Composición */
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.8fr); grid-template-areas: 'head head' 'copy side'; gap: clamp(1.5rem, 3.5vh, 2.5rem) clamp(2rem, 5vw, 5rem); align-items: end; }
+  .hero-head { grid-area: head; min-width: 0; }
+  .hero-copy { grid-area: copy; min-width: 0; }
+  .hero-side { grid-area: side; }
+  .kinetic { font-size: clamp(2.7rem, min(5.6vw, 10.4vh), 5.9rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.022em; margin: 0; max-width: none; }
+  .kinetic .line { display: block; overflow: hidden; padding: 0.06em 0.08em 0.16em; margin: -0.06em -0.08em -0.16em; }
+  .kinetic .line > span { display: block; }
+  .kinetic em { font-style: italic; font-weight: 400; color: var(--gold-2); padding-right: 0.06em; }
+  .lead { margin-bottom: 1.75rem; max-width: 50ch; color: var(--ivory-2); }
+  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+  .play { display: inline-flex; align-items: center; gap: 0.85rem; background: none; border: 0; padding: 0.25rem 0.5rem 0.25rem 0; min-height: 56px; color: var(--ivory); font: inherit; font-weight: 600; font-size: 1rem; cursor: pointer; }
+  .play-ring { position: relative; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold-2); background: rgba(11, 11, 15, 0.45); transition: background 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease); }
+  .play-ring :global(.icon) { width: 20px; height: 20px; margin-left: 3px; }
+  .play-ring::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--gold); opacity: 0; }
+  .play:hover .play-ring { background: var(--gold); color: #15120a; transform: scale(1.06); }
+  .play > span:last-child { border-bottom: 1px solid rgba(243, 237, 226, 0.35); padding-bottom: 2px; transition: border-color 0.3s; }
+  .play:hover > span:last-child { border-color: var(--gold); }
+  .cta-note { display: flex; flex-wrap: wrap; gap: 0.3rem 0; margin: 1.1rem 0 0; font-size: 0.88rem; color: var(--ivory-3); }
+  .cta-note span + span::before { content: '·'; margin: 0 0.6rem; color: var(--gold); }
+  .hero-side { min-width: 0; }
+
+  .hero-foot { display: block; }
+  .proof { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 1.1rem 2rem; }
+  .proof li { display: flex; flex-direction: column; line-height: 1.2; padding-left: 1rem; border-left: 1px solid var(--line); }
+  .proof strong { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--ivory); }
+  .proof span { font-size: 0.9rem; color: var(--ivory-3); margin-top: 0.2rem; }
+
+  .giant { position: absolute; left: 0; right: 0; bottom: -0.2em; z-index: -1; margin: 0; text-align: center; white-space: nowrap; font-family: var(--serif); font-weight: 500; font-size: 10.6vw; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(201, 169, 97, 0.26); user-select: none; pointer-events: none; }
+  @supports not (-webkit-text-stroke: 1px black) { .giant { color: rgba(201, 169, 97, 0.1); } }
+  .credit { position: absolute; right: 1.25rem; bottom: 0.9rem; margin: 0; font-size: 0.7rem; letter-spacing: 0.06em; color: rgba(243, 237, 226, 0.55); }
+  .bg-toggle { position: absolute; right: 1.25rem; bottom: 2.6rem; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(243, 237, 226, 0.3); background: rgba(11, 11, 15, 0.5); color: var(--ivory); cursor: pointer; }
+
+  /* Movimiento: solo si el usuario no pidió reducirlo */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-media { animation: hero-fade 1.8s ease-out both, kenburns 32s ease-in-out 1.8s infinite alternate; }
+    .kinetic .line > span { transform: translateY(112%); animation: line-up 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.2s + var(--i) * 0.12s) forwards; }
+    .hero-in { opacity: 0; transform: translateY(18px); animation: fade-up 0.95s var(--ease) calc(0.35s + var(--d) * 0.09s) forwards; }
+    .beam-1 { animation: sway-a 13s ease-in-out infinite alternate; }
+    .beam-2 { animation: sway-b 17s ease-in-out infinite alternate; }
+    .giant { animation: giant-in 2.2s var(--ease) 0.5s both; }
+    .play-ring::after { animation: ring 2.8s ease-out 2s infinite; }
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .kinetic em { background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold-2) 38%, #fff7df 50%, var(--gold-2) 62%, var(--gold-2) 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: sweep 2.4s ease-out 1.3s both; }
+    }
+  }
+  @keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes kenburns { from { transform: scale(1.03) translate3d(0, 0, 0); } to { transform: scale(1.1) translate3d(-1.2%, -0.8%, 0); } }
+  @keyframes line-up { to { transform: translateY(0); } }
+  @keyframes fade-up { to { opacity: 1; transform: none; } }
+  @keyframes sway-a { from { transform: rotate(16deg); } to { transform: rotate(9deg); } }
+  @keyframes sway-b { from { transform: rotate(-12deg); } to { transform: rotate(-5deg); } }
+  @keyframes giant-in { from { opacity: 0; letter-spacing: 0.08em; } to { opacity: 1; letter-spacing: -0.01em; } }
+  @keyframes ring { 0% { transform: scale(1); opacity: 0.7; } 70%, 100% { transform: scale(1.65); opacity: 0; } }
+  @keyframes sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+  @media (max-width: 1040px) {
+    /* Composición vertical: la imagen arriba, a la vista, y el texto entra sobre su fundido inferior. */
+    .hero { min-height: 0; justify-content: flex-start; padding-top: calc(var(--hh) + clamp(6.5rem, 22svh, 13rem)); padding-bottom: clamp(4rem, 14vw, 6rem); }
+    .hero-grid { grid-template-columns: 1fr; grid-template-areas: 'head' 'copy' 'side'; }
+    .hero-side { max-width: 520px; }
+    .hero-media { height: min(78svh, 680px); object-position: 58% 22%; }
+    /* Velo en unidades de pantalla: deja ver al artista arriba y oscurece desde el titular hacia abajo. */
+    .veil { background: linear-gradient(180deg, rgba(8, 8, 11, 0.7) 0, rgba(8, 8, 11, 0.08) 11svh, rgba(8, 8, 11, 0.14) 24svh, rgba(8, 8, 11, 0.8) 38svh, rgba(8, 8, 11, 0.93) 52svh, #0b0b0f min(78svh, 680px)); }
+    .beam { width: 60vw; }
+    .kinetic { font-size: clamp(2.5rem, 8.4vw, 4.6rem); }
+    .giant { font-size: 10.4vw; bottom: -0.1em; }
+  }
+  @media (max-width: 640px) {
+    .hero { gap: 1.75rem; }
+    .hero .eyebrow { font-size: 0.68rem; letter-spacing: 0.16em; gap: 0.5rem; white-space: nowrap; }
+    .hero .eyebrow::before { width: 18px; }
+    .kinetic { font-size: clamp(1.95rem, 9.5vw, 3.4rem); }
+    .lead { font-size: 1.02rem; margin-bottom: 1.4rem; }
+    .hero-cta { gap: 0.4rem 1rem; }
+    .hero-cta .btn { width: 100%; }
+    .credit { position: static; text-align: center; margin-top: -0.25rem; }
+  }
+</style>
+
+<script>
+  // Luz de escenario: el foco sigue al cursor (solo mouse, solo si no se pidió reducir movimiento).
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero && fine && !calm) {
+    const spot = hero.querySelector<HTMLElement>('.spot');
+    let raf = 0, x = 0, y = 0;
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      x = ((e.clientX - r.left) / r.width) * 100; y = ((e.clientY - r.top) / r.height) * 100;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; spot?.style.setProperty('--mx', `${x.toFixed(1)}%`); spot?.style.setProperty('--my', `${y.toFixed(1)}%`); });
+    }, { passive: true });
+  }
+  // Loop de video propio (cuando exista): solo en pantallas grandes, con buena conexión y sin movimiento reducido.
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+  if (video) {
+    const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
+    const allow = !calm && !conn?.saveData && window.matchMedia('(min-width: 768px)').matches;
+    if (allow) video.play().catch(() => {});
+    else if (toggle) toggle.hidden = true;
+    toggle?.addEventListener('click', () => {
+      const paused = video.paused;
+      if (paused) video.play().catch(() => {}); else video.pause();
+      toggle.setAttribute('aria-pressed', String(!paused));
+      toggle.setAttribute('aria-label', (paused ? toggle.dataset.pause : toggle.dataset.resume) || '');
+    });
+  }
+</script>
