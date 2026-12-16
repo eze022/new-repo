@@ -449,7 +449,7 @@ html.intro-skip .intro { display: none; }
 
 /* ---------- 13. Efectos de sala (apoyo de scripts/gala.ts) ---------- */
 /* Polvo dorado: el canvas lo crea el script dentro de un fondo decorativo con data-dust. */
-.dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.9; }
+.dust { position: absolute; left: 0; top: 0; width: 100%; height: min(100%, 100lvh); pointer-events: none; opacity: 0.9; }
 
 /* Cursor de sala: anillo dorado que acompaña al puntero. Solo existe con mouse y con movimiento permitido. */
 .cur { position: fixed; left: 0; top: 0; z-index: 300; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; }

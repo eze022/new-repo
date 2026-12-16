@@ -23,15 +23,15 @@ const jsonLd = VIDEOS.filter((v) => v.uploadDate).map((v) => ({
   description: v.nota,
   thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
   embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
-  uploadDate: v.uploadDate,
+  uploadDate: `${v.uploadDate}T00:00:00-03:00`,
 }));
 ---
-<Base
+<Base breadcrumb={[{ name: 'Videos', path: '/videos' }]}
   title="Videos · Tributo a Luis Miguel en vivo | Luis Rubén Daniele"
   description="Videos en vivo del doble tributo a Luis Miguel: Trilenium Casino, Telefe, shows con banda y los últimos reels de Instagram."
   jsonLd={jsonLd}
 >
-  <PageHero eyebrow="Videos" titulo="Así se vive el show." em="el show." texto="Registros en vivo de casinos, televisión y eventos. Todos los videos se reproducen acá mismo, sin salir del sitio." />
+  <PageHero eyebrow="Videos · Tributo a Luis Miguel" palabra="Videos" titulo="Así se vive el show." em="el show." texto="Registros en vivo de casinos, televisión y eventos. Todos los videos se reproducen acá mismo, sin salir del sitio." />
 
   <section class="vfeat" aria-labelledby="vfeat-title">
     <div class="container">
@@ -87,7 +87,7 @@ const jsonLd = VIDEOS.filter((v) => v.uploadDate).map((v) => ({
   .vfeat { --over: clamp(2rem, 5vw, 4rem); position: relative; z-index: 3; margin-top: calc(var(--over) * -1); }
   .vfeat-card :global(.vclip-name) { font-size: clamp(1.6rem, 2.8vw, 2.4rem); letter-spacing: -0.012em; }
   @media (prefers-reduced-motion: no-preference) { .vfeat-card { animation: vfeat-in 1.2s var(--ease) 0.7s backwards; } }
-  @keyframes vfeat-in { from { opacity: 0; transform: translateY(40px) scale(0.985); } }
+  @keyframes vfeat-in { from { opacity: 0.01; transform: translateY(40px) scale(0.985); } }
 
   /* Mural */
   .vwall-sec { padding-top: clamp(4rem, 8vw, 6.5rem); }

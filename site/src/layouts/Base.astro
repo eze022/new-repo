@@ -49,7 +49,7 @@ const org = {
   address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
   areaServed: [{ '@type': 'City', name: 'Buenos Aires' }, { '@type': 'Country', name: 'Argentina' }],
   contactPoint: { '@type': 'ContactPoint', contactType: 'reservas', telephone: SITE.phoneTel, url: `https://wa.me/${SITE.whatsappNumber}`, availableLanguage: ['es', 'en'] },
-  member: { '@type': 'Person', '@id': `${SITE.url}/#luis-ruben-daniele`, name: 'Luis Rubén Daniele', birthPlace: 'Mendoza, Argentina' },
+  member: { '@type': 'Person', '@id': `${SITE.url}/#luis-ruben-daniele`, name: 'Luis Rubén Daniele', birthPlace: { '@type': 'Place', name: 'Mendoza, Argentina' } },
   foundingDate: String(SITE.careerStart),
   sameAs: [SITE.instagram, SITE.facebook, SITE.youtube],
 };
@@ -66,7 +66,7 @@ const ld = [org, ...crumbs, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [json
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {/* Marca .js y decide la apertura antes del primer pintado: solo en la portada, solo si es la primera página
         de la sesión y sin movimiento reducido. El telón se retira por CSS (ver "Apertura" en global.css). */}
-    <script is:inline>(function(h){h.classList.add('js');try{var s=sessionStorage,k='lrd-intro';if(!s.getItem(k)){s.setItem(k,'1');if(h.hasAttribute('data-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro-on')}}catch(e){}addEventListener('keydown',function(){h.classList.add('intro-skip')},{once:true});addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){})}})})(document.documentElement);</script>
+    <script is:inline>(function(h){h.classList.add('js');try{var s=sessionStorage,k='lrd-intro';if(!s.getItem(k)){s.setItem(k,'1');if(h.hasAttribute('data-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro-on')}}catch(e){}['keydown','pointerdown','wheel'].forEach(function(t){addEventListener(t,function(){h.classList.add('intro-skip')},{once:true,passive:true})});addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){})}})})(document.documentElement);</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -84,7 +84,7 @@ const ld = [org, ...crumbs, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [json
     <link rel="preconnect" href="https://i.ytimg.com" />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} type={preloadImage.endsWith('.webp') ? 'image/webp' : undefined} fetchpriority="high" />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={`${SITE.name} · ${SITE.tagline}`} />
+    <meta property="og:site_name" content={es ? `${SITE.name} · ${SITE.tagline}` : `${SITE.name} · Luis Miguel tribute`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonical} />}

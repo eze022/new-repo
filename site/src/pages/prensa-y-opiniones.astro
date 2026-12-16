@@ -10,11 +10,11 @@ import Voices from '../components/home/Voices.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { PRENSA, CLIENTES } from '../data/contenido';
 ---
-<Base
-  title="Prensa y Opiniones · Doble Tributo a Luis Miguel | Luis Rubén Daniele"
+<Base breadcrumb={[{ name: 'Prensa y opiniones', path: '/prensa-y-opiniones' }]}
+  title="Prensa y Opiniones | Luis Rubén Daniele, doble de Luis Miguel"
   description="Notas de prensa, televisión y opiniones del público sobre el tributo a Luis Miguel de Luis Rubén Daniele: Revista Para Ti, Telefe, Pará Todo TV."
 >
-  <PageHero eyebrow="Prensa y opiniones" titulo="Lo que dicen los medios, las salas y el público." em="las salas y el público." palabra="Prensa">
+  <PageHero eyebrow="Prensa y opiniones · Doble de Luis Miguel" titulo="Lo que dicen los medios, las salas y el público." em="las salas y el público." palabra="Prensa">
     <Still slot="media" id="ZRGOf8AvYNk" frame="hq2" ratio="4 / 5" pos="92% 50%" tilt={-3} parallax={-8} reveal={false} eager caption="Telefe · Versus" />
   </PageHero>
 

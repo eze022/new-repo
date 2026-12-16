@@ -48,7 +48,7 @@ function dust() {
     const g = canvas.getContext('2d');
     if (!g) return;
     const density = parseFloat(host.dataset.dust || '1') || 1;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = fine.matches ? Math.min(window.devicePixelRatio || 1, 1.5) : 1;
     type Mote = { x: number; y: number; r: number; vy: number; sway: number; phase: number; a: number; tw: number };
     let motes: Mote[] = [];
     let w = 0, h = 0, raf = 0, visible = false, last = 0, ran = 0;
@@ -66,7 +66,8 @@ function dust() {
     };
     const size = () => {
       const r = host.getBoundingClientRect();
-      w = Math.max(1, r.width); h = Math.max(1, r.height);
+      // El lienzo cubre como mucho una pantalla de alto (en celular el hero es mucho más alto).
+      w = Math.max(1, r.width); h = Math.max(1, Math.min(r.height, window.innerHeight));
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       const count = Math.round(Math.min(90, (w * h) / 21000) * density * (fine.matches ? 1 : 0.55));
@@ -76,6 +77,7 @@ function dust() {
     const frame = (t: number) => {
       raf = 0;
       if (paused()) return;
+      if (!fine.matches && t - last < 30) { raf = requestAnimationFrame(frame); return; }
       if (timed && (ran += Math.min(0.25, (t - last) / 1000 || 0.016)) > 4.5) return;
       const dt = Math.min(0.05, (t - last) / 1000 || 0.016);
       last = t;

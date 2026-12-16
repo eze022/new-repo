@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import LegalNav from '../components/LegalNav.astro';
 import { DISCLAIMER, SITE } from '../data/site';
 ---
-<Base title="Aviso Legal · Luis Rubén Daniele" description="Aviso legal del sitio de Luis Rubén Daniele, artista tributo independiente a Luis Miguel.">
+<Base breadcrumb={[{ name: 'Aviso legal', path: '/aviso-legal' }]} title="Aviso Legal · Luis Rubén Daniele" description="Aviso legal del sitio de Luis Rubén Daniele, artista tributo independiente a Luis Miguel.">
   <PageHero eyebrow="Legal" titulo="Aviso legal." compact />
   <section class="section"><div class="container split split--aside">
     <LegalNav actual="aviso-legal" />

@@ -68,7 +68,7 @@ const t = es
 
           <footer class="offer-foot">
             <a class="btn btn--line" href={waLink(pick(MSG[f.slug]), `home-${f.slug}`)} target="_blank" rel="noopener" data-track="whatsapp_click" data-place={`home-${f.slug}`}><Icons name="whatsapp" />{pick(CTA[f.slug])}</a>
-            <a class="offer-more" href={`/formatos/${f.slug}`} hreflang={es ? undefined : 'es'}>{es ? `Ver ${f.nombre}` : t.more}<Icons name="arrow" /></a>
+            <a class="offer-more" href={`/formatos/${f.slug}`} hreflang={es ? undefined : 'es'}>{es ? `Ver ${f.nombre}` : `${FORMATOS_EN[f.slug]?.nombre ?? f.nombre} details (Spanish)`}<Icons name="arrow" /></a>
           </footer>
         </article>
       ))}

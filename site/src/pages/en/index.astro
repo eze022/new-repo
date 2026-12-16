@@ -14,15 +14,17 @@ import Voices from '../../components/home/Voices.astro';
 import HowItWorks from '../../components/home/HowItWorks.astro';
 import Story from '../../components/home/Story.astro';
 import KineticBand from '../../components/home/KineticBand.astro';
-import { HERO } from '../../data/site';
+import { HERO, SITE } from '../../data/site';
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: `${SITE.name} · Luis Miguel tribute`, url: `${SITE.url}/en`, inLanguage: 'en', publisher: { '@id': `${SITE.url}/#artist` } };
 ---
 <Base
   lang="en"
   image="/og-en.jpg"
   title="Luis Miguel Tribute Show in Argentina | Luis Rubén Daniele"
-  description="Luis Rubén Daniele, Luis Miguel tribute artist with more than 25 years on Argentine stages. Dinner shows, corporate and private events in Buenos Aires and beyond."
+  description="Luis Rubén Daniele, Luis Miguel tribute artist with more than 25 years on Argentine stages. Dinner shows, corporate and private events in Buenos Aires."
   alternate={{ es: '/', en: '/en' }}
   overHero
+  jsonLd={jsonLd}
   preloadImage={HERO.posterWebp}
 >
   <Hero lang="en" />

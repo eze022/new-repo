@@ -1,0 +1,7 @@
+# Cloudflare Pages. Los archivos de /_astro llevan un hash en el nombre: se pueden guardar un año.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# La dirección de prueba del proyecto no debe competir con el dominio en los buscadores.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 ---
-<Base
-  title="Contacto y Cotización · Tributo a Luis Miguel | Luis Rubén Daniele"
+<Base breadcrumb={[{ name: 'Contacto', path: '/contacto' }]}
+  title="Contratar Doble de Luis Miguel · Contacto y Cotización"
   description="Consultá disponibilidad y pedí una cotización del show tributo a Luis Miguel para tu evento en Buenos Aires o toda Argentina."
   alternate={{ es: '/contacto', en: '/en/contact' }}
 >
-  <PageHero eyebrow="Contacto" titulo="Contanos sobre tu evento." em="tu evento." texto="El formulario lleva un minuto, sin registro. Recibís la propuesta directamente por WhatsApp." compact />
+  <PageHero eyebrow="Contacto · Tributo a Luis Miguel" palabra="Contacto" titulo="Contanos sobre tu evento." em="tu evento." texto="El formulario lleva un minuto, sin registro. Recibís la propuesta directamente por WhatsApp." compact />
   <ContactBlock />
 </Base>

@@ -28,12 +28,12 @@ const jsonLd = prox.map((f) => ({
   description: `${f.formato} en ${f.lugar}, ${f.ciudad}.`,
 }));
 ---
-<Base
+<Base breadcrumb={[{ name: 'Agenda', path: '/agenda' }]}
   title="Agenda de Shows · Tributo a Luis Miguel | Luis Rubén Daniele"
   description="Próximas fechas del doble tributo a Luis Miguel en Argentina: cena shows, casinos y galas. Lugar, horario e información de cada presentación."
   jsonLd={jsonLd}
 >
-  <PageHero eyebrow="Agenda" titulo="Próximas fechas." em="fechas." texto="Cena shows y presentaciones abiertas al público. Para eventos privados y corporativos, consultá disponibilidad directamente." />
+  <PageHero eyebrow="Agenda · Tributo a Luis Miguel" palabra="Agenda" titulo="Próximas fechas." em="fechas." texto="Cena shows y presentaciones abiertas al público. Para eventos privados y corporativos, consultá disponibilidad directamente." />
 
   <TicketStrip mode="all" />
 

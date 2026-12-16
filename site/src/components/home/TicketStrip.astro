@@ -41,7 +41,7 @@ const t = es
       const [c1, c2] = ciudad(f.ciudad);
       const formato = es ? f.formato : (FORMATO_AGENDA_EN[f.formato] ?? f.formato);
       return (
-        <article class="tk reveal" data-ticket data-date={f.fecha} hidden={!todas && i > 0}>
+        <article class:list={['tk', { reveal: !(todas && i === 0) }]} data-ticket data-date={f.fecha} hidden={!todas && i > 0}>
           <div class="tk-piece tk-stub">
             <p class="eyebrow">{todas && i > 0 ? t.also : t.next}</p>
             <time class="tk-date" datetime={f.hora ? `${f.fecha}T${f.hora}:00-03:00` : f.fecha}>
@@ -193,7 +193,8 @@ const t = es
     .tk { animation: tk-in 1s var(--ease) calc(var(--intro-d, 0s) + var(--tk-d, 1.15s)) backwards; }
     .tk-count::before { animation: tk-pulse 2.4s ease-out 1.6s 3; }
   }
-  @keyframes tk-in { from { opacity: 0; transform: translateY(26px); } }
+  /* Arranca apenas visible: en la agenda el ticket es el elemento más grande del primer pantallazo (LCP). */
+  @keyframes tk-in { from { opacity: 0.01; transform: translateY(26px); } }
   @keyframes tk-pulse { 0% { box-shadow: 0 0 0 0 rgba(227, 201, 138, 0.5); } 100% { box-shadow: 0 0 0 10px rgba(227, 201, 138, 0); } }
 
   @media (max-width: 1040px) {

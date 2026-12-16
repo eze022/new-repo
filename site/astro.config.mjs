@@ -14,11 +14,10 @@ export default defineConfig({
   },
   integrations: [sitemap({
     i18n: { defaultLocale: 'es', locales: { es: 'es-AR', en: 'en' } },
-    // El par de contacto tiene rutas distintas en cada idioma: se enlaza a mano. Fecha de la última compilación en todas.
+    // El par de contacto tiene rutas distintas en cada idioma: se enlaza a mano.
     serialize(item) {
       const pair = ['https://luisrubendaniele.com/contacto', 'https://luisrubendaniele.com/en/contact'];
       if (pair.includes(item.url)) item.links = [{ lang: 'es-AR', url: pair[0] }, { lang: 'en', url: pair[1] }];
-      item.lastmod = new Date().toISOString();
       return item;
     },
   })],

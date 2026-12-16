@@ -37,7 +37,11 @@ Por defecto el formulario arma el mensaje y lo abre en WhatsApp (sin backend). P
 3. Apuntar el dominio (`luisrubendaniele.com`) y agregar la redirección desde `dobletributoaluismiguel.com`.
 4. Actualizar `site` en `astro.config.mjs` si el dominio final es otro.
 
-Funciona igual en Netlify o Vercel con los mismos parámetros.
+`public/_headers` deja en caché por un año los archivos de `/_astro` (llevan hash) y marca como `noindex` la dirección de prueba `*.pages.dev`.
+
+Redirecciones 301 a configurar en el proveedor (un archivo `_redirects` no puede redirigir entre dominios): `www.luisrubendaniele.com` y `dobletributoaluismiguel.com` hacia `https://luisrubendaniele.com`.
+
+En Netlify funciona con los mismos parámetros. En Vercel hay que agregar `vercel.json` con `{ "cleanUrls": true, "trailingSlash": false }` para que `/agenda` sirva `agenda.html` (no probado).
 
 **Reconstrucción diaria.** La agenda decide qué fecha es "próxima" al compilar. Programar una compilación diaria en el hosting (un *deploy hook* llamado por un cron) para que las fechas pasadas salgan solas de la agenda, del calendario `.ics` y de los datos para buscadores.
 

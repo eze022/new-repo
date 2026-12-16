@@ -38,7 +38,7 @@ export const FORMATOS: Formato[] = [
       { texto: 'Localidades agotadas en Trilenium Casino (Tigre), 2026', url: 'https://www.instagram.com/reel/Derl5AioF1w/' },
       { texto: 'Cena show en Arena Golf Tortugas, 2026', url: 'https://www.instagram.com/p/DVAUL2Qkb5y/' },
     ],
-    seoTitle: 'Cena Show Tributo a Luis Miguel en Buenos Aires | Luis Rubén Daniele',
+    seoTitle: 'Cena Show Tributo a Luis Miguel en Buenos Aires',
     seoDescription:
       'Cena show con el doble tributo a Luis Miguel. Formato probado en casinos y salones de Buenos Aires, con localidades agotadas. Consultá disponibilidad.',
   },
@@ -56,9 +56,9 @@ export const FORMATOS: Formato[] = [
       { texto: 'Día de la Mujer para Mayorista Oscar David (Mendoza), 2026', url: 'https://instagram.com/p/DVqw2djEWyb' },
       { texto: '"Nuestro clásico": gala 10 años del Encuentro de Abogados Independientes', url: 'https://instagram.com/p/DM5znKlvQXf' },
     ],
-    seoTitle: 'Tributo a Luis Miguel para Eventos Corporativos | Luis Rubén Daniele',
+    seoTitle: 'Show Tributo a Luis Miguel para Eventos Corporativos',
     seoDescription:
-      'Doble tributo a Luis Miguel para fiestas de fin de año, Día de la Mujer y galas corporativas en Buenos Aires y toda Argentina. Consultá disponibilidad por WhatsApp.',
+      'Doble tributo a Luis Miguel para fiestas de fin de año, Día de la Mujer y galas corporativas en Buenos Aires y toda Argentina. Consultá disponibilidad.',
   },
   {
     slug: 'eventos-privados',
@@ -74,7 +74,7 @@ export const FORMATOS: Formato[] = [
       { texto: 'Fiesta de 15, 2025', url: 'https://instagram.com/p/DKLUAiIt5sn' },
       { texto: 'Aniversario 50 años de un club, con localidades agotadas', url: 'https://www.instagram.com/p/DHwlVpbSPI9/' },
     ],
-    seoTitle: 'Tributo a Luis Miguel para Casamientos y 15 Años | Luis Rubén Daniele',
+    seoTitle: 'Tributo a Luis Miguel para Casamientos y Fiestas de 15',
     seoDescription:
       'Show sorpresa tributo a Luis Miguel para casamientos, fiestas de 15 y cumpleaños. Más de 25 años de trayectoria. Consultá fecha por WhatsApp.',
   },
@@ -92,7 +92,7 @@ export const FORMATOS: Formato[] = [
       { texto: 'Trilenium Casino, Tigre (TL Producciones)', url: 'https://www.youtube.com/watch?v=M1qSkwZNcvs' },
       { texto: 'Golden Jack Slots, Quilmes', url: 'https://www.youtube.com/watch?v=exrNzkIvEc8' },
     ],
-    seoTitle: 'Tributo a Luis Miguel para Casinos y Teatros | Luis Rubén Daniele',
+    seoTitle: 'Tributo a Luis Miguel para Casinos y Teatros | Buenos Aires',
     seoDescription:
       'Espectáculo tributo a Luis Miguel con taquilla probada en casinos de Buenos Aires. Material promocional y rider disponibles para programadores.',
   },

@@ -23,7 +23,7 @@ const jsonLd = {
 };
 const esAnio = (s: string) => /^\d{4}$/.test(s);
 ---
-<Base
+<Base breadcrumb={[{ name: 'Biografía', path: '/biografia' }]}
   title="Biografía · Luis Rubén Daniele, doble de Luis Miguel"
   description="La historia de Luis Rubén Daniele: de una confusión en un aeropuerto de Brasil en 1994 a más de 25 años de shows como tributo a Luis Miguel en Argentina."
   jsonLd={jsonLd}

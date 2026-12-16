@@ -27,11 +27,11 @@ const kit: [LineIconName, string, string][] = [
 // Videos apaisados para evaluar el show (los verticales están en /videos).
 const videos = VIDEOS.filter((v) => !v.vertical).slice(0, 6);
 ---
-<Base
-  title="Para Productores · EPK Tributo a Luis Miguel | Luis Rubén Daniele"
+<Base breadcrumb={[{ name: 'Para productores', path: '/para-productores' }]}
+  title="EPK para Productores · Show Tributo a Luis Miguel"
   description="Material para programadores, casinos y productoras: bio, repertorio, videos, prensa y requerimientos técnicos del tributo a Luis Miguel de Luis Rubén Daniele."
 >
-  <PageHero eyebrow="Para productores" titulo="Un espectáculo con taquilla probada, listo para programar." em="listo para programar." palabra="EPK" texto="Todo lo que necesita un programador para evaluar y anunciar una fecha. El kit con fotos en alta resolución se envía a pedido; el rider técnico, con la propuesta." cta>
+  <PageHero eyebrow="Para productores · Tributo a Luis Miguel" titulo="Un espectáculo con taquilla probada, listo para programar." em="listo para programar." palabra="EPK" texto="Todo lo que necesita un programador para evaluar y anunciar una fecha. El kit con fotos en alta resolución se envía a pedido; el rider técnico, con la propuesta." cta>
     <div class="btn-row">
       <a class="btn" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="epk"><Icons name="whatsapp" />Pedir el kit de prensa</a>
       <a class="btn btn--ghost" href="#bio">Ver el material <Icons name="arrow" /></a>
