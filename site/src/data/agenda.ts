@@ -7,6 +7,8 @@ export interface Fecha {
   formato: string;
   url: string;
   urlTexto: string;
+  /** Enlace de venta de entradas, solo si existe uno real. */
+  entradasUrl?: string;
   estado: 'proximo' | 'agotado' | 'pasado';
 }
 

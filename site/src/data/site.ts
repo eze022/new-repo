@@ -43,7 +43,7 @@ export const CTA_NOTE = {
 
 export const DISCLAIMER = {
   es: 'Luis Rubén Daniele es un artista tributo independiente. Este espectáculo es un homenaje y no está afiliado, patrocinado ni avalado por Luis Miguel ni por su equipo. El nombre "Luis Miguel" se utiliza únicamente para identificar al artista homenajeado.',
-  en: 'Luis Rubén Daniele is an independent tribute artist. This show is a homage and is not affiliated with, sponsored or endorsed by Luis Miguel or his team. The name "Luis Miguel" is used solely to identify the artist being honored.',
+  en: 'Luis Rubén Daniele is an independent tribute artist. This show is a homage and is not affiliated with, sponsored or endorsed by Luis Miguel or his team. The name "Luis Miguel" is used solely to identify the artist being honoured.',
 };
 
 export function waLink(text: string, source = 'web') {
@@ -51,5 +51,5 @@ export function waLink(text: string, source = 'web') {
 }
 
 // Mensajes completos, sin huecos para editar en el celular.
-export const WA_DEFAULT_ES = 'Hola Luis Rubén, quiero consultar disponibilidad y precio del show para un evento. ¿Me contás cómo cotizás?';
-export const WA_DEFAULT_EN = 'Hi Luis Rubén, I would like to check availability and pricing for your show for an event. Could you tell me how you quote?';
+export const WA_DEFAULT_ES = 'Hola Luis Rubén, quiero consultar disponibilidad y precio del show para mi evento. ¿Qué datos necesitás para cotizar?';
+export const WA_DEFAULT_EN = "Hi Luis Rubén, I'd like to check availability and pricing for your show at my event. What details do you need to send me a quote?";

@@ -8,11 +8,11 @@ const { lang = 'es' } = Astro.props;
 const es = lang !== 'en';
 // [opción visible, cómo se nombra dentro del mensaje]
 const tipos: [string, string][] = es
-  ? [['Cena show', 'una cena show'], ['Evento corporativo', 'un evento corporativo'], ['Casamiento', 'un casamiento'], ['Fiesta de 15', 'una fiesta de 15'], ['Cumpleaños / aniversario', 'un cumpleaños o aniversario'], ['Casino / teatro', 'una fecha en casino o teatro']]
-  : [['Dinner show', 'a dinner show'], ['Corporate event', 'a corporate event'], ['Wedding', 'a wedding'], ['Quinceañera', 'a quinceañera'], ['Birthday / anniversary', 'a birthday or anniversary'], ['Casino / theatre', 'a casino or theatre date']];
+  ? [['Cena show', 'una cena show'], ['Evento corporativo', 'un evento corporativo'], ['Casamiento', 'un casamiento'], ['Fiesta de 15', 'una fiesta de 15'], ['Cumpleaños / aniversario', 'un cumpleaños o aniversario'], ['Casino / teatro', 'una fecha en casino o teatro'], ['Otro', 'un evento']]
+  : [['Dinner show', 'a dinner show'], ['Corporate event', 'a corporate event'], ['Wedding', 'a wedding'], ['Quinceañera', 'a quinceañera'], ['Birthday / anniversary', 'a birthday or anniversary'], ['Casino / theatre', 'a casino or theatre date'], ['Other', 'an event']];
 const t = es
-  ? { titulo: 'Consultá tu fecha', tipo: 'Tipo de evento', fecha: 'Fecha', ciudad: 'Ciudad', elegir: 'Elegí una opción', ph: 'Ej.: Pilar', enviar: 'Ver disponibilidad', nota: 'Se abre WhatsApp con tu consulta escrita.' }
-  : { titulo: 'Check your date', tipo: 'Event type', fecha: 'Date', ciudad: 'City', elegir: 'Choose an option', ph: 'e.g. Buenos Aires', enviar: 'Check availability', nota: 'Opens WhatsApp with your request pre-filled.' };
+  ? { titulo: 'Consultá tu fecha', tipo: 'Tipo de evento', fecha: 'Fecha', ciudad: 'Ciudad', elegir: 'Elegí una opción', ph: 'Ej.: Pilar', enviar: 'Consultar disponibilidad', nota: 'Se abre WhatsApp con tu consulta escrita.' }
+  : { titulo: 'Quick enquiry', tipo: 'Event type', fecha: 'Date', ciudad: 'City', elegir: 'Choose an option', ph: 'e.g. Buenos Aires', enviar: 'Ask about availability', nota: 'Opens WhatsApp with your request pre-filled.' };
 ---
 <form class="qq" method="get" action={es ? '/contacto' : '/en/contact'} data-wa={SITE.whatsappNumber} data-lang={lang} aria-labelledby="qq-title">
   <p class="eyebrow" id="qq-title">{t.titulo}</p>
@@ -43,7 +43,7 @@ const t = es
   .qq-row { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.1rem; }
   .qq-field { display: grid; gap: 0.2rem; min-width: 0; }
   .qq-field label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ivory-2); }
-  .qq-field input, .qq-field select { width: 100%; min-height: 44px; padding: 0.45rem 0; background: transparent; border: 0; border-bottom: 1px solid rgba(243, 237, 226, 0.28); border-radius: 0; color: var(--ivory); font: inherit; font-size: 1rem; color-scheme: dark; transition: border-color 0.3s var(--ease); }
+  .qq-field input, .qq-field select { width: 100%; min-height: 44px; padding: 0.45rem 0; background: transparent; border: 0; border-bottom: 1px solid rgba(243, 237, 226, 0.45); border-radius: 0; color: var(--ivory); font: inherit; font-size: 1rem; color-scheme: dark; transition: border-color 0.3s var(--ease); }
   .qq-field input::placeholder { color: rgba(243, 237, 226, 0.6); }
   .qq-field input:focus, .qq-field select:focus { outline: none; border-bottom-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
   .qq-field input:focus-visible, .qq-field select:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
@@ -70,8 +70,14 @@ const t = es
     const fecha = form.querySelector<HTMLInputElement>('input[type=date]');
     if (fecha) { const n = new Date(); fecha.min = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; }
     let last = 0;
+    form.addEventListener('input', (e) => (e.target as HTMLInputElement).setCustomValidity?.(''));
+    form.addEventListener('change', (e) => (e.target as HTMLInputElement).setCustomValidity?.(''));
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      // Mensajes de validación con la voz del sitio, no los genéricos del navegador.
+      const en = form.dataset.lang === 'en';
+      const V: Record<string, string> = en ? { tipo: 'Please choose an event type.', fecha: 'Please choose a date from today onwards.' } : { tipo: 'Elegí el tipo de evento.', fecha: 'Elegí una fecha de hoy en adelante.' };
+      form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[name], select[name]').forEach((el) => { el.setCustomValidity(''); if (!el.validity.valid) el.setCustomValidity(V[el.name] || ''); });
       if (!form.reportValidity()) return;
       if (Date.now() - last < 1500) return; // doble toque
       last = Date.now();

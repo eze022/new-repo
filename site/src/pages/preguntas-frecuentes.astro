@@ -12,14 +12,14 @@ const jsonLd = {
   '@type': 'FAQPage',
   mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
-const wa = waLink('Hola Luis Rubén, tengo una consulta sobre el show que no encontré en las preguntas frecuentes.', 'faq');
+const wa = waLink('Hola Luis Rubén, tengo una consulta sobre el show que no encontré en las preguntas frecuentes:', 'faq');
 ---
 <Base
   title="Preguntas Frecuentes · Tributo a Luis Miguel | Luis Rubén Daniele"
   description="Duración del show, precios, sonido, entrada sorpresa, derechos de autor y cómo reservar la fecha del doble tributo a Luis Miguel."
   jsonLd={jsonLd}
 >
-  <PageHero eyebrow="Preguntas frecuentes" titulo="Lo que todos preguntan antes de contratar." em="antes de contratar." palabra="Respuestas" />
+  <PageHero eyebrow="Preguntas frecuentes" titulo="Lo que todos preguntan antes de contratar." em="antes de contratar." palabra="Respuestas" texto="Duración, precio, sonido y reserva del show tributo a Luis Miguel de Luis Rubén Daniele." compact />
   <section class="section faq-sec">
     <div class="container split split--aside">
       <aside class="sticky-aside faq-aside">

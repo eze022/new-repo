@@ -16,7 +16,9 @@ function utc(fecha: string, hora: string, plusHours = 0) {
 export const GET: APIRoute = ({ props }) => {
   const f = props.f as (typeof AGENDA)[number];
   const hora = f.hora ?? '21:00';
-  const esc = (s: string) => s.replace(/([,;])/g, '\\$1');
+  const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\r?\n/g, '\\n');
+  // RFC 5545: líneas de hasta 75 octetos; las más largas se pliegan con un espacio inicial.
+  const fold = (l: string) => { const out: string[] = []; let cur = ''; for (const ch of l) { if (Buffer.byteLength(cur + ch) > (out.length ? 74 : 75)) { out.push(cur); cur = ch; } else cur += ch; } out.push(cur); return out.join('\r\n '); };
   const body = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${SITE.name}//Agenda//ES`, 'BEGIN:VEVENT',
     `UID:${f.fecha}-${f.lugar.toLowerCase().replace(/\W+/g, '-')}@luisrubendaniele.com`,
@@ -25,6 +27,6 @@ export const GET: APIRoute = ({ props }) => {
     `LOCATION:${esc(`${f.lugar}, ${f.ciudad}`)}`,
     `DESCRIPTION:${esc(`${f.formato}. Más info: ${f.url}`)}`, `URL:${f.url}`,
     'END:VEVENT', 'END:VCALENDAR',
-  ].join('\r\n');
+  ].map(fold).join('\r\n') + '\r\n';
   return new Response(body, { headers: { 'Content-Type': 'text/calendar; charset=utf-8' } });
 };

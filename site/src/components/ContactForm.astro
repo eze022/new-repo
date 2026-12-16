@@ -41,11 +41,10 @@ const t = es
     <button class="btn btn--lg" type="submit"><Icons name="whatsapp" /><span>{t.enviar[0]}<span class="form-send-wa">{t.enviar[1]}</span></span></button>
     <p class="form-note">{t.nota}</p>
   </div>
-  <p class="form-error small" role="alert" hidden></p>
 </form>
 <noscript>
   <p>{es ? 'El formulario necesita JavaScript. Escribinos directo por WhatsApp:' : 'The form needs JavaScript. Message us directly on WhatsApp:'}</p>
-  <p><a class="btn btn--lg" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'form-nojs')} target="_blank" rel="noopener"><Icons name="whatsapp" />{es ? 'Consultar fecha' : 'Check your date'}</a></p>
+  <p><a class="btn btn--lg" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'form-nojs')} target="_blank" rel="noopener"><Icons name="whatsapp" />{es ? 'Consultar fecha' : 'Check availability'}</a></p>
 </noscript>
 
 <style>
@@ -83,10 +82,16 @@ const t = es
     const fecha = form.querySelector<HTMLInputElement>('input[type=date]');
     if (fecha) { const n = new Date(); fecha.min = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; }
   }
+  form?.addEventListener('input', (e) => (e.target as HTMLInputElement).setCustomValidity?.(''));
+  form?.addEventListener('change', (e) => (e.target as HTMLInputElement).setCustomValidity?.(''));
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const err = form.querySelector<HTMLElement>('.form-error')!;
-    err.hidden = true;
+    // Mensajes de validación con la voz del sitio, no los genéricos del navegador.
+    const en = form.dataset.lang === 'en';
+    const V: Record<string, string> = en
+      ? { nombre: 'Please add your name.', whatsapp: 'Please add a number so we can reply.', tipo: 'Please choose an event type.', fecha: 'Please choose a date from today onwards.', invitados: 'Please enter a number above 0.' }
+      : { nombre: 'Falta tu nombre.', whatsapp: 'Dejanos un número para responderte.', tipo: 'Elegí el tipo de evento.', fecha: 'Elegí una fecha de hoy en adelante.', invitados: 'Poné un número mayor a 0.' };
+    form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[name], select[name]').forEach((el) => { el.setCustomValidity(''); if (!el.validity.valid) el.setCustomValidity(V[el.name] || ''); });
     if (!form.reportValidity()) return;
     const fd = new FormData(form);
     if (fd.get('_gotcha')) return;

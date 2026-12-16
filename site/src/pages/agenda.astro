@@ -19,16 +19,18 @@ const jsonLd = prox.map((f) => ({
   startDate: `${f.fecha}T${f.hora ?? '21:00'}:00-03:00`,
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  location: { '@type': 'Place', name: f.lugar, address: { '@type': 'PostalAddress', addressLocality: f.ciudad, addressCountry: 'AR' } },
-  performer: { '@type': 'PerformingGroup', '@id': `${SITE.url}/#artist`, name: 'Luis Rubén Daniele – Doble Tributo a Luis Miguel' },
-  offers: { '@type': 'Offer', url: f.url, availability: f.estado === 'agotado' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock' },
+  location: { '@type': 'Place', name: f.lugar, address: { '@type': 'PostalAddress', addressLocality: f.ciudad.split(', ')[0], ...(f.ciudad.includes(', ') ? { addressRegion: f.ciudad.split(', ')[1] } : {}), addressCountry: 'AR' } },
+  performer: { '@type': 'MusicGroup', '@id': `${SITE.url}/#artist`, name: 'Luis Rubén Daniele – Doble Tributo a Luis Miguel' },
+  // La oferta solo se declara cuando hay un enlace real de venta de entradas.
+  ...(f.entradasUrl ? { offers: { '@type': 'Offer', url: f.entradasUrl, availability: f.estado === 'agotado' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock' } } : {}),
+  url: `${SITE.url}/agenda`,
   image: `${SITE.url}/og.jpg`,
   description: `${f.formato} en ${f.lugar}, ${f.ciudad}.`,
 }));
 ---
 <Base
-  title="Agenda y Entradas · Tributo a Luis Miguel | Luis Rubén Daniele"
-  description="Próximas fechas del doble tributo a Luis Miguel en Argentina: cena shows, casinos y galas. Entradas e información de cada presentación."
+  title="Agenda de Shows · Tributo a Luis Miguel | Luis Rubén Daniele"
+  description="Próximas fechas del doble tributo a Luis Miguel en Argentina: cena shows, casinos y galas. Lugar, horario e información de cada presentación."
   jsonLd={jsonLd}
 >
   <PageHero eyebrow="Agenda" titulo="Próximas fechas." em="fechas." texto="Cena shows y presentaciones abiertas al público. Para eventos privados y corporativos, consultá disponibilidad directamente." />
@@ -69,7 +71,7 @@ const jsonLd = prox.map((f) => ({
     </section>
   )}
 
-  <CtaBand titulo="¿Querés el show en tu ciudad o tu sala?" texto="Programadores, casinos y productoras: pedí el material de prensa y coordinemos una fecha." />
+  <CtaBand titulo="¿Querés el show en tu ciudad o tu sala?" texto="Programadores, casinos y productoras: escribinos con sala, ciudad y fecha tentativa y coordinamos." waText="Hola Luis Rubén, programo shows y quiero recibir el kit de prensa para evaluar una fecha en mi sala. ¿Me lo pasás?" sec={{ href: '/para-productores', label: 'Ver material para productores' }} />
 </Base>
 <style>
   .past-sec { padding-top: clamp(4rem, 9vw, 7.5rem); }

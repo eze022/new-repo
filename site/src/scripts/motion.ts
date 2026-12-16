@@ -220,7 +220,6 @@ function setup(ctx: gsap.Context) {
   $$('[data-scrub-text]').forEach((el) => {
     const label = (el.textContent || '').replace(/\s+/g, ' ').trim();
     if (!label) return;
-    const hadLabel = el.getAttribute('aria-label');
     const visual = document.createElement('span');
     visual.setAttribute('aria-hidden', 'true');
     visual.append(...Array.from(el.childNodes));
@@ -228,7 +227,6 @@ function setup(ctx: gsap.Context) {
     sr.className = 'sr-only';
     sr.textContent = label;
     el.append(sr, visual);
-    el.setAttribute('aria-label', label);
     const split = SplitText.create(visual, { type: 'words', aria: 'none', wordsClass: 'scrub-word' });
     gsap.fromTo(split.words, { opacity: gsap.utils.clamp(0.1, 0.9, num(el.dataset.scrubFrom, 0.2)) }, {
       opacity: 1, ease: 'none', stagger: 0.12,
@@ -237,7 +235,6 @@ function setup(ctx: gsap.Context) {
     cleanups.push(() => {
       split.revert();
       el.replaceChildren(...Array.from(visual.childNodes));
-      if (hadLabel === null) el.removeAttribute('aria-label'); else el.setAttribute('aria-label', hadLabel);
     });
   });
 

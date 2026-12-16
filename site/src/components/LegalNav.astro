@@ -1,6 +1,6 @@
 ---
 // Lateral de las páginas legales: los dos documentos y el contacto. Sobrio, sin movimiento propio.
-import { SITE } from '../data/site';
+import { SITE, waLink } from '../data/site';
 interface Props { actual: 'aviso-legal' | 'privacidad' }
 const { actual } = Astro.props;
 const docs = [['aviso-legal', 'Aviso legal'], ['privacidad', 'Política de privacidad']];
@@ -10,7 +10,7 @@ const docs = [['aviso-legal', 'Aviso legal'], ['privacidad', 'Política de priva
   <ul class="rows">
     {docs.map(([slug, nombre]) => <li><a href={`/${slug}`} aria-current={slug === actual ? 'page' : undefined}><span>{nombre}</span></a></li>)}
   </ul>
-  <p class="legal-contact">Consultas sobre estos textos: WhatsApp <a href={`https://wa.me/${SITE.whatsappNumber}`} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="legal">{SITE.phoneDisplay}</a>.</p>
+  <p class="legal-contact">Consultas sobre estos textos: WhatsApp <a href={waLink('Hola Luis Rubén, tengo una consulta sobre el aviso legal o la política de privacidad del sitio:', 'legal')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="legal">{SITE.phoneDisplay}</a>.</p>
 </aside>
 <style>
   .legal-nav .eyebrow { margin-bottom: 0.9rem; }

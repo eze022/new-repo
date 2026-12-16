@@ -21,7 +21,7 @@ const t = es
   <div class="container voices-top">
     <p class="eyebrow reveal" data-reveal="left">{t.eyebrow}</p>
     <h2 class="sr-only" id="voices-title">{t.title}</h2>
-    <p class="voices-count" data-voices-count hidden><strong data-voices-now>01</strong><span aria-hidden="true"> / </span><span class="sr-only"> {t.de} </span>{pad(items.length)}</p>
+    <p class="voices-count" data-voices-count hidden aria-live="polite" aria-atomic="true"><strong data-voices-now>01</strong><span aria-hidden="true"> / </span><span class="sr-only"> {t.de} </span>{pad(items.length)}</p>
   </div>
   <span class="voices-mark" aria-hidden="true">“</span>
   <ul class="voices-track reveal" data-voices-track tabindex="0" aria-label={t.list}>

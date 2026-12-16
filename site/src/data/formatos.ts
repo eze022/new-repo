@@ -47,7 +47,7 @@ export const FORMATOS: Formato[] = [
     nombre: 'Eventos Corporativos',
     corto: 'Un show que convierte una fiesta de empresa en un recuerdo compartido.',
     descripcion:
-      'Fiestas de fin de año, Día de la Mujer, convenciones y galas de aniversario. Un espectáculo elegante, puntual y adaptable a la agenda del evento, con la posibilidad de una entrada sorpresa entre los invitados.',
+      'Fiestas de fin de año, Día de la Mujer, convenciones y galas de aniversario. Un tributo a Luis Miguel elegante, puntual y adaptable a la agenda del evento, con la posibilidad de una entrada sorpresa entre los invitados.',
     duracion: '45 a 60 minutos (orientativo)',
     duracionCorta: '45–60 min',
     ideal: ['Fiestas de fin de año', 'Día de la Mujer y celebraciones internas', 'Convenciones, galas y aniversarios de empresa'],
@@ -56,7 +56,7 @@ export const FORMATOS: Formato[] = [
       { texto: 'Día de la Mujer para Mayorista Oscar David (Mendoza), 2026', url: 'https://instagram.com/p/DVqw2djEWyb' },
       { texto: '"Nuestro clásico": gala 10 años del Encuentro de Abogados Independientes', url: 'https://instagram.com/p/DM5znKlvQXf' },
     ],
-    seoTitle: 'Show Tributo a Luis Miguel para Eventos Empresariales | Luis Rubén Daniele',
+    seoTitle: 'Tributo a Luis Miguel para Eventos Corporativos | Luis Rubén Daniele',
     seoDescription:
       'Doble tributo a Luis Miguel para fiestas de fin de año, Día de la Mujer y galas corporativas en Buenos Aires y toda Argentina. Consultá disponibilidad por WhatsApp.',
   },
@@ -65,7 +65,7 @@ export const FORMATOS: Formato[] = [
     nombre: 'Eventos Privados',
     corto: 'Casamientos, 15 años, cumpleaños y aniversarios con el romanticismo de Luis Miguel.',
     descripcion:
-      'El regalo sorpresa que nadie olvida. Luis Rubén entra en la fiesta cantando los temas que marcaron a toda una generación, invita a bailar a la homenajeada o a los novios y deja la pista encendida.',
+      'El regalo sorpresa que nadie olvida. Luis Rubén, doble de Luis Miguel, entra en la fiesta cantando los temas que marcaron a toda una generación, invita a bailar a la homenajeada o a los novios y deja la pista encendida.',
     duracion: '30 a 60 minutos (orientativo)',
     duracionCorta: '30–60 min',
     ideal: ['Casamientos', 'Fiestas de 15', 'Cumpleaños y aniversarios'],
@@ -74,7 +74,7 @@ export const FORMATOS: Formato[] = [
       { texto: 'Fiesta de 15, 2025', url: 'https://instagram.com/p/DKLUAiIt5sn' },
       { texto: 'Aniversario 50 años de un club, entradas agotadas', url: 'https://www.instagram.com/p/DHwlVpbSPI9/' },
     ],
-    seoTitle: 'Doble de Luis Miguel para Casamientos, 15 Años y Cumpleaños | Buenos Aires',
+    seoTitle: 'Doble de Luis Miguel para Casamientos y 15 Años | Buenos Aires',
     seoDescription:
       'Show sorpresa tributo a Luis Miguel para casamientos, fiestas de 15 y cumpleaños. Más de 25 años de trayectoria. Consultá fecha por WhatsApp.',
   },
@@ -83,7 +83,7 @@ export const FORMATOS: Formato[] = [
     nombre: 'Casinos y Teatros',
     corto: 'Taquilla probada en casinos; material listo para programadores de salas.',
     descripcion:
-      'Un espectáculo con público propio y recorrido en salas de Buenos Aires. Material promocional, repertorio y requerimientos listos para programar una fecha.',
+      'Un tributo a Luis Miguel con público propio y recorrido en salas de Buenos Aires. Material promocional, repertorio y requerimientos listos para programar una fecha.',
     duracion: '60 a 90 minutos (orientativo)',
     duracionCorta: '60–90 min',
     ideal: ['Casinos', 'Teatros y centros culturales', 'Productoras de espectáculos'],

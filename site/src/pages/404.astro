@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icons from '../components/Icons.astro';
-const destinos = [['/el-show', 'El show'], ['/formatos', 'Formatos'], ['/agenda', 'Agenda'], ['/videos', 'Videos'], ['/contacto', 'Contacto']];
+const destinos = [['/el-show', 'El show'], ['/formatos', 'Formatos'], ['/agenda', 'Agenda'], ['/videos', 'Videos'], ['/prensa-y-opiniones', 'Prensa']];
 ---
-<Base title="Página no encontrada · Luis Rubén Daniele" description="La página que buscás no existe.">
+<Base noindex title="Página no encontrada · Luis Rubén Daniele" description="La página que buscás no existe.">
   <PageHero eyebrow="Error 404" titulo="Esta página se fue del escenario." em="se fue del escenario." texto="El enlace no existe o cambió de lugar." palabra="404">
     <div class="btn-row"><a class="btn btn--ghost" href="/">Volver al inicio <Icons name="arrow" /></a><a class="btn btn--ghost" href="/contacto">Contacto</a></div>
   </PageHero>

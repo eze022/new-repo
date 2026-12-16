@@ -42,7 +42,7 @@ const es = lang !== 'en';
     const iframe = document.createElement('iframe');
     iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
     iframe.title = title;
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
     iframe.setAttribute('allowfullscreen', '');
     iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     if (typeof dlg.showModal !== 'function') { window.open(`https://www.youtube.com/watch?v=${id}`, '_blank', 'noopener'); return; }
@@ -55,6 +55,8 @@ const es = lang !== 'en';
   }
   document.addEventListener('click', (e) => {
     const t = (e.target as HTMLElement).closest<HTMLElement>('[data-lightbox]');
+    // Ctrl, Cmd, Shift o clic del medio sobre un enlace: se respeta y abre YouTube en otra pestaña.
+    if (t instanceof HTMLAnchorElement && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
     if (t) { e.preventDefault(); openVideo(t.dataset.lightbox!, t.dataset.lightboxTitle || 'Video', t); return; }
     if (!dlg) return;
     if ((e.target as HTMLElement).closest('[data-lightbox-close]') || e.target === dlg) dlg.close();

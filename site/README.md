@@ -39,6 +39,8 @@ Por defecto el formulario arma el mensaje y lo abre en WhatsApp (sin backend). P
 
 Funciona igual en Netlify o Vercel con los mismos parámetros.
 
+**Reconstrucción diaria.** La agenda decide qué fecha es "próxima" al compilar. Programar una compilación diaria en el hosting (un *deploy hook* llamado por un cron) para que las fechas pasadas salgan solas de la agenda, del calendario `.ics` y de los datos para buscadores.
+
 ## Movimiento
 
 Todo el movimiento es mejora progresiva: sin JavaScript, con `prefers-reduced-motion` o si el script falla, la página se ve completa y quieta.

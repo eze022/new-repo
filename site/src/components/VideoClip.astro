@@ -31,7 +31,7 @@ const epigrafe = nota === false ? '' : nota === 'detalle' ? videoDetalle(v) : (n
     {size === 'lg' && <span class="vclip-cue" aria-hidden="true">{es ? 'Ver el video' : 'Watch the video'}</span>}
   </span>
   <span class="vclip-text">
-    <Name class="vclip-name" lang={es ? undefined : 'es'}><span class="sr-only">{label}: </span>{titulo ?? v.titulo}</Name>
+    <Name class="vclip-name"><span class="sr-only">{label}: </span><span lang={es ? undefined : 'es'}>{titulo ?? v.titulo}</span></Name>
     {epigrafe && <span class="vclip-src">{epigrafe}</span>}
   </span>
 </a>

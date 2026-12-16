@@ -16,7 +16,7 @@ import HowItWorks from '../components/home/HowItWorks.astro';
 import Story from '../components/home/Story.astro';
 import { SITE, HERO } from '../data/site';
 
-const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: `${SITE.name} · ${SITE.tagline}`, url: SITE.url, inLanguage: 'es-AR' };
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: `${SITE.name} · ${SITE.tagline}`, url: `${SITE.url}/`, inLanguage: 'es-AR', publisher: { '@id': `${SITE.url}/#artist` } };
 ---
 <Base
   title="Doble Tributo a Luis Miguel en Buenos Aires | Luis Rubén Daniele"

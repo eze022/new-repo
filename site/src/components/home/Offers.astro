@@ -19,21 +19,21 @@ const variantes = FORMATOS.filter((f) => !PRINCIPALES.includes(f.slug)).map((f) 
 
 // Mensajes de WhatsApp completos, uno por formato.
 const MSG: Record<string, [string, string]> = {
-  'cena-show': ['Hola Luis Rubén, quiero consultar por una cena show. ¿Me pasás disponibilidad y cómo cotizás?', 'Hi Luis Rubén, I would like to ask about a dinner show. Could you send me your availability and how you quote?'],
-  'eventos-corporativos': ['Hola Luis Rubén, quiero consultar por el show para un evento corporativo. ¿Me pasás disponibilidad y cómo cotizás?', 'Hi Luis Rubén, I would like to ask about the show for a corporate event. Could you send me your availability and how you quote?'],
-  'eventos-privados': ['Hola Luis Rubén, quiero consultar por el show para una fiesta privada (casamiento, 15 años o cumpleaños). ¿Me pasás disponibilidad y cómo cotizás?', 'Hi Luis Rubén, I would like to ask about the show for a private party (wedding, quinceañera or birthday). Could you send me your availability and how you quote?'],
+  'cena-show': ['Hola Luis Rubén, quiero consultar por una cena show. ¿Me pasás disponibilidad y precio?', "Hi Luis Rubén, I'd like to ask about a dinner show. Could you send me your availability and a quote?"],
+  'eventos-corporativos': ['Hola Luis Rubén, quiero consultar por el show para un evento de mi empresa. ¿Me pasás disponibilidad y precio?', "Hi Luis Rubén, I'd like to ask about the show for a corporate event. Could you send me your availability and a quote?"],
+  'eventos-privados': ['Hola Luis Rubén, quiero consultar por el show para una fiesta privada. ¿Me pasás disponibilidad y precio?', "Hi Luis Rubén, I'd like to ask about the show for a private party. Could you send me your availability and a quote?"],
 };
 const CTA: Record<string, [string, string]> = {
   'cena-show': ['Consultar cena show', 'Ask about dinner shows'],
-  'eventos-corporativos': ['Consultar para mi empresa', 'Ask for a corporate event'],
-  'eventos-privados': ['Consultar para mi fiesta', 'Ask for a private party'],
+  'eventos-corporativos': ['Consultar para mi empresa', 'Ask about a corporate event'],
+  'eventos-privados': ['Consultar para mi fiesta', 'Ask about a private party'],
 };
 const pick = (pair: [string, string]) => (es ? pair[0] : pair[1]);
 const t = es
   ? { id: 'formatos', eyebrow: 'Formatos', intro: 'Tres formatos principales y dos variantes, con duración y producción adaptadas a la ocasión. Elegí el tuyo y pedí una cotización.',
-      dur: 'Duración orientativa', inc: 'Incluye', ideal: 'Ideal para', done: 'Ya lo hicimos', more: 'Ver el formato', also: 'También', all: 'Comparar todos los formatos', allHref: '/formatos' }
+      dur: 'Duración orientativa', inc: 'Incluye', ideal: 'Ideal para', done: 'Antecedentes', more: 'Ver el formato', also: 'También', all: 'Comparar todos los formatos', allHref: '/formatos' }
   : { id: 'formats', eyebrow: 'Formats', intro: 'Three main formats and two variants, with length and production adapted to the occasion. Choose yours and ask for a quote.',
-      dur: 'Approximate length', inc: 'Includes', ideal: 'Ideal for', done: 'Done before', more: 'Format details (Spanish)', also: 'Also', all: 'All formats (Spanish)', allHref: '/formatos' };
+      dur: 'Approximate length', inc: 'Includes', ideal: 'Ideal for', done: 'Track record', more: 'Format details (Spanish)', also: 'Also', all: 'All formats (Spanish)', allHref: '/formatos' };
 ---
 <section class="section section--alt offers" id={t.id} data-spotlight="80 8">
   <span class="stage-light" aria-hidden="true"></span>
@@ -68,7 +68,7 @@ const t = es
 
           <footer class="offer-foot">
             <a class="btn" href={waLink(pick(MSG[f.slug]), `home-${f.slug}`)} target="_blank" rel="noopener" data-track="whatsapp_click" data-place={`home-${f.slug}`}><Icons name="whatsapp" />{pick(CTA[f.slug])}</a>
-            <a class="offer-more" href={`/formatos/${f.slug}`} hreflang={es ? undefined : 'es'}>{t.more}<Icons name="arrow" /></a>
+            <a class="offer-more" href={`/formatos/${f.slug}`} hreflang={es ? undefined : 'es'}>{es ? `Ver ${f.nombre}` : t.more}<Icons name="arrow" /></a>
           </footer>
         </article>
       ))}

@@ -11,10 +11,11 @@ import { FORMATOS } from '../../data/formatos';
 import { waLink, WA_DEFAULT_ES } from '../../data/site';
 ---
 <Base
+  breadcrumb={[{ name: 'Formatos', path: '/formatos' }]}
   title="Formatos del Show Tributo a Luis Miguel | Luis Rubén Daniele"
   description="Cinco formatos del tributo a Luis Miguel: cena show, eventos corporativos, eventos privados, casinos y teatros, y show con mariachi. Duración y producción a medida."
 >
-  <PageHero eyebrow="Formatos" titulo="Un show para cada tipo de evento." em="cada tipo de evento." texto="Cinco formatos probados en salones, casinos y empresas de Argentina. Elegí el tuyo y pedí una cotización en un minuto." cta>
+  <PageHero eyebrow="Formatos" titulo="Un show para cada tipo de evento." em="cada tipo de evento." texto="Cinco formatos del tributo a Luis Miguel, probados en salones, casinos y empresas de Argentina. Elegí el tuyo y pedí una cotización a medida." cta>
     <div class="btn-row">
       <a class="btn" href={waLink(WA_DEFAULT_ES, 'formatos')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="formatos"><Icons name="whatsapp" />Consultar fecha</a>
       <a class="btn btn--ghost" href="/contacto" data-track="quote_link" data-place="formatos">Pedir cotización <Icons name="arrow" /></a>
@@ -33,7 +34,7 @@ import { waLink, WA_DEFAULT_ES } from '../../data/site';
     </div>
   </section>
 
-  <HowItWorks />
+  <HowItWorks place="formatos-pasos" cta={false} />
   <CtaBand />
 </Base>
 <style>

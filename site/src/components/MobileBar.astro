@@ -9,7 +9,7 @@ const es = lang !== 'en';
 ---
 <aside class="mbar" data-mbar aria-label={es ? 'Contacto rápido' : 'Quick contact'}>
   <a class="mbar-cell mbar-wa" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'mobile-bar')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="mobile-bar">
-    <Icons name="whatsapp" /><span>{es ? 'Consultar fecha' : 'Check your date'}</span>
+    <Icons name="whatsapp" /><span>{es ? 'Consultar fecha' : 'Check availability'}</span>
   </a>
   <a class="mbar-cell mbar-call" href={`tel:${SITE.phoneTel}`} data-track="call_click" data-place="mobile-bar">
     <Icons name="phone" /><span>{es ? 'Llamar' : 'Call'}</span>
@@ -32,12 +32,25 @@ const es = lang !== 'en';
   @media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
 </style>
 <script>
+  // Un solo botón dorado por pantalla: cuando hay un CTA propio de la página a la vista (hero, formulario, banda final),
+  // la barra fija del celular se esconde y el botón del header pasa a contorno (html.cta-in-view).
   const bar = document.querySelector<HTMLElement>('[data-mbar]');
-  const anchor = document.querySelector<HTMLElement>('[data-cta-anchor]');
-  if (bar) {
-    if (!anchor || !('IntersectionObserver' in window)) bar.classList.add('is-on');
-    // Visible siempre que el CTA del hero no esté en pantalla (antes o después), para que nunca falte un CTA.
-    // Se mide el botón dorado y se descuenta el header fijo (77px) para que no quede un tramo sin CTA.
-    else new IntersectionObserver(([e]) => bar.classList.toggle('is-on', !e.isIntersecting), { rootMargin: `-${Math.round(document.querySelector('.site-header')?.getBoundingClientRect().height || 77)}px 0px 0px 0px`, threshold: 0.5 }).observe(anchor.querySelector('.btn') ?? anchor);
+  const root = document.documentElement;
+  const targets = [
+    ...[...document.querySelectorAll<HTMLElement>('[data-cta-anchor]')].map((a) => a.querySelector<HTMLElement>('.btn:not(.btn--ghost)') ?? a),
+    ...document.querySelectorAll<HTMLElement>('.cta-band .cta-actions .btn:not(.btn--ghost)'),
+  ];
+  if (!targets.length || !('IntersectionObserver' in window)) bar?.classList.add('is-on');
+  else {
+    const seen = new Set<Element>();
+    // Se descuenta el header fijo para que no quede un tramo sin CTA.
+    const head = Math.round(document.querySelector('.site-header')?.getBoundingClientRect().height || 77);
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }
+      root.classList.toggle('cta-in-view', seen.size > 0);
+      bar?.classList.toggle('is-on', seen.size === 0);
+    }, { rootMargin: `-${head}px 0px 0px 0px`, threshold: 0.5 });
+    targets.forEach((t) => io.observe(t));
   }
 </script>
+

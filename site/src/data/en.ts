@@ -9,7 +9,7 @@ export const FORMATOS_EN: Record<string, FormatoEn> = {
   'cena-show': {
     nombre: 'Dinner Show',
     corto: 'The full experience: dinner, a live show and, depending on the venue, a party to close the night.',
-    ideal: ['Casinos and show venues', 'Restaurants and dinner ballrooms', 'Retro parties and themed nights'],
+    ideal: ['Casinos and show venues', 'Restaurants and banquet halls', 'Retro parties and themed nights'],
     incluye: ['Full show with a repertoire by era', 'Audience interaction and photos at the end', 'Technical coordination with the venue'],
     evidencia: ['Sold out at Trilenium Casino (Tigre), 2026', 'Dinner show at Arena Golf Tortugas, 2026'],
   },
@@ -75,7 +75,7 @@ export const FAQ_EN: Record<string, { q: string; a: string }> = {
   },
   '¿Se puede hacer una entrada sorpresa?': {
     q: 'Can it be a surprise entrance?',
-    a: 'It is one of the most requested moments: Luis Rubén appears among the guests singing and the mood of the party changes in seconds. We coordinate it with the organizer so nobody finds out beforehand.',
+    a: 'It is one of the most requested moments: Luis Rubén appears among the guests singing and the mood of the party changes in seconds. We coordinate it with the organiser so nobody finds out beforehand.',
   },
 };
 

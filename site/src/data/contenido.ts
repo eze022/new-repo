@@ -124,7 +124,7 @@ export const FAQ = [
   },
   {
     q: '¿Quién paga los derechos de autor?',
-    a: 'En espectáculos abiertos al público, los derechos de ejecución pública (SADAIC) corresponden al organizador o a la sala, como con cualquier artista. Los eventos privados y familiares están exentos.',
+    a: 'Los derechos de ejecución pública (SADAIC) no forman parte de la cotización del show: corresponden al organizador o a la sala, como con cualquier artista. En eventos privados, consultalo con el salón.',
   },
   {
     q: '¿Cómo reservo la fecha?',

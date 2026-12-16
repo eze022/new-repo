@@ -1,14 +1,17 @@
 ---
 import Icons from './Icons.astro';
-import { SITE, DISCLAIMER } from '../data/site';
+import { SITE, DISCLAIMER, waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../data/site';
+import { FORMATOS } from '../data/formatos';
 interface Props { lang?: 'es' | 'en' }
 const { lang = 'es' } = Astro.props;
 const year = new Date().getFullYear();
 const es = lang === 'es';
+// Enlaces a cada formato con el texto que la gente busca.
+const FMT: Record<string, string> = { 'cena-show': 'Cena show tributo a Luis Miguel', 'eventos-corporativos': 'Show para eventos corporativos', 'eventos-privados': 'Show para casamientos y fiestas de 15', 'casinos-y-teatros': 'Show para casinos y teatros', 'show-con-mariachi': 'Show con mariachi' };
 ---
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-grid" data-stagger="0.1">
+    <div class:list={['footer-grid', { 'footer-grid--4': es }]} data-stagger="0.1">
       <div class="footer-about">
         <p class="footer-brand">Luis Rubén <em>Daniele</em></p>
         <p class="footer-tag">{es ? 'Doble Tributo a Luis Miguel · Buenos Aires, Argentina' : 'Luis Miguel Tribute Artist · Buenos Aires, Argentina'}</p>
@@ -42,13 +45,19 @@ const es = lang === 'es';
           </ul>
         </nav>
       )}
+      {es && (
+        <nav aria-label="Formatos">
+          <p class="footer-title">Formatos</p>
+          <ul>{FORMATOS.map((f) => <li><a href={`/formatos/${f.slug}`}>{FMT[f.slug] ?? f.nombre}</a></li>)}</ul>
+        </nav>
+      )}
       <nav aria-label={es ? 'Contratación' : 'Booking'}>
         <p class="footer-title">{es ? 'Contratación' : 'Booking'}</p>
         <ul>
           <li><a href={es ? '/contacto' : '/en/contact'}>{es ? 'Contacto y cotización' : 'Contact & quote'}</a></li>
           <li><a href="/para-productores" lang={es ? undefined : 'es'} hreflang={es ? undefined : 'es'}>{es ? 'Para productores (EPK)' : 'For promoters (EPK, Spanish)'}</a></li>
           <li><a href="/preguntas-frecuentes" lang={es ? undefined : 'es'} hreflang={es ? undefined : 'es'}>{es ? 'Preguntas frecuentes' : 'FAQ (Spanish)'}</a></li>
-          <li><a href={`https://wa.me/${SITE.whatsappNumber}`} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="footer">WhatsApp {SITE.phoneDisplay}</a></li>
+          <li><a href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'footer')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="footer">WhatsApp {SITE.phoneDisplay}</a></li>
         </ul>
       </nav>
     </div>
@@ -89,7 +98,9 @@ const es = lang === 'es';
     .footer-giant > span { background: linear-gradient(180deg, var(--gold-2) 0%, rgba(201, 169, 97, 0.55) 45%, rgba(201, 169, 97, 0.06) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   }
   @media (forced-colors: active) { .footer-giant { display: none; } }
-  @media (max-width: 780px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
+  .footer-grid--4 { grid-template-columns: 1.4fr 1fr 1.2fr 1fr; }
+  @media (max-width: 1020px) { .footer-grid--4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 780px) { .footer-grid, .footer-grid--4 { grid-template-columns: 1fr; gap: 2rem; } }
   /* En celulares el pie deja lugar a la barra fija de contacto. */
   @media (max-width: 767px) { .site-footer { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); } }
 </style>

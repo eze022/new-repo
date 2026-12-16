@@ -30,8 +30,8 @@ const t = es
   ? { label: todas ? 'Próximas presentaciones' : 'Próxima fecha', next: 'Próxima fecha', also: 'En agenda', sold: 'Agotado', cal: 'Agregar al calendario', all: 'Toda la agenda', agenda: '/agenda', hora: 'h',
       openEyebrow: 'Agenda', openBig: 'Abierta', openTitle: 'Consultá tu fecha.', openText: 'Para eventos privados y corporativos, consultá disponibilidad directamente.', cta: 'Consultar fecha', past: 'Ver fechas recientes',
       words: { many: ['Faltan', 'días'], tomorrow: 'Es mañana', today: 'Es hoy' } }
-  : { label: todas ? 'Upcoming dates' : 'Next date', next: 'Next date', also: 'Scheduled', sold: 'Sold out', cal: 'Add to calendar', all: 'Full schedule (Spanish)', agenda: '/agenda', hora: 'h',
-      openEyebrow: 'Schedule', openBig: 'Open', openTitle: 'Ask about your date.', openText: 'For private and corporate events, check availability directly.', cta: 'Check your date', past: 'Recent dates (Spanish)',
+  : { label: todas ? 'Upcoming dates' : 'Next date', next: 'Next date', also: 'Scheduled', sold: 'Sold out', cal: 'Add to calendar', all: 'Full schedule (Spanish)', agenda: '/agenda', hora: '',
+      openEyebrow: 'Schedule', openBig: 'Open', openTitle: 'Enquire about your date.', openText: 'For private and corporate events, check availability directly.', cta: 'Check availability', past: 'Recent dates (Spanish)',
       words: { many: ['In', 'days'], tomorrow: 'Tomorrow', today: 'Today' } };
 ---
 <section class:list={['tk-strip', { 'tk-strip--all': todas }]} aria-label={t.label} data-ticket-strip data-ticket-mode={todas ? 'all' : undefined} data-words={JSON.stringify(t.words)}>
@@ -76,7 +76,7 @@ const t = es
       <div class="tk-piece tk-main">
         <span class="tk-perf" aria-hidden="true"></span>
         <div class="tk-info">
-          <h2 class="tk-city">{todas ? 'Estamos cerrando las próximas fechas.' : t.openTitle}</h2>
+          <h2 class="tk-city">{todas ? 'Estamos confirmando las próximas fechas.' : t.openTitle}</h2>
           {todas
             ? <p class="tk-title">Seguinos en <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a> para enterarte primero, o escribinos para traer el show a tu ciudad.</p>
             : <p class="tk-title">{t.openText}</p>}

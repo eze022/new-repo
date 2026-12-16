@@ -4,7 +4,8 @@
 //   <CtaBand /> · <CtaBand lang="en" /> · <CtaBand titulo="Programemos una fecha." texto="…" />
 import Icons from './Icons.astro';
 import { SITE, CTA_NOTE, waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../data/site';
-interface Props { lang?: 'es' | 'en'; titulo?: string; texto?: string }
+// waText: mensaje propio de WhatsApp · sec: reemplaza el botón secundario (por defecto, el formulario de cotización).
+interface Props { lang?: 'es' | 'en'; titulo?: string; texto?: string; waText?: string; sec?: { href: string; label: string } }
 const { lang = 'es' } = Astro.props;
 const es = lang === 'es';
 const propio = Astro.props.titulo;
@@ -25,8 +26,8 @@ const largo = (propio ?? '').length > 26;
     </h2>
     <p class="lead">{texto}</p>
     <div class="cta-actions">
-      <a class="btn btn--lg" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'cta')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="cta"><Icons name="whatsapp" />{es ? 'Consultar fecha' : 'Check your date'}</a>
-      <a class="btn btn--lg btn--ghost" href={es ? '/contacto' : '/en/contact'} data-track="quote_link" data-place="cta">{es ? 'Pedir cotización en 1 minuto' : 'Request a quote'}<Icons name="arrow" /></a>
+      <a class="btn btn--lg" href={waLink(Astro.props.waText ?? (es ? WA_DEFAULT_ES : WA_DEFAULT_EN), 'cta')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="cta"><Icons name="whatsapp" />{es ? 'Consultar fecha' : 'Check availability'}</a>
+      <a class="btn btn--lg btn--ghost" href={Astro.props.sec?.href ?? (es ? '/contacto' : '/en/contact')} data-track="quote_link" data-place="cta">{Astro.props.sec?.label ?? (es ? 'Pedir cotización por formulario' : 'Request a quote')}<Icons name="arrow" /></a>
     </div>
     <p class="cta-note">{(es ? CTA_NOTE.es : CTA_NOTE.en).map((n) => <span>{n}</span>)}</p>
   </div>

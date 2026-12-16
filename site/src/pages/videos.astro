@@ -73,16 +73,9 @@ const jsonLd = VIDEOS.filter((v) => v.uploadDate).map((v) => ({
         </div>
         <a class="btn btn--ghost reveal" href={SITE.instagram} target="_blank" rel="noopener"><Icons name="instagram" />Seguir en Instagram</a>
       </div>
-      <ul class="ig-grid" data-stagger="0.08">
-        {INSTAGRAM_POSTS.map((p, i) => (
-          <li>
-            <a class="card card--link ig-card" href={p.url} target="_blank" rel="noopener">
-              <span class="ig-top"><span class="ig-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span class="tag tag--muted">{p.tipo}</span></span>
-              <h3>{p.titulo}</h3>
-              <p class="ig-det">{p.detalle}</p>
-              <span class="ig-more">Ver en Instagram <span aria-hidden="true">↗</span></span>
-            </a>
-          </li>
+      <ul class="rows ig-rows" data-stagger="0.06">
+        {INSTAGRAM_POSTS.map((p) => (
+          <li><a href={p.url} target="_blank" rel="noopener"><span class="ig-row"><span class="tag tag--muted">{p.tipo}</span><span class="ig-name">{p.titulo}</span><small>{p.detalle.split(' · ')[0]}</small></span><Icons name="arrow" /></a></li>
         ))}
       </ul>
     </div>
@@ -130,17 +123,7 @@ const jsonLd = VIDEOS.filter((v) => v.uploadDate).map((v) => ({
   /* Instagram */
   .ig-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2rem; margin-bottom: clamp(2.25rem, 4.5vw, 4rem); }
   .ig-head .section-head { margin-bottom: 0; }
-  .ig-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.5rem); }
-  .ig-grid li { display: grid; }
-  .ig-card { display: flex; flex-direction: column; }
-  .ig-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-  .ig-n { font-family: var(--serif); font-size: 1rem; font-weight: 500; letter-spacing: 0.14em; font-variant-numeric: lining-nums; color: var(--gold); }
-  .ig-card h3 { margin: 0 0 0.6rem; font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 500; line-height: 1.08; }
-  .ig-det { flex: 1; margin: 0; font-size: 0.93rem; line-height: 1.5; color: var(--ivory-2); }
-  .ig-more { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); font-size: 0.9rem; font-weight: 500; color: var(--ivory-2); transition: color 0.3s var(--ease); }
-  .ig-more span { color: var(--gold-2); transition: translate 0.4s var(--ease); }
-  .ig-card:hover .ig-more { color: var(--ivory); }
-  .ig-card:hover .ig-more span { translate: 2px -2px; }
-  @media (max-width: 900px) { .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .ig-grid { grid-template-columns: minmax(0, 1fr); } }
+  .ig-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1rem; }
+  .ig-row .tag { align-self: center; }
+  .ig-row small { font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0; color: var(--ivory-3); }
 </style>

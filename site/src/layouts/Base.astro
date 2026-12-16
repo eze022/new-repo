@@ -17,12 +17,16 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   alternate?: { es?: string; en?: string };
   hideMobileBar?: boolean;
+  /** Página que no debe indexarse (404). */
+  noindex?: boolean;
+  /** Ruta de migas para datos estructurados, sin el inicio. */
+  breadcrumb?: { name: string; path: string }[];
   overHero?: boolean;
   preloadImage?: string;
   /** Apertura "se enciende la sala". Por defecto solo en las portadas (/ y /en). */
   intro?: boolean;
 }
-const { title, description, lang = 'es', image = '/og.jpg', jsonLd, alternate, hideMobileBar = false, overHero = false, preloadImage } = Astro.props;
+const { title, description, lang = 'es', image = '/og.jpg', jsonLd, alternate, hideMobileBar = false, overHero = false, preloadImage, noindex = false, breadcrumb } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
 const intro = Astro.props.intro ?? (path === '/' || path === '/en');
 const canonical = new URL(path, SITE.url).href;
@@ -31,23 +35,29 @@ const es = lang !== 'en';
 
 const org = {
   '@context': 'https://schema.org',
-  '@type': 'PerformingGroup',
+  '@type': 'MusicGroup',
   '@id': `${SITE.url}/#artist`,
   name: 'Luis Rubén Daniele – Doble Tributo a Luis Miguel',
-  alternateName: ['Luis Ruben Daniele', 'Luis Rubén', 'Luisru'],
+  alternateName: ['Luis Ruben Daniele', 'Luis Rubén'],
   description: es
     ? 'Artista tributo independiente a Luis Miguel con más de 25 años de trayectoria. Cena shows, eventos corporativos y privados en Buenos Aires y toda Argentina.'
     : 'Independent Luis Miguel tribute artist with more than 25 years on stage. Dinner shows, corporate and private events in Buenos Aires and across Argentina.',
-  inLanguage: es ? 'es-AR' : 'en',
-  url: SITE.url,
-  telephone: SITE.phoneDisplay,
+  url: `${SITE.url}/`,
+  image: `${SITE.url}/og.jpg`,
+  telephone: SITE.phoneTel,
   genre: ['Pop latino', 'Bolero', 'Tributo'],
-  member: { '@type': 'Person', name: 'Luis Rubén Daniele', birthPlace: 'Mendoza, Argentina' },
-  areaServed: { '@type': 'Country', name: 'Argentina' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
+  areaServed: [{ '@type': 'City', name: 'Buenos Aires' }, { '@type': 'Country', name: 'Argentina' }],
+  contactPoint: { '@type': 'ContactPoint', contactType: 'reservas', telephone: SITE.phoneTel, url: `https://wa.me/${SITE.whatsappNumber}`, availableLanguage: ['es', 'en'] },
+  member: { '@type': 'Person', '@id': `${SITE.url}/#luis-ruben-daniele`, name: 'Luis Rubén Daniele', birthPlace: 'Mendoza, Argentina' },
   foundingDate: String(SITE.careerStart),
   sameAs: [SITE.instagram, SITE.facebook, SITE.youtube],
 };
-const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+// Migas de pan para buscadores (solo páginas internas que las declaran).
+const crumbs = breadcrumb?.length
+  ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: es ? 'Inicio' : 'Home', path: es ? '/' : '/en' }, ...breadcrumb].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: new URL(b.path, SITE.url).href })) }]
+  : [];
+const ld = [org, ...crumbs, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---
 <!doctype html>
 <html lang={es ? 'es-AR' : 'en'} data-intro={intro ? '' : undefined}>
@@ -56,10 +66,10 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {/* Marca .js y decide la apertura antes del primer pintado: solo en la portada, solo si es la primera página
         de la sesión y sin movimiento reducido. El telón se retira por CSS (ver "Apertura" en global.css). */}
-    <script is:inline>(function(h){h.classList.add('js');try{var s=sessionStorage,k='lrd-intro';if(!s.getItem(k)){s.setItem(k,'1');if(h.hasAttribute('data-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro-on')}}catch(e){}})(document.documentElement);</script>
+    <script is:inline>(function(h){h.classList.add('js');try{var s=sessionStorage,k='lrd-intro';if(!s.getItem(k)){s.setItem(k,'1');if(h.hasAttribute('data-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro-on')}}catch(e){}addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){})}})})(document.documentElement);</script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     {alternate?.es && <link rel="alternate" hreflang="es-AR" href={new URL(alternate.es, SITE.url).href} />}
     {alternate?.en && <link rel="alternate" hreflang="en" href={new URL(alternate.en, SITE.url).href} />}
     {alternate?.es && <link rel="alternate" hreflang="x-default" href={new URL(alternate.es, SITE.url).href} />}
@@ -77,20 +87,20 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
     <meta property="og:site_name" content={`${SITE.name} · ${SITE.tagline}`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={es ? 'Luis Rubén Daniele, doble tributo a Luis Miguel' : 'Luis Rubén Daniele, Luis Miguel tribute artist'} />
     <meta property="og:locale" content={es ? 'es_AR' : 'en_US'} />
-    <meta property="og:locale:alternate" content={es ? 'en_US' : 'es_AR'} />
+    {alternate?.es && alternate?.en && <meta property="og:locale:alternate" content={es ? 'en_US' : 'es_AR'} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={es ? 'Luis Rubén Daniele, doble tributo a Luis Miguel' : 'Luis Rubén Daniele, Luis Miguel tribute artist'} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-    <noscript><style>.qq, .contact-form { display: none !important; }</style></noscript>
+    <noscript><style>.qq, .contact-form { display: none !important; } @media (max-width: 1199px) { .menu-toggle { display: none !important; } .header-inner { flex-wrap: wrap; row-gap: 0; } .site-header .nav { display: block !important; order: 3; flex: 1 0 100%; overflow-x: auto; margin-inline: -1.25rem; padding-inline: 1.25rem; border-top: 1px solid var(--line-soft); } }</style></noscript>
   </head>
   <body class:list={{ 'has-hero': overHero }}>
     {intro && (

@@ -1,18 +1,18 @@
 ---
 // Fotograma suelto: copia en blanco y negro con grano de un video del artista (miniatura pública de YouTube),
-// apenas girada, como una foto apoyada sobre la página. Decorativo: va con alt vacío.
+// apenas girada, como una foto apoyada sobre la página. Sin epígrafe es decorativo (alt vacío); con epígrafe lleva alt.
 //   <Still id="l6rwdbWg01Y" frame="hq3" ratio="4 / 5" tilt={3} parallax={10} caption="Archivo: San Telmo, 2009" />
 //   tilt: giro fijo en grados (va en la caja de afuera; GSAP mueve solo la de adentro)
 //   parallax / drift: deriva vertical y giro con el scroll (solo escritorio) · reveal={false}: sin máscara de entrada
 import { videoById, ytThumb, type YtFrame } from '../data/videos';
-interface Props { id: string; frame?: YtFrame; ratio?: string; pos?: string; tilt?: number; parallax?: number; drift?: number; caption?: string; reveal?: boolean; eager?: boolean; class?: string }
-const { id, frame, ratio = '4 / 5', pos = '50% 50%', tilt = 0, parallax = 0, drift = 0, caption, reveal = true, eager = false, class: cls, ...rest } = Astro.props;
+interface Props { id: string; frame?: YtFrame; ratio?: string; pos?: string; tilt?: number; parallax?: number; drift?: number; caption?: string; alt?: string; reveal?: boolean; eager?: boolean; class?: string }
+const { id, frame, ratio = '4 / 5', pos = '50% 50%', tilt = 0, parallax = 0, drift = 0, caption, alt, reveal = true, eager = false, class: cls, ...rest } = Astro.props;
 const v = videoById(id);
 ---
 <div class:list={['still', cls]} style={tilt ? `rotate:${tilt}deg` : undefined} {...rest}>
   <div data-parallax={parallax || undefined} data-parallax-rotate={parallax && drift ? drift : undefined}>
     <figure data-reveal={reveal ? 'mask' : undefined} style={`aspect-ratio:${ratio}`}>
-      <img src={ytThumb(id, frame ?? v.frame ?? 'hqdefault')} alt="" width="480" height="360" loading={eager ? 'eager' : 'lazy'} decoding="async" style={`object-position:${pos}`} />
+      <img src={ytThumb(id, frame ?? v.frame ?? 'hqdefault')} alt={alt ?? (caption ? `Fotograma del video: ${v.titulo}` : '')} width="480" height="360" loading={eager ? 'eager' : 'lazy'} decoding="async" style={`object-position:${pos}`} />
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   </div>

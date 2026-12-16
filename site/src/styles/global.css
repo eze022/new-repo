@@ -259,12 +259,12 @@ p { margin: 0 0 1em; }
 /* Solo subrayado sobre negro, como la mini-consulta del hero. */
 .field input, .field select, .field textarea {
   width: 100%; min-height: 50px; padding: 0.6rem 0; border-radius: 0;
-  background: transparent; border: 0; border-bottom: 1px solid rgba(243, 237, 226, 0.28);
+  background: transparent; border: 0; border-bottom: 1px solid rgba(243, 237, 226, 0.45);
   color: var(--ivory); font: inherit; font-size: 1.05rem; color-scheme: dark;
   transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 .field input::placeholder, .field textarea::placeholder { color: rgba(243, 237, 226, 0.6); }
-.field input:hover, .field select:hover, .field textarea:hover { border-bottom-color: rgba(243, 237, 226, 0.5); }
+.field input:hover, .field select:hover, .field textarea:hover { border-bottom-color: rgba(243, 237, 226, 0.65); }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23C9A961' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.2rem center; padding-right: 1.6rem; cursor: pointer; }
@@ -290,6 +290,8 @@ p { margin: 0 0 1em; }
 
 /* ---------- 9. Movimiento (apoyo de scripts/motion.ts) ---------- */
 /* Nada de esto esconde contenido: los estados de partida los pone el script. */
+/* Teclado: lo que recibe foco nunca queda detrás de una entrada pendiente. */
+.motion-on :is(.reveal, [data-reveal], [data-stagger] > *, [data-head] > *):focus-within { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 
 /* Máscaras de SplitText: aire para no cortar descendentes ni la itálica, sin cambiar el alto del titular.
    En las líneas (bloques) toda la compensación va abajo: márgenes negativos a ambos lados colapsarían entre sí. */

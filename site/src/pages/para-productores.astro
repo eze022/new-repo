@@ -13,13 +13,15 @@ import { waLink } from '../data/site';
 import { CIFRAS } from '../data/cifras';
 import { REPERTORIO, PRENSA } from '../data/contenido';
 import { VIDEOS } from '../data/videos';
-const wa = waLink('Hola Luis Rubén, soy productor/programador y quiero recibir el material de prensa para coordinar una fecha en mi sala. ¿Me lo pasás?', 'productores');
+const WA_PROD = 'Hola Luis Rubén, programo shows y quiero recibir el kit de prensa para evaluar una fecha en mi sala. ¿Me lo pasás?';
+const wa = waLink(WA_PROD, 'productores');
 const indice = [['bio', 'Biografía'], ['datos', 'Datos clave'], ['videos', 'Videos'], ['repertorio', 'Repertorio'], ['prensa', 'Prensa'], ['tecnica', 'Técnica']];
 const kit: [LineIconName, string, string][] = [
   ['image', 'Fotos en alta resolución', 'a pedido'],
   ['spark', 'Logo y gráfica base', 'a pedido'],
   ['clipboard', 'Rider técnico', 'con la propuesta'],
-  ['file', 'Bio ES/EN en texto plano', ''],
+  ['file', 'Bio en texto plano', 'en esta página'],
+  ['file', 'Bio en inglés', 'a pedido'],
   ['play', 'Videos en vivo', 'en esta página'],
 ];
 // Videos apaisados para evaluar el show (los verticales están en /videos).
@@ -29,7 +31,7 @@ const videos = VIDEOS.filter((v) => !v.vertical).slice(0, 6);
   title="Para Productores · EPK Tributo a Luis Miguel | Luis Rubén Daniele"
   description="Material para programadores, casinos y productoras: bio, repertorio, videos, prensa y requerimientos técnicos del tributo a Luis Miguel de Luis Rubén Daniele."
 >
-  <PageHero eyebrow="Para productores" titulo="Un espectáculo con público propio, listo para programar." em="listo para programar." palabra="EPK" texto="Todo lo que necesita un programador para evaluar y anunciar una fecha. El kit descargable con fotos en alta y rider se envía a pedido." cta>
+  <PageHero eyebrow="Para productores" titulo="Un espectáculo con público propio, listo para programar." em="listo para programar." palabra="EPK" texto="Todo lo que necesita un programador para evaluar y anunciar una fecha. El kit con fotos en alta y rider se envía a pedido." cta>
     <div class="btn-row">
       <a class="btn" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="epk"><Icons name="whatsapp" />Pedir el kit de prensa</a>
       <a class="btn btn--ghost" href="#bio">Ver el material <Icons name="arrow" /></a>
@@ -64,7 +66,7 @@ const videos = VIDEOS.filter((v) => !v.vertical).slice(0, 6);
             <p id="bio-texto">Luis Rubén Daniele es doble y tributo a Luis Miguel desde mediados de los años 90: más de 25 años de shows en casinos, salones y televisión de la Argentina. Nacido en Mendoza, convirtió un parecido descubierto en 1994 en un espectáculo que recorre las épocas del Sol de México con voz en vivo, puesta elegante y un cierre que levanta al público. Agotó localidades en Trilenium Casino, fue convocado por Telefe y Revista Para Ti le dedicó una nota por sus 28 años de carrera. Luis Rubén Daniele es un artista tributo independiente, sin vinculación con Luis Miguel ni su equipo.</p>
             <div class="sheet-foot">
               <p>Texto listo para gacetillas. Versión en inglés y variantes más cortas a pedido.</p>
-              <button type="button" class="btn btn--ghost btn--sm sheet-copy" data-copy="#bio-texto" data-done="Texto copiado" hidden><LineIcon name="clipboard" size={18} /><span>Copiar el texto</span></button>
+              <button type="button" class="btn btn--ghost btn--sm sheet-copy" data-copy="#bio-texto" data-done="Texto copiado" hidden><LineIcon name="clipboard" size={18} /><span>Copiar el texto</span></button><span class="sr-only" role="status" data-copy-status></span>
             </div>
           </div>
 
@@ -82,7 +84,7 @@ const videos = VIDEOS.filter((v) => !v.vertical).slice(0, 6);
           <ul class="kit">
             {kit.map(([icon, nombre, estado]) => <li><LineIcon name={icon} /><span>{nombre}</span>{estado && <span class="tag tag--muted">{estado}</span>}</li>)}
           </ul>
-          <a class="btn kit-btn" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="epk-rider"><Icons name="whatsapp" />Solicitar por WhatsApp</a>
+          <a class="btn kit-btn" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="epk-rider"><Icons name="whatsapp" />Pedir el kit de prensa</a>
           <Disclaimer compact />
         </aside>
       </div>
@@ -132,12 +134,12 @@ const videos = VIDEOS.filter((v) => !v.vertical).slice(0, 6);
       </div>
       <dl class="spec reveal">
         <div><dt>Rider técnico</dt><dd>Sonido, iluminación, camarín y tiempos de prueba: se envía junto con la propuesta para cada sala.</dd></div>
-        <div><dt>SADAIC</dt><dd>Derechos de ejecución pública: a cargo del organizador o la sala, como con cualquier espectáculo musical. Los eventos privados están exentos.</dd></div>
+        <div><dt>SADAIC</dt><dd>Derechos de ejecución pública: a cargo del organizador o la sala, como con cualquier espectáculo musical.</dd></div>
       </dl>
     </div>
   </section>
 
-  <CtaBand titulo="Programemos una fecha." texto="Escribinos con sala, ciudad y fecha tentativa y te enviamos material y condiciones." />
+  <CtaBand titulo="Programemos una fecha." texto="Escribinos con sala, ciudad y fecha tentativa y te enviamos material y condiciones." waText={WA_PROD} />
 </Base>
 <style>
   /* Índice */
@@ -224,9 +226,11 @@ const videos = VIDEOS.filter((v) => !v.vertical).slice(0, 6);
       try {
         await navigator.clipboard.writeText((source.textContent || '').trim());
         label.textContent = btn.dataset.done || original;
+        const st = btn.parentElement?.querySelector('[data-copy-status]');
+        if (st) st.textContent = btn.dataset.done || '';
         btn.classList.add('is-done');
         clearTimeout(t);
-        t = window.setTimeout(() => { label.textContent = original; btn.classList.remove('is-done'); }, 2600);
+        t = window.setTimeout(() => { label.textContent = original; btn.classList.remove('is-done'); if (st) st.textContent = ''; }, 2600);
       } catch { /* sin permiso: el texto se puede seleccionar a mano */ }
     });
   });

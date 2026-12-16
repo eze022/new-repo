@@ -5,10 +5,11 @@
 // sin JS o con movimiento reducido se ve completo y quieto.
 //   <PageHero eyebrow="El show" titulo="Una noche con los clásicos, cantados en vivo." em="cantados en vivo." texto="…" />
 //   em: tramo del titular que va en itálica dorada · palabra: texto gigante de fondo (false lo quita)
+//   compact: cabecera baja para páginas de trámite
 //   cta: la ranura trae el botón dorado de WhatsApp (la barra fija del celular espera a que salga de pantalla)
 //   Ranura "media": un fotograma (components/Still.astro) a la derecha, solo en pantallas anchas.
-interface Props { eyebrow: string; titulo: string; texto?: string; em?: string; palabra?: string | false; cta?: boolean }
-const { eyebrow, titulo, texto, em, palabra, cta = false } = Astro.props;
+interface Props { eyebrow: string; titulo: string; texto?: string; em?: string; palabra?: string | false; cta?: boolean; compact?: boolean }
+const { eyebrow, titulo, texto, em, palabra, cta = false, compact = false } = Astro.props;
 const giant = palabra === false ? '' : (palabra ?? eyebrow.split('·').pop()!.trim());
 // Palabras del titular, marcando las que caen dentro del tramo destacado.
 const at = em ? titulo.indexOf(em) : -1;
@@ -19,7 +20,7 @@ const words = titulo.split(/\s+/).filter(Boolean).map((text) => {
   return { text, em: at >= 0 && start >= at && start < at + em!.length };
 });
 ---
-<section class="page-hero" data-spotlight="72 18">
+<section class:list={['page-hero', { compact }]} data-spotlight="72 18">
   <div class="ph-bg" aria-hidden="true">
     <span class="ph-beam ph-beam-1"></span>
     <span class="ph-beam ph-beam-2"></span>
@@ -40,6 +41,9 @@ const words = titulo.split(/\s+/).filter(Boolean).map((text) => {
 </section>
 <style>
   .page-hero { overflow: hidden; margin-top: calc(var(--header-h) * -1); padding: calc(var(--header-h) + clamp(3.5rem, 8vw, 6.5rem)) 0 clamp(4.25rem, 10.5vw, 9.25rem); min-height: clamp(440px, 66svh, 700px); display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-deep) 55%, var(--bg) 100%); }
+  /* Variante compacta para páginas de trámite (contacto, preguntas, legales): el contenido arranca en la primera pantalla. */
+  .page-hero.compact { min-height: 0; padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .page-hero.compact + :global(.section) { padding-top: clamp(2rem, 4vw, 3.5rem); }
   .ph-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
   .ph-bg .stage-light, .ph-bg .film-grain { z-index: auto; }
   .ph-beam { position: absolute; top: -34%; width: min(46vw, 640px); height: 170%; transform-origin: 50% 0; background: radial-gradient(ellipse 50% 76% at 50% 0, rgba(227, 201, 138, 0.44), rgba(227, 201, 138, 0.12) 48%, rgba(227, 201, 138, 0) 100%); opacity: 0.3; }

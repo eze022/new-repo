@@ -22,9 +22,9 @@ const t = es
     }
   : {
       eyebrow: 'Luis Rubén Daniele · Buenos Aires',
-      l1: 'The Luis Miguel tribute', l2a: 'that ', l2em: 'sounds and looks', l3: 'like the original.',
+      l1: 'The Luis Miguel tribute', l2a: 'that ', l2em: 'looks and sounds', l3: 'like the original.',
       lead: 'A Luis Miguel tribute artist with more than 25 years on Argentine stages. Sold‑out dinner shows, corporate galas and private celebrations. International bookings considered.',
-      cta: 'Check your date', play: 'Watch the show', playTitle: 'Live at Trilenium Casino, Tigre',
+      cta: 'Check availability', play: 'Watch the show', playTitle: 'Live at Trilenium Casino, Tigre',
       doors: [['Dinner shows', '#cena-show'], ['Corporate events', '#eventos-corporativos'], ['Private parties', '#eventos-privados']],
       doorsLabel: 'Choose your kind of event', doorsLead: 'For', credit: 'Image: live at Trilenium Casino · TL Producciones', pause: 'Pause background motion', resume: 'Resume background motion',
     };
@@ -40,7 +40,7 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
     ) : (
       <picture>
         <source type="image/webp" srcset={HERO.posterWebp} />
-        <img class="hero-media" src={HERO.poster} alt="" width="1280" height="720" fetchpriority="high" decoding="async" />
+        <img class="hero-media" src={HERO.poster} alt={es ? 'Luis Rubén Daniele en vivo en Trilenium Casino' : 'Luis Rubén Daniele live at Trilenium Casino'} width="1280" height="720" fetchpriority="high" decoding="async" />
       </picture>
     )}
     <span class="veil"></span>
@@ -63,10 +63,10 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
       <p class="lead hero-in" style="--d:2">{t.lead}</p>
       <div class="hero-cta hero-in" style="--d:3" data-cta-anchor>
         <a class="btn btn--lg" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'hero')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="hero"><Icons name="whatsapp" />{t.cta}</a>
-        <button type="button" class="play" data-lightbox={HERO.youtubeId} data-lightbox-title={t.playTitle} data-track="video_open" data-place="hero">
+        <a class="play" href={`https://www.youtube.com/watch?v=${HERO.youtubeId}`} target="_blank" rel="noopener" data-lightbox={HERO.youtubeId} data-lightbox-title={t.playTitle} data-track="video_open" data-place="hero">
           <span class="play-ring" aria-hidden="true"><Icons name="play" /></span>
           <span>{t.play}</span>
-        </button>
+        </a>
       </div>
       <p class="cta-note hero-in" style="--d:4">{note.map((n) => <span>{n}</span>)}</p>
       {/* Puertas por audiencia: llevan a la oferta de cada tipo de evento (más abajo en la portada). */}
@@ -76,14 +76,12 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
           {t.doors.map(([label, href]) => <li><a href={href}>{label}<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 1.5v9M2.2 6.8 6 10.5l3.8-3.7" /></svg></a></li>)}
         </ul>
       </nav>
+      {/* El aviso de tributo va dentro del primer pantallazo, junto al texto. */}
+      <div class="hero-legal hero-in" style="--d:7"><Disclaimer lang={lang} compact /></div>
     </div>
     <div class="hero-side hero-in" style="--d:5">
       <QuickQuote lang={lang} />
     </div>
-  </div>
-
-  <div class="container hero-foot hero-in" style="--d:7">
-    <Disclaimer lang={lang} compact />
   </div>
 
   <p class="giant" aria-hidden="true">Luis Rubén Daniele</p>
@@ -120,7 +118,7 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
   .kinetic em { font-style: italic; font-weight: 400; color: var(--gold-2); padding-right: 0.06em; }
   .lead { margin-bottom: 1.75rem; max-width: 50ch; color: var(--ivory-2); }
   .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
-  .play { display: inline-flex; align-items: center; gap: 0.85rem; background: none; border: 0; padding: 0.25rem 0.5rem 0.25rem 0; min-height: 56px; color: var(--ivory); font: inherit; font-weight: 600; font-size: 1rem; cursor: pointer; }
+  .play { display: inline-flex; align-items: center; gap: 0.85rem; text-decoration: none; background: none; border: 0; padding: 0.25rem 0.5rem 0.25rem 0; min-height: 56px; color: var(--ivory); font: inherit; font-weight: 600; font-size: 1rem; cursor: pointer; }
   .play-ring { position: relative; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold-2); background: rgba(11, 11, 15, 0.45); transition: background 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease); }
   .play-ring :global(.icon) { width: 20px; height: 20px; margin-left: 3px; }
   .play-ring::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--gold); opacity: 0; }
@@ -158,6 +156,8 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
     /* Relleno hacia atrás: al terminar no queda ninguna animación activa (el desenfoque de la tarjeta necesita ver la foto). */
     .kinetic .line > span { animation: line-up 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--intro-d, 0s) + 0.2s + var(--i) * 0.12s) backwards; }
     .hero-in { animation: fade-up 0.8s var(--ease) calc(var(--intro-d, 0s) + 0.3s + var(--d) * 0.09s) backwards; }
+    /* El párrafo es el elemento más grande del primer pantallazo: arranca apenas visible para que cuente como pintado (LCP). */
+    .lead.hero-in { animation-name: lead-in; }
     .beam-1 { animation: sway-a 13s ease-in-out infinite alternate; }
     .beam-2 { animation: sway-b 17s ease-in-out infinite alternate; }
     .giant { animation: giant-in 2s var(--ease) calc(var(--intro-d, 0s) + 0.3s) backwards; }
@@ -170,6 +170,7 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
   @keyframes kenburns { from { transform: scale(1.03) translate3d(0, 0, 0); } to { transform: scale(1.1) translate3d(-1.2%, -0.8%, 0); } }
   @keyframes line-up { from { transform: translateY(112%); } }
   @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes lead-in { from { opacity: 0.01; transform: translateY(18px); } }
   @keyframes sway-a { from { transform: rotate(16deg); } to { transform: rotate(9deg); } }
   @keyframes sway-b { from { transform: rotate(-12deg); } to { transform: rotate(-5deg); } }
   @keyframes giant-in { from { opacity: 0; transform: scaleX(1.06); } }
@@ -211,6 +212,7 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
   }
   /* Celulares: el nombre gigante queda entero por encima del ticket que pisa el borde del hero. */
   @media (max-width: 700px) { .hero { padding-bottom: calc(10vw + 3.1rem); } .giant { bottom: calc(1.5rem + 0.04em); } }
+  .hero-legal { margin-top: 1.25rem; max-width: 62ch; }
 </style>
 
 <script>

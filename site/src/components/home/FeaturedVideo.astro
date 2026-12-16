@@ -29,7 +29,7 @@ const t = es
         <img src={HERO.poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
       </picture>
       <span class="fv-veil" aria-hidden="true"></span>
-      <a class="fv-hit" href={ytWatch(main.id)} data-lightbox={main.id} data-lightbox-title={main.titulo} data-track="video_open" data-place="home-destacado" aria-label={`${t.label}: ${main.titulo}`}>
+      <a class="fv-hit" href={ytWatch(main.id)} data-lightbox={main.id} data-lightbox-title={main.titulo} data-track="video_open" data-place="home-destacado" aria-label={`${t.play}: ${main.titulo}`}>
         <span class="fv-ring" aria-hidden="true"><Icons name="play" /></span>
         <span class="fv-play" aria-hidden="true">{t.play}</span>
       </a>
@@ -71,7 +71,9 @@ const t = es
   .fv-veil::after { content: ''; position: absolute; inset: 0; background-image: var(--grain); opacity: 0.12; mix-blend-mode: overlay; }
   /* Toda la tarjeta es el botón de reproducir. */
   .fv-hit { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; color: var(--ivory); }
-  .fv-hit:focus-visible { outline-offset: -6px; border-radius: var(--radius-lg); }
+  /* El foco se dibuja en el anillo: el contorno del enlace quedaría recortado por la máscara de la tarjeta. */
+  .fv-hit:focus-visible { outline: none; }
+  .fv-hit:focus-visible .fv-ring { outline: 2px solid var(--gold-2); outline-offset: 8px; }
   .fv-ring { position: relative; width: clamp(76px, 8vw, 104px); height: clamp(76px, 8vw, 104px); display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--gold); background: rgba(11, 11, 15, 0.5); color: var(--gold-2); transition: background 0.4s var(--ease), color 0.4s var(--ease), scale 0.5s var(--ease); }
   .fv-ring :global(.icon) { width: 30%; height: 30%; margin-left: 5%; }
   .fv-ring::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid rgba(227, 201, 138, 0.3); transition: inset 0.5s var(--ease), opacity 0.5s var(--ease); }

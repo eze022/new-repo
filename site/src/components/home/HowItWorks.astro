@@ -6,8 +6,9 @@ import Steps from '../Steps.astro';
 import { FAQ } from '../../data/contenido';
 import { FAQ_EN } from '../../data/en';
 import { CTA_NOTE, waLink, WA_DEFAULT_ES, WA_DEFAULT_EN } from '../../data/site';
-interface Props { lang?: 'es' | 'en' }
-const { lang = 'es' } = Astro.props;
+// place: origen que se registra en el clic · cta={false}: sin botón propio (cuando la banda final viene enseguida).
+interface Props { lang?: 'es' | 'en'; place?: string; cta?: boolean }
+const { lang = 'es', place = 'home-pasos', cta = true } = Astro.props;
 const es = lang !== 'en';
 // Precio, duración, técnica, viajes y entrada sorpresa: lo que se pregunta antes de contratar.
 const ELEGIDAS = ['¿De qué depende el precio?', '¿Cuánto dura el show?', '¿Qué se necesita de sonido e iluminación?', '¿Hacen shows fuera de Buenos Aires?', '¿Se puede hacer una entrada sorpresa?'];
@@ -25,10 +26,12 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
         {es ? <h2>De la consulta a la fecha, en <em>tres pasos</em>.</h2> : <h2>From first message to your date, in <em>three steps</em>.</h2>}
       </div>
       <div class="how-list"><Steps lang={lang} /></div>
-      <div class="how-cta reveal">
-        <a class="btn btn--lg" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, 'home-pasos')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="home-pasos"><Icons name="whatsapp" />{t.cta}</a>
-        <p class="cta-note">{note.map((n) => <span>{n}</span>)}</p>
-      </div>
+      {cta && (
+        <div class="how-cta reveal">
+          <a class="btn btn--lg" href={waLink(es ? WA_DEFAULT_ES : WA_DEFAULT_EN, place)} target="_blank" rel="noopener" data-track="whatsapp_click" data-place={place}><Icons name="whatsapp" />{t.cta}</a>
+          <p class="cta-note">{note.map((n) => <span>{n}</span>)}</p>
+        </div>
+      )}
     </div>
     <div class="how-faq">
       <div data-head>

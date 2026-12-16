@@ -22,7 +22,7 @@ const nav = lang === 'en' ? navEn : navEs;
 // El menú móvil suma Contacto solo si la lista no lo trae ya.
 const hasContact = nav.some((n) => /\/(contact|contacto)$/.test(n.href));
 const home = lang === 'en' ? '/en' : '/';
-const cta = lang === 'en' ? 'Check your date' : 'Consultar fecha';
+const cta = lang === 'en' ? 'Check availability' : 'Consultar fecha';
 const waText = lang === 'en' ? WA_DEFAULT_EN : WA_DEFAULT_ES;
 const wa = waLink(waText, 'header');
 const waMenu = waLink(waText, 'menu');
@@ -45,7 +45,7 @@ const altHref = lang === 'en' ? (alternate?.es ?? '/') : (alternate?.en ?? '/en'
     <div class="header-actions">
       <a class="lang" href={altHref} lang={lang === 'en' ? 'es' : 'en'} hreflang={lang === 'en' ? 'es' : 'en'} aria-label={lang === 'en' ? 'ES, versión en español' : 'EN, English version'}>{lang === 'en' ? 'ES' : 'EN'}</a>
       <a class="btn btn--sm header-cta" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="header"><Icons name="whatsapp" />{cta}</a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label={lang === 'en' ? 'Open menu' : 'Abrir menú'}>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label={lang === 'en' ? 'Menu' : 'Menú'}>
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -120,6 +120,8 @@ const altHref = lang === 'en' ? (alternate?.es ?? '/') : (alternate?.en ?? '/en'
     .brand-sub { font-size: 0.6rem; letter-spacing: 0.1em; }
   }
   @media (max-width: 359px) { .brand-sub { display: none; } }
+  /* Con un CTA dorado propio de la página a la vista, el del header cede el protagonismo. */
+  :global(html.cta-in-view) .header-cta { --btn-bg: transparent; --btn-fg: var(--ivory); border-color: rgba(243, 237, 226, 0.28); box-shadow: none; }
 </style>
 
 <script>
@@ -130,8 +132,12 @@ const altHref = lang === 'en' ? (alternate?.es ?? '/') : (alternate?.en ?? '/en'
     btn.setAttribute('aria-expanded', String(open));
     menu.hidden = !open;
     document.documentElement.classList.toggle('menu-open', open);
+    // Con el menú abierto, el foco no puede irse a la página que queda tapada.
+    document.querySelectorAll<HTMLElement>('main, .site-footer, .mbar').forEach((el) => { el.inert = open; });
   };
   btn?.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); } });
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  // Si la ventana se agranda con el menú abierto, se cierra solo (el botón deja de existir en escritorio).
+  window.matchMedia('(min-width: 1200px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 </script>

@@ -26,10 +26,10 @@ const epocas = REPERTORIO.map((r, i) => {
 const t = es
   ? { id: 'repertorio', eyebrow: 'Repertorio', track: 'Repertorio por épocas: lista horizontal, se recorre con las flechas', tema: ['tema', 'temas'], hint: 'Deslizá', epoca: 'Época',
       end: 'El setlist se arma con el organizador para cada evento.', end2: 'Selección publicada. Se aceptan temas a pedido.', cta: 'Consultar fecha',
-      msg: 'Hola Luis Rubén, estuve viendo el repertorio y quiero consultar disponibilidad y precio del show para un evento. ¿Me contás cómo cotizás?' }
+      msg: 'Hola Luis Rubén, estuve viendo el repertorio y quiero consultar disponibilidad y precio del show para mi evento. ¿Qué datos necesitás para cotizar?' }
   : { id: 'repertoire', eyebrow: 'Repertoire', track: 'Repertoire by era: horizontal list, use the arrow keys', tema: ['song', 'songs'], hint: 'Swipe', epoca: 'Era',
-      end: 'The setlist is agreed with the organizer for each event.', end2: 'Published selection. Requests are welcome.', cta: 'Check your date',
-      msg: 'Hi Luis Rubén, I have been looking at the repertoire and would like to check availability and pricing for your show for an event. Could you tell me how you quote?' };
+      end: 'The setlist is agreed with the organiser for each event.', end2: 'Published selection. Requests are welcome.', cta: 'Check availability',
+      msg: "Hi Luis Rubén, I've been looking at the repertoire and I'd like to check availability and pricing for your show at my event. What details do you need to send me a quote?" };
 ---
 <section class="pin-x setlist" id={t.id} data-pin-x data-pin-speed="2.3" aria-labelledby="set-title">
   <div class="pin-x-stage">
