@@ -46,7 +46,7 @@ const t = es
 
     <div class="offer-grid" data-stagger="0.12">
       {ofertas.map((f, i) => (
-        <article class="card offer" id={f.slug} aria-labelledby={`of-${f.slug}`}>
+        <article class="card offer" data-tilt id={f.slug} aria-labelledby={`of-${f.slug}`}>
           <header class="offer-top">
             <span class="offer-n" aria-hidden="true">0{i + 1}</span>
             <p class="offer-dur"><span class="sr-only">{t.dur}: </span><strong>{f.duracionCorta.replace(/\s*min$/, '')}</strong> min<small aria-hidden="true">{t.dur}</small></p>

@@ -344,25 +344,40 @@ html.lenis { scroll-behavior: auto !important; }
 .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 
-/* ---------- 10. Apertura "se enciende la sala" ---------- */
+/* ---------- 10. Apertura "se abre el telón" ---------- */
 /* Solo en la home, primera página de la sesión: la clase .intro-on (en <html>) la decide el script en línea del <head>.
-   El telón sube con una animación CSS: no depende del paquete de movimiento. Sin JS o con movimiento
-   reducido nunca se muestra. --intro-d retrasa la entrada del hero para que no se pisen. */
+   Dos paños de terciopelo se recogen hacia los costados (CSS puro: no depende del paquete de movimiento). Sin JS o
+   con movimiento reducido nunca se muestra. --intro-d retrasa la entrada del hero para que no se pisen. */
 .intro { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  /* Duración total: 1,1 s. El texto del hero empieza cuando el telón ya está subiendo. */
-  html.intro-on { --intro-d: 0.66s; }
-  /* El telón sube entero (transform) con un filete dorado en el borde inferior. */
-  html.intro-on .intro { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 1.1rem; padding: 1.5rem; background: var(--bg-deep); box-shadow: 0 1px 0 var(--gold-2), 0 18px 60px rgba(0, 0, 0, 0.6); animation: intro-open 0.48s cubic-bezier(0.7, 0, 0.2, 1) 0.62s forwards; }
-  .intro-name { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(2.1rem, 6.6vw, 4.6rem); line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; color: var(--gold-2); animation: intro-name 1.1s var(--ease) both; }
+  /* Duración total: 2 s. El nombre aparece, el telón se abre y el hero entra mientras se recoge. */
+  html.intro-on { --intro-d: 1.05s; }
+  html.intro-on .intro { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 1.1rem; padding: 1.5rem; pointer-events: none; animation: intro-gone 0.01s linear 2.05s forwards; }
+  /* Paños: pliegues verticales y un filete dorado en el borde que se encuentra en el centro. */
+  .intro-c { position: absolute; top: 0; bottom: 0; width: 50.5%; background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.62)),
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.62) 0, rgba(0, 0, 0, 0.08) 2.4vw, rgba(255, 196, 176, 0.1) 3.6vw, rgba(0, 0, 0, 0.1) 4.8vw, rgba(0, 0, 0, 0.62) 7vw),
+      linear-gradient(180deg, #4a121d 0%, #340c14 55%, #1c070b 100%);
+    box-shadow: 0 0 80px rgba(0, 0, 0, 0.8); }
+  .intro-c::after { content: ''; position: absolute; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, rgba(227, 201, 138, 0), var(--gold-2) 18%, var(--gold) 82%, rgba(201, 169, 97, 0)); opacity: 0.75; }
+  .intro-c--l { left: 0; transform-origin: 0 50%; animation: curtain 1.1s cubic-bezier(0.76, 0, 0.18, 1) 0.92s forwards; }
+  .intro-c--l::after { right: 0; }
+  .intro-c--r { right: 0; transform-origin: 100% 50%; animation: curtain 1.1s cubic-bezier(0.76, 0, 0.18, 1) 0.92s forwards; }
+  .intro-c--r::after { left: 0; }
+  /* Foco sobre el nombre. */
+  .intro-glow { position: absolute; left: 50%; top: 50%; width: min(120vw, 1100px); aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, rgba(227, 201, 138, 0.2), rgba(227, 201, 138, 0.05) 45%, rgba(227, 201, 138, 0) 70%); animation: intro-glow 1.5s var(--ease) both; }
+  .intro-name { position: relative; margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(2.1rem, 6.6vw, 4.6rem); line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; color: var(--gold-2); text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6); animation: intro-name 1.5s var(--ease) both; }
   .intro-name em { font-style: italic; font-weight: 400; }
-  .intro-rule { width: min(62vw, 420px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform-origin: 50% 50%; animation: intro-rule 0.7s var(--ease) 0.05s both, intro-out 0.3s ease-in 0.62s forwards; }
+  .intro-rule { position: relative; width: min(62vw, 420px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform-origin: 50% 50%; animation: intro-rule 0.8s var(--ease) 0.1s both, intro-out 0.3s ease-in 0.95s forwards; }
   @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    .intro-name { background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold-2) 40%, #fffbea 50%, rgba(201, 169, 97, 0.16) 60%, rgba(201, 169, 97, 0.16) 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: intro-name 1.1s var(--ease) both, intro-sweep 0.78s cubic-bezier(0.4, 0, 0.2, 1) 0.04s both; }
+    .intro-name { text-shadow: none; background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold-2) 40%, #fffbea 50%, rgba(227, 201, 138, 0.3) 60%, rgba(227, 201, 138, 0.3) 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: intro-name 1.5s var(--ease) both, intro-sweep 0.95s cubic-bezier(0.4, 0, 0.2, 1) 0.08s both; }
   }
 }
-@keyframes intro-open { to { transform: translateY(-101%); visibility: hidden; } }
-@keyframes intro-name { 0% { opacity: 0; transform: translateY(14px); } 22% { opacity: 1; transform: none; } 58% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-46px); } }
+/* El paño se recoge hacia su costado: los pliegues se juntan a medida que se abre. */
+@keyframes curtain { 80% { opacity: 1; } to { transform: scaleX(0); opacity: 0; } }
+@keyframes intro-gone { to { opacity: 0; visibility: hidden; } }
+@keyframes intro-glow { 0% { opacity: 0; scale: 0.7; } 30% { opacity: 1; scale: 1; } 62% { opacity: 1; } 100% { opacity: 0; scale: 1.25; } }
+@keyframes intro-name { 0% { opacity: 0; transform: translateY(14px); } 18% { opacity: 1; transform: none; } 60% { opacity: 1; transform: none; } 84% { opacity: 0; transform: scale(1.04); } 100% { opacity: 0; transform: scale(1.04); } }
 @keyframes intro-rule { from { transform: scaleX(0); opacity: 0; } }
 @keyframes intro-out { to { opacity: 0; } }
 @keyframes intro-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
@@ -419,3 +434,28 @@ html.lenis { scroll-behavior: auto !important; }
   .mbar .mbar-cell { min-height: 46px !important; font-size: 0.92rem !important; }
   .site-footer { padding-bottom: calc(46px + env(safe-area-inset-bottom, 0px)) !important; }
 }
+
+/* ---------- 13. Efectos de sala (apoyo de scripts/gala.ts) ---------- */
+/* Polvo dorado: el canvas lo crea el script dentro de un fondo decorativo con data-dust. */
+.dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.9; }
+
+/* Cursor de sala: anillo dorado que acompaña al puntero. Solo existe con mouse y con movimiento permitido. */
+.cur { position: fixed; left: 0; top: 0; z-index: 300; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+.cur.is-on { opacity: 1; }
+.cur-ring { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(227, 201, 138, 0.7); background: rgba(227, 201, 138, 0); transition: scale 0.45s var(--ease), background 0.35s var(--ease), border-color 0.35s var(--ease), opacity 0.3s; }
+.cur-label { position: absolute; left: -40px; top: -9px; width: 80px; text-align: center; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; line-height: 18px; color: #15120a; opacity: 0; scale: 0.6; transition: opacity 0.3s, scale 0.45s var(--ease); }
+.cur.is-link .cur-ring { scale: 1.7; background: rgba(227, 201, 138, 0.1); border-color: rgba(227, 201, 138, 0.95); }
+.cur.is-video .cur-ring { scale: 2.7; background: var(--gold-2); border-color: var(--gold-2); }
+.cur.is-video .cur-label { opacity: 1; scale: 1; }
+.cur.is-text .cur-ring { opacity: 0; }
+.cur.is-down .cur-ring { scale: 0.8; }
+.cur.is-down.is-video .cur-ring { scale: 2.4; }
+html:has(dialog[open]) .cur, html.menu-open .cur { display: none; }
+@media print { .cur { display: none; } }
+
+/* Tarjetas con profundidad: se inclinan hacia el cursor y un brillo lo sigue por el borde y la superficie. */
+.gala-on [data-tilt] { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform 0.9s var(--ease), border-color 0.5s var(--ease), translate 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.gala-on [data-tilt].is-tilting { transition: transform 0.18s linear, border-color 0.5s var(--ease), translate 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.gala-on .card[data-tilt]::after { background: radial-gradient(340px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 244, 214, 0.95), rgba(201, 169, 97, 0.5) 40%, rgba(201, 169, 97, 0.12) 75%); }
+.gala-on .card[data-tilt]::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 0%), rgba(227, 201, 138, 0.1), rgba(227, 201, 138, 0) 60%); transition: opacity 0.5s var(--ease); }
+.gala-on .card[data-tilt].is-tilting::before { opacity: 1; }

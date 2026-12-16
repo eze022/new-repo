@@ -1,0 +1,32 @@
+---
+// Banda cinética: dos renglones de tipografía gigante que se cruzan en sentidos opuestos mientras se scrollea
+// (scripts/gala.ts mueve --kx de 0 a 1). Es decorativa (aria-hidden): repite los formatos y temas que la página
+// ya nombra en texto normal. Sin JS o con movimiento reducido queda quieta.
+import { FORMATOS } from '../../data/formatos';
+import { FORMATOS_EN } from '../../data/en';
+import { REPERTORIO } from '../../data/contenido';
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const es = lang !== 'en';
+const formatos = FORMATOS.map((f) => (es ? f.nombre : (FORMATOS_EN as Record<string, { nombre?: string }>)[f.slug]?.nombre ?? f.nombre));
+const temas = REPERTORIO.flatMap((e) => e.temas).filter((t) => t.length > 3).slice(0, 9);
+---
+<div class="kband" data-kinetic aria-hidden="true">
+  <p class="krow krow--a">{[...formatos, ...formatos].map((x) => <span>{x}</span>)}</p>
+  <p class="krow krow--b" lang={es ? undefined : 'es'}>{temas.map((x) => <span>{x}</span>)}</p>
+</div>
+<style>
+  .kband { --kx: 0.5; position: relative; overflow: hidden; padding: clamp(2.5rem, 6vw, 5.5rem) 0; background: var(--bg-deep); border-block: 1px solid var(--line-soft); }
+  .kband::before, .kband::after { content: ''; position: absolute; top: 0; bottom: 0; z-index: 1; width: 14vw; pointer-events: none; }
+  .kband::before { left: 0; background: linear-gradient(90deg, var(--bg-deep), transparent); }
+  .kband::after { right: 0; background: linear-gradient(270deg, var(--bg-deep), transparent); }
+  .krow { display: flex; align-items: center; width: max-content; margin: 0; white-space: nowrap; font-family: var(--serif); font-weight: 500; line-height: 1.02; letter-spacing: -0.02em; will-change: transform; }
+  .krow span { display: inline-flex; align-items: center; }
+  .krow span::after { content: ''; flex: none; width: 0.16em; height: 0.16em; margin: 0 0.5em; border: 1px solid var(--gold); transform: rotate(45deg); }
+  /* Renglón de arriba: formatos, en filete dorado. Va hacia la izquierda. */
+  .krow--a { font-size: clamp(3.4rem, 10.5vw, 9.5rem); text-transform: uppercase; color: var(--bg-deep); paint-order: stroke fill; -webkit-text-stroke: 1.5px rgba(201, 169, 97, 0.55); transform: translate3d(calc(var(--kx) * -38%), 0, 0); }
+  /* Renglón de abajo: temas del repertorio, en itálica marfil. Va hacia la derecha. */
+  .krow--b { margin-top: clamp(0.4rem, 1.2vw, 1rem); font-size: clamp(2.2rem, 6.4vw, 5.6rem); font-style: italic; font-weight: 400; color: var(--ivory); opacity: 0.86; transform: translate3d(calc(-46% + var(--kx) * 34%), 0, 0); }
+  @supports not (-webkit-text-stroke: 1px black) { .krow--a { color: rgba(201, 169, 97, 0.3); } }
+  @media (forced-colors: active) { .kband { display: none; } }
+</style>

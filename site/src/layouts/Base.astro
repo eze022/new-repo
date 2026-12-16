@@ -105,6 +105,8 @@ const ld = [org, ...crumbs, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [json
   <body class:list={{ 'has-hero': overHero }}>
     {intro && (
       <div class="intro" aria-hidden="true">
+        <span class="intro-c intro-c--l"></span><span class="intro-c intro-c--r"></span>
+        <span class="intro-glow"></span>
         <p class="intro-name">Luis Rubén <em>Daniele</em></p>
         <span class="intro-rule"></span>
       </div>
@@ -144,6 +146,8 @@ const ld = [org, ...crumbs, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [json
       // Movimiento (GSAP + Lenis): módulo diferido, no bloquea el primer pintado. Si no carga o falla,
       // la página queda completa y quieta. Documentado en src/scripts/motion.ts.
       import '../scripts/motion.ts';
+      // Efectos de sala (polvo dorado, cursor, tarjetas con profundidad, banda cinética). Ver src/scripts/gala.ts.
+      import '../scripts/gala.ts';
     </script>
   </body>
 </html>

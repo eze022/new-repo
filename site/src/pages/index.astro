@@ -14,6 +14,7 @@ import Setlist from '../components/home/Setlist.astro';
 import Voices from '../components/home/Voices.astro';
 import HowItWorks from '../components/home/HowItWorks.astro';
 import Story from '../components/home/Story.astro';
+import KineticBand from '../components/home/KineticBand.astro';
 import { SITE, HERO } from '../data/site';
 
 const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: `${SITE.name} · ${SITE.tagline}`, url: `${SITE.url}/`, inLanguage: 'es-AR', publisher: { '@id': `${SITE.url}/#artist` } };
@@ -37,5 +38,6 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `$
   <Voices />
   <HowItWorks />
   <Story />
+  <KineticBand />
   <CtaBand />
 </Base>

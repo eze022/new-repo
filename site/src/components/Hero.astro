@@ -30,8 +30,8 @@ const t = es
     };
 const note = es ? CTA_NOTE.es : CTA_NOTE.en;
 ---
-<section class="hero" data-hero data-spotlight="70 36">
-  <div class="hero-bg" aria-hidden="true">
+<section class="hero" data-hero data-depth data-spotlight="70 36">
+  <div class="hero-bg" aria-hidden="true" data-dust>
     {hasVideo ? (
       <video class="hero-media" muted loop playsinline preload="none" poster={HERO.poster} data-hero-video>
         {HERO.videoWebm && <source src={HERO.videoWebm} type="video/webm" />}
@@ -213,6 +213,11 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
   /* Celulares: el nombre gigante queda entero por encima del ticket que pisa el borde del hero. */
   @media (max-width: 700px) { .hero { padding-bottom: calc(10vw + 3.1rem); } .giant { bottom: calc(1.5rem + 0.04em); } }
   .hero-legal { margin-top: 1.25rem; max-width: 62ch; }
+  /* Profundidad: el fondo, las luces y el nombre gigante se corren apenas con el cursor (scripts/gala.ts mueve --px / --py). */
+  :global(.gala-on) .hero-media { translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -9px); transition: translate 1.1s var(--ease); }
+  :global(.gala-on) .beam { translate: calc(var(--px, 0) * 26px) 0; transition: translate 1.4s var(--ease); }
+  :global(.gala-on) .giant { translate: calc(var(--px, 0) * 16px) 0; transition: translate 1.2s var(--ease); }
+  .hero-bg :global(.dust) { z-index: 1; }
 </style>
 
 <script>
