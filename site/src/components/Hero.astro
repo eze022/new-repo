@@ -99,7 +99,7 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
   .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
   .hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 22% 26%; filter: grayscale(0.6) sepia(0.42) contrast(1.1) brightness(0.9); transform: scale(1.03); }
   .veil { position: absolute; inset: 0; background:
-      linear-gradient(90deg, rgba(8, 8, 11, 0.95) 0%, rgba(8, 8, 11, 0.9) 36%, rgba(8, 8, 11, 0.62) 54%, rgba(8, 8, 11, 0.2) 65%, rgba(8, 8, 11, 0.16) 72%, rgba(8, 8, 11, 0.5) 100%),
+      linear-gradient(90deg, rgba(8, 8, 11, 0.95) 0%, rgba(8, 8, 11, 0.9) 36%, rgba(8, 8, 11, 0.78) 54%, rgba(8, 8, 11, 0.2) 65%, rgba(8, 8, 11, 0.16) 72%, rgba(8, 8, 11, 0.5) 100%),
       linear-gradient(180deg, rgba(8, 8, 11, 0.8) 0%, rgba(8, 8, 11, 0) 20%, rgba(8, 8, 11, 0) 55%, rgba(11, 11, 15, 0.85) 86%, #0b0b0f 100%); }
   .beam { position: absolute; top: -30%; width: 34vw; height: 160%; background: radial-gradient(ellipse 50% 76% at 50% 0, rgba(227, 201, 138, 0.46), rgba(227, 201, 138, 0.14) 48%, rgba(227, 201, 138, 0) 100%); opacity: 0.34; transform-origin: 50% 0; }
   .beam-1 { right: 20%; transform: rotate(16deg); }
@@ -122,7 +122,7 @@ const note = es ? CTA_NOTE.es : CTA_NOTE.en;
   .play-ring { position: relative; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold-2); background: rgba(11, 11, 15, 0.45); transition: background 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease); }
   .play-ring :global(.icon) { width: 20px; height: 20px; margin-left: 3px; }
   .play-ring::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--gold); opacity: 0; }
-  @media (hover: hover) { .play:hover .play-ring { background: var(--gold); color: #15120a; transform: scale(1.06); } }
+  @media (hover: hover) { .play:hover .play-ring { background: var(--gold); color: var(--ink); transform: scale(1.06); } }
   .play > span:last-child { border-bottom: 1px solid rgba(243, 237, 226, 0.35); padding-bottom: 2px; transition: border-color 0.3s; }
   .play:hover > span:last-child { border-color: var(--gold); }
   .cta-note { margin-top: 1.1rem; }

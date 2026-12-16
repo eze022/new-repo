@@ -4,7 +4,7 @@
 //   data-dust          polvo dorado en suspensión (canvas) dentro de un fondo decorativo. data-dust="0.5" = mitad de densidad.
 //   data-tilt          tarjeta que se inclina hacia el cursor, con un brillo que lo sigue (solo mouse).
 //   data-depth         sección cuyo fondo se desplaza apenas con el cursor (--px / --py de -1 a 1; el dibujo es CSS).
-//   data-kinetic       banda de texto gigante que se desplaza con el scroll (--kx de 0 a 1; el dibujo es CSS).
+//   data-kinetic       bloque que informa su paso por la pantalla (--kx de 0 a 1): banda de texto gigante, telón del cierre.
 //   cursor de sala     anillo dorado que sigue al mouse y crece sobre enlaces y videos (se crea solo, solo con mouse).
 //
 // Con prefers-reduced-motion no se crea nada. En táctil solo corren el polvo (más liviano) y la banda.
@@ -20,7 +20,7 @@ function start() {
   root.classList.add('gala-on');
   dust();
   kinetic();
-  if (fine.matches) { cursor(); tilt(); depth(); }
+  if (fine.matches) { cursor(); tilt(); depth(); goldFill(); }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -51,7 +51,9 @@ function dust() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     type Mote = { x: number; y: number; r: number; vy: number; sway: number; phase: number; a: number; tw: number };
     let motes: Mote[] = [];
-    let w = 0, h = 0, raf = 0, visible = false, last = 0;
+    let w = 0, h = 0, raf = 0, visible = false, last = 0, ran = 0;
+    // Sin botón de pausa a mano (todo menos el hero), el polvo se mueve menos de 5 s y queda quieto (WCAG 2.2.2).
+    const timed = !host.closest('[data-hero]');
     const make = (anywhere: boolean): Mote => {
       const big = Math.random() < 0.14;
       return {
@@ -74,6 +76,7 @@ function dust() {
     const frame = (t: number) => {
       raf = 0;
       if (paused()) return;
+      if (timed && (ran += Math.min(0.25, (t - last) / 1000 || 0.016)) > 4.5) return;
       const dt = Math.min(0.05, (t - last) / 1000 || 0.016);
       last = t;
       g.clearRect(0, 0, w, h);
@@ -130,9 +133,19 @@ function cursor() {
   const ring = document.createElement('div');
   ring.className = 'cur';
   ring.setAttribute('aria-hidden', 'true');
-  ring.innerHTML = '<span class="cur-ring"></span><span class="cur-label">Play</span>';
+  ring.innerHTML = '<span class="cur-ring"></span><span class="cur-label">' + (root.lang.startsWith('es') ? 'Ver' : 'Play') + '</span>';
   document.body.appendChild(ring);
   let x = -100, y = -100, tx = -100, ty = -100, raf = 0, shown = false;
+  // Estado del anillo según lo que hay debajo. El disco "Play" solo aparece sobre miniaturas (no sobre enlaces
+  // de texto chicos, que quedarían tapados); sobre botones dorados el anillo se oculta para no cruzar el texto.
+  const sync = (t: HTMLElement | null) => {
+    const lb = t?.closest?.('[data-lightbox]') as HTMLElement | null;
+    const video = Boolean(lb && lb.offsetHeight >= 100);
+    ring.classList.toggle('is-video', video);
+    ring.classList.toggle('is-link', !video && Boolean(t?.closest?.('a, button, summary, select, label, [role="button"]')));
+    ring.classList.toggle('is-text', Boolean(t?.closest?.('input, textarea')));
+    ring.classList.toggle('is-gold', Boolean(t?.closest?.('.btn:not(.btn--ghost):not(.btn--line), .mbar-wa')));
+  };
   const frame = () => {
     raf = 0;
     x += (tx - x) * 0.2; y += (ty - y) * 0.2;
@@ -143,16 +156,19 @@ function cursor() {
     if (e.pointerType !== 'mouse') return;
     tx = e.clientX; ty = e.clientY;
     if (!shown) { shown = true; x = tx; y = ty; ring.classList.add('is-on'); }
-    const t = e.target as HTMLElement | null;
-    const video = Boolean(t?.closest?.('[data-lightbox]'));
-    ring.classList.toggle('is-video', video);
-    ring.classList.toggle('is-link', !video && Boolean(t?.closest?.('a, button, summary, select, label, [role="button"]')));
-    ring.classList.toggle('is-text', Boolean(t?.closest?.('input, textarea')));
+    sync(e.target as HTMLElement | null);
     if (!raf) raf = requestAnimationFrame(frame);
+  }, { passive: true });
+  // Al scrollear con el mouse quieto cambia lo que está debajo: se vuelve a mirar (si no, el disco "Play" queda pegado).
+  let sraf = 0;
+  window.addEventListener('scroll', () => {
+    if (!shown || sraf) return;
+    sraf = requestAnimationFrame(() => { sraf = 0; sync(document.elementFromPoint(tx, ty) as HTMLElement | null); });
   }, { passive: true });
   document.addEventListener('pointerdown', () => ring.classList.add('is-down'), { passive: true });
   document.addEventListener('pointerup', () => ring.classList.remove('is-down'), { passive: true });
   root.addEventListener('mouseleave', () => { shown = false; ring.classList.remove('is-on'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Tab') { shown = false; ring.classList.remove('is-on'); } });
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -179,6 +195,26 @@ function tilt() {
 }
 
 // Profundidad del hero: el fondo se corre unos píxeles en contra del cursor.
+// Banda cinética: las letras en filete se llenan de oro donde pasa el cursor (--gx / --gy en px de la fila).
+function goldFill() {
+  $$('[data-kinetic] .krow--a').forEach((row) => {
+    const band = row.closest<HTMLElement>('[data-kinetic]');
+    if (!band) return;
+    let ev: PointerEvent | null = null, raf = 0;
+    const apply = () => {
+      raf = 0;
+      if (!ev) return;
+      const r = row.getBoundingClientRect();
+      row.style.setProperty('--gx', `${Math.round(ev.clientX - r.left)}px`);
+      row.style.setProperty('--gy', `${Math.round(ev.clientY - r.top)}px`);
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(apply); };
+    band.addEventListener('pointermove', (e) => { ev = e; ask(); }, { passive: true });
+    band.addEventListener('pointerleave', () => { ev = null; row.style.setProperty('--gx', '-999px'); row.style.setProperty('--gy', '-999px'); }, { passive: true });
+    window.addEventListener('scroll', () => { if (ev) ask(); }, { passive: true });
+  });
+}
+
 function depth() {
   $$('[data-depth]').forEach((el) => {
     let raf = 0, ev: PointerEvent | null = null;

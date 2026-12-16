@@ -144,7 +144,7 @@ const videos = VIDEOS.filter((v) => !v.vertical).slice(0, 6);
 <style>
   /* Índice */
   .epk-index { --over: 1.9rem; position: relative; z-index: 3; margin-top: calc(var(--over) * -1); }
-  .epk-index ol { list-style: none; margin: 0; padding: 0 clamp(0.5rem, 1.5vw, 1.25rem); display: flex; border-radius: 14px; background: linear-gradient(180deg, #1e1e27 0%, #121218 100%); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--line); overflow-x: auto; scrollbar-width: none; }
+  .epk-index ol { list-style: none; margin: 0; padding: 0 clamp(0.5rem, 1.5vw, 1.25rem); display: flex; border-radius: var(--radius); background: linear-gradient(180deg, #1e1e27 0%, #121218 100%); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--line); overflow-x: auto; scrollbar-width: none; }
   .epk-index ol::-webkit-scrollbar { display: none; }
   .epk-index li { flex: 1 0 auto; }
   .epk-index a { display: flex; align-items: baseline; justify-content: center; gap: 0.6rem; min-height: 60px; padding: 1.15rem clamp(0.75rem, 1.6vw, 1.25rem) 0; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ivory-2); white-space: nowrap; transition: color 0.3s var(--ease); }

@@ -23,8 +23,8 @@ const es = lang !== 'en';
     :global(html.menu-open) .mbar { display: none; }
     .mbar-cell { display: flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 58px; font-weight: 600; font-size: 0.98rem; text-decoration: none; }
     .mbar-cell:focus-visible { outline-offset: -4px; border-radius: 0; }
-    .mbar-wa { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: #15120a; }
-    .mbar-wa:focus-visible { outline-color: #15120a; }
+    .mbar-wa { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--ink); }
+    .mbar-wa:focus-visible { outline-color: var(--ink); }
     .mbar-wa :global(.icon) { width: 20px; height: 20px; }
     .mbar-call { color: var(--ivory); border-left: 1px solid var(--line); }
     .mbar-call :global(.icon) { width: 18px; height: 18px; color: var(--gold-2); }
@@ -38,7 +38,7 @@ const es = lang !== 'en';
   const root = document.documentElement;
   const targets = [
     ...[...document.querySelectorAll<HTMLElement>('[data-cta-anchor]')].map((a) => a.querySelector<HTMLElement>('.btn:not(.btn--ghost)') ?? a),
-    ...document.querySelectorAll<HTMLElement>('.cta-band .cta-actions .btn:not(.btn--ghost)'),
+    ...document.querySelectorAll<HTMLElement>('.cta-band .cta-actions .btn:not(.btn--ghost), main .btn:not(.btn--ghost):not(.btn--line)'),
   ];
   if (!targets.length || !('IntersectionObserver' in window)) bar?.classList.add('is-on');
   else {

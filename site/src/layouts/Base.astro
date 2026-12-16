@@ -66,7 +66,7 @@ const ld = [org, ...crumbs, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [json
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {/* Marca .js y decide la apertura antes del primer pintado: solo en la portada, solo si es la primera página
         de la sesión y sin movimiento reducido. El telón se retira por CSS (ver "Apertura" en global.css). */}
-    <script is:inline>(function(h){h.classList.add('js');try{var s=sessionStorage,k='lrd-intro';if(!s.getItem(k)){s.setItem(k,'1');if(h.hasAttribute('data-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro-on')}}catch(e){}addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){})}})})(document.documentElement);</script>
+    <script is:inline>(function(h){h.classList.add('js');try{var s=sessionStorage,k='lrd-intro';if(!s.getItem(k)){s.setItem(k,'1');if(h.hasAttribute('data-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro-on')}}catch(e){}addEventListener('keydown',function(){h.classList.add('intro-skip')},{once:true});addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){})}})})(document.documentElement);</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}

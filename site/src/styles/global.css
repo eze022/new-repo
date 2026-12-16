@@ -29,6 +29,12 @@
   --max: 1180px;
   --radius: 14px;
   --radius-lg: 20px;
+  /* Tinta sobre dorado (texto de botones y fondos dorados). */
+  --ink: #15120a;
+  /* Etiquetas en mayúsculas: dos tamaños y un tracking para todo el sitio. */
+  --cap: 0.7rem;
+  --cap-sm: 0.66rem;
+  --cap-track: 0.22em;
   --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-cine: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -130,7 +136,7 @@ p { margin: 0 0 1em; }
 /* Un solo estilo dorado, reservado para la consulta por WhatsApp. El resto usa .btn--ghost. */
 .btn {
   --btn-bg: linear-gradient(180deg, var(--gold-2) 0%, var(--gold) 100%);
-  --btn-fg: #15120a;
+  --btn-fg: var(--ink);
   position: relative; overflow: hidden; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
   min-height: 48px; padding: 0.95rem 1.6rem;
@@ -153,6 +159,10 @@ p { margin: 0 0 1em; }
 .btn--lg { min-height: 58px; padding: 1.15rem 2.1rem; font-size: 1.05rem; }
 .btn--ghost { --btn-bg: transparent; --btn-fg: var(--ivory); border-color: rgba(243, 237, 226, 0.28); }
 .btn--ghost:hover { border-color: var(--gold); background: rgba(201, 169, 97, 0.08); box-shadow: none; }
+/* Acción de WhatsApp secundaria (tarjetas, formulario rápido): filete dorado, para que haya un solo botón dorado lleno por pantalla. */
+.btn--line { --btn-bg: transparent; --btn-fg: var(--gold-2); border-color: rgba(201, 169, 97, 0.6); }
+.btn.btn--line::after { content: none; }
+.btn--line:hover { color: var(--gold-2); background: rgba(201, 169, 97, 0.12); border-color: var(--gold); box-shadow: none; }
 .btn--sm { min-height: 44px; padding: 0.6rem 1.1rem; font-size: 0.9rem; }
 .btn .icon { width: 1.15em; height: 1.15em; transition: translate 0.4s var(--ease); }
 .btn--ghost:hover .icon:last-child { translate: 3px 0; }
@@ -221,7 +231,7 @@ p { margin: 0 0 1em; }
 .spec { margin: 0; display: grid; }
 .spec > div { display: grid; grid-template-columns: minmax(7.5rem, 0.34fr) minmax(0, 1fr); gap: 0.35rem 1.5rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid var(--line-soft); }
 .spec > div:last-child { border-bottom: 1px solid var(--line-soft); }
-.spec dt { font-size: 0.68rem; font-weight: 600; line-height: 1.6; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.spec dt { font-size: var(--cap); font-weight: 600; line-height: 1.6; letter-spacing: var(--cap-track); text-transform: uppercase; color: var(--gold); }
 .spec dd { margin: 0; color: var(--ivory); }
 @media (max-width: 520px) { .spec > div { grid-template-columns: minmax(0, 1fr); } }
 
@@ -351,29 +361,31 @@ html.lenis { scroll-behavior: auto !important; }
 .intro { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   /* Duración total: 2 s. El nombre aparece, el telón se abre y el hero entra mientras se recoge. */
-  html.intro-on { --intro-d: 1.05s; }
-  html.intro-on .intro { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 1.1rem; padding: 1.5rem; pointer-events: none; animation: intro-gone 0.01s linear 2.05s forwards; }
+  html.intro-on { --intro-d: 0.85s; }
+  html.intro-on .intro { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 1.1rem; padding: 1.5rem; pointer-events: none; animation: intro-gone 0.01s linear 1.85s forwards; }
   /* Paños: pliegues verticales y un filete dorado en el borde que se encuentra en el centro. */
   .intro-c { position: absolute; top: 0; bottom: 0; width: 50.5%; background:
       linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.62)),
       repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.62) 0, rgba(0, 0, 0, 0.08) 2.4vw, rgba(255, 196, 176, 0.1) 3.6vw, rgba(0, 0, 0, 0.1) 4.8vw, rgba(0, 0, 0, 0.62) 7vw),
       linear-gradient(180deg, #4a121d 0%, #340c14 55%, #1c070b 100%);
     box-shadow: 0 0 80px rgba(0, 0, 0, 0.8); }
-  .intro-c::after { content: ''; position: absolute; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, rgba(227, 201, 138, 0), var(--gold-2) 18%, var(--gold) 82%, rgba(201, 169, 97, 0)); opacity: 0.75; }
-  .intro-c--l { left: 0; transform-origin: 0 50%; animation: curtain 1.1s cubic-bezier(0.76, 0, 0.18, 1) 0.92s forwards; }
+  /* El filete del borde se interrumpe a la altura del nombre. */
+  .intro-c::after { content: ''; position: absolute; top: 0; bottom: 0; width: 2px; -webkit-mask: linear-gradient(180deg, #000 40%, transparent 45% 55%, #000 60%); mask: linear-gradient(180deg, #000 40%, transparent 45% 55%, #000 60%); background: linear-gradient(180deg, rgba(227, 201, 138, 0), var(--gold-2) 18%, var(--gold) 82%, rgba(201, 169, 97, 0)); opacity: 0.75; }
+  .intro-c--l { left: 0; transform-origin: 0 50%; animation: curtain 1.1s cubic-bezier(0.76, 0, 0.18, 1) 0.72s forwards; }
   .intro-c--l::after { right: 0; }
-  .intro-c--r { right: 0; transform-origin: 100% 50%; animation: curtain 1.1s cubic-bezier(0.76, 0, 0.18, 1) 0.92s forwards; }
+  .intro-c--r { right: 0; transform-origin: 100% 50%; animation: curtain 1.1s cubic-bezier(0.76, 0, 0.18, 1) 0.72s forwards; }
   .intro-c--r::after { left: 0; }
   /* Foco sobre el nombre. */
   .intro-glow { position: absolute; left: 50%; top: 50%; width: min(120vw, 1100px); aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, rgba(227, 201, 138, 0.2), rgba(227, 201, 138, 0.05) 45%, rgba(227, 201, 138, 0) 70%); animation: intro-glow 1.5s var(--ease) both; }
   .intro-name { position: relative; margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(2.1rem, 6.6vw, 4.6rem); line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; color: var(--gold-2); text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6); animation: intro-name 1.5s var(--ease) both; }
   .intro-name em { font-style: italic; font-weight: 400; }
-  .intro-rule { position: relative; width: min(62vw, 420px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform-origin: 50% 50%; animation: intro-rule 0.8s var(--ease) 0.1s both, intro-out 0.3s ease-in 0.95s forwards; }
+  .intro-rule { position: relative; width: min(62vw, 420px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform-origin: 50% 50%; animation: intro-rule 0.8s var(--ease) 0.1s both, intro-out 0.3s ease-in 0.75s forwards; }
   @supports ((-webkit-background-clip: text) or (background-clip: text)) {
     .intro-name { text-shadow: none; background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold-2) 40%, #fffbea 50%, rgba(227, 201, 138, 0.3) 60%, rgba(227, 201, 138, 0.3) 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: intro-name 1.5s var(--ease) both, intro-sweep 0.95s cubic-bezier(0.4, 0, 0.2, 1) 0.08s both; }
   }
 }
 /* El paño se recoge hacia su costado: los pliegues se juntan a medida que se abre. */
+html.intro-skip .intro { display: none; }
 @keyframes curtain { 80% { opacity: 1; } to { transform: scaleX(0); opacity: 0; } }
 @keyframes intro-gone { to { opacity: 0; visibility: hidden; } }
 @keyframes intro-glow { 0% { opacity: 0; scale: 0.7; } 30% { opacity: 1; scale: 1; } 62% { opacity: 1; } 100% { opacity: 0; scale: 1.25; } }
@@ -402,8 +414,8 @@ html.lenis { scroll-behavior: auto !important; }
 
 /* ---------- 12. Utilidades ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.skip-link { position: absolute; left: 1rem; top: -4rem; background: var(--gold); color: #15120a; padding: 0.6rem 1rem; border-radius: 6px; z-index: 100; font-weight: 600; }
-.skip-link:focus { top: 1rem; color: #15120a; }
+.skip-link { position: absolute; left: 1rem; top: -4rem; background: var(--gold); color: var(--ink); padding: 0.6rem 1rem; border-radius: 6px; z-index: 100; font-weight: 600; }
+.skip-link:focus { top: 1rem; color: var(--ink); }
 
 @media (max-width: 640px) {
   body { font-size: 1rem; }
@@ -443,11 +455,11 @@ html.lenis { scroll-behavior: auto !important; }
 .cur { position: fixed; left: 0; top: 0; z-index: 300; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
 .cur.is-on { opacity: 1; }
 .cur-ring { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(227, 201, 138, 0.7); background: rgba(227, 201, 138, 0); transition: scale 0.45s var(--ease), background 0.35s var(--ease), border-color 0.35s var(--ease), opacity 0.3s; }
-.cur-label { position: absolute; left: -40px; top: -9px; width: 80px; text-align: center; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; line-height: 18px; color: #15120a; opacity: 0; scale: 0.6; transition: opacity 0.3s, scale 0.45s var(--ease); }
+.cur-label { position: absolute; left: -40px; top: -9px; width: 80px; text-align: center; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; line-height: 18px; color: var(--ink); opacity: 0; scale: 0.6; transition: opacity 0.3s, scale 0.45s var(--ease); }
 .cur.is-link .cur-ring { scale: 1.7; background: rgba(227, 201, 138, 0.1); border-color: rgba(227, 201, 138, 0.95); }
 .cur.is-video .cur-ring { scale: 2.7; background: var(--gold-2); border-color: var(--gold-2); }
 .cur.is-video .cur-label { opacity: 1; scale: 1; }
-.cur.is-text .cur-ring { opacity: 0; }
+.cur.is-text .cur-ring, .cur.is-gold .cur-ring { opacity: 0; }
 .cur.is-down .cur-ring { scale: 0.8; }
 .cur.is-down.is-video .cur-ring { scale: 2.4; }
 html:has(dialog[open]) .cur, html.menu-open .cur { display: none; }

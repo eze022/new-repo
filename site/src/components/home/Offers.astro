@@ -46,7 +46,7 @@ const t = es
 
     <div class="offer-grid" data-stagger="0.12">
       {ofertas.map((f, i) => (
-        <article class="card offer" data-tilt id={f.slug} aria-labelledby={`of-${f.slug}`}>
+        <article class="card offer" data-tilt="1.6" id={f.slug} aria-labelledby={`of-${f.slug}`}>
           <header class="offer-top">
             <span class="offer-n" aria-hidden="true">0{i + 1}</span>
             <p class="offer-dur"><span class="sr-only">{t.dur}: </span><strong>{f.duracionCorta.replace(/\s*min$/, '')}</strong> min<small aria-hidden="true">{t.dur}</small></p>
@@ -67,7 +67,7 @@ const t = es
           <a class="offer-done" href={f.evidencia[0].url} target="_blank" rel="noopener"><span class="offer-done-k">{t.done}</span><span class="offer-done-t">{f.evidencia[0].texto} <span aria-hidden="true">↗</span></span></a>
 
           <footer class="offer-foot">
-            <a class="btn" href={waLink(pick(MSG[f.slug]), `home-${f.slug}`)} target="_blank" rel="noopener" data-track="whatsapp_click" data-place={`home-${f.slug}`}><Icons name="whatsapp" />{pick(CTA[f.slug])}</a>
+            <a class="btn btn--line" href={waLink(pick(MSG[f.slug]), `home-${f.slug}`)} target="_blank" rel="noopener" data-track="whatsapp_click" data-place={`home-${f.slug}`}><Icons name="whatsapp" />{pick(CTA[f.slug])}</a>
             <a class="offer-more" href={`/formatos/${f.slug}`} hreflang={es ? undefined : 'es'}>{es ? `Ver ${f.nombre}` : t.more}<Icons name="arrow" /></a>
           </footer>
         </article>
@@ -118,10 +118,10 @@ const t = es
   .offer-dur { position: relative; }
   .offer-dur .sr-only { left: 0; top: 0; }
   .offer-dur strong { font-family: var(--serif); font-size: clamp(2.1rem, 2.9vw, 2.6rem); font-weight: 500; line-height: 0.9; letter-spacing: -0.01em; font-variant-numeric: lining-nums; color: var(--gold-2); }
-  .offer-dur small { flex-basis: 100%; margin-top: 0.3rem; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ivory-3); }
+  .offer-dur small { flex-basis: 100%; margin-top: 0.3rem; font-size: var(--cap-sm); font-weight: 600; letter-spacing: var(--cap-track); text-transform: uppercase; color: var(--ivory-3); }
   .offer h3 { margin: 0 0 0.6rem; font-size: clamp(1.9rem, 2.8vw, 2.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.018em; }
   .offer-short { margin: 0; min-height: 4.65em; font-size: 0.98rem; line-height: 1.55; color: var(--ivory-2); }
-  .offer-label { margin: 1.5rem 0 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+  .offer-label { margin: 1.5rem 0 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft); font-size: var(--cap); font-weight: 600; letter-spacing: var(--cap-track); text-transform: uppercase; color: var(--gold); }
   .offer-inc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
   .offer-inc li { display: grid; grid-template-columns: 22px 1fr; gap: 0.8rem; align-items: start; font-size: 0.95rem; line-height: 1.45; color: var(--ivory); }
   .offer-inc :global(.line-icon) { margin-top: 0.05rem; color: var(--gold-2); }
@@ -131,7 +131,7 @@ const t = es
   .offer-for li:not(:last-child)::after { content: '·'; margin-left: 0.5rem; margin-right: 0.2rem; color: var(--gold); }
   .offer-done { display: flex; flex-direction: column; justify-content: center; gap: 0.15rem; min-height: 60px; margin: 1.5rem 0 0; padding: 0.8rem 1rem; border-radius: 10px; background: rgba(201, 169, 97, 0.06); border: 1px solid rgba(201, 169, 97, 0.14); font-size: 0.88rem; line-height: 1.45; color: var(--ivory); transition: border-color 0.3s var(--ease), background 0.3s var(--ease); }
   .offer-done:hover { border-color: rgba(201, 169, 97, 0.45); background: rgba(201, 169, 97, 0.1); color: var(--ivory); }
-  .offer-done-k { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory-3); }
+  .offer-done-k { font-size: var(--cap-sm); font-weight: 600; letter-spacing: var(--cap-track); text-transform: uppercase; color: var(--ivory-3); }
   .offer-done-t { text-decoration: underline; text-decoration-color: rgba(201, 169, 97, 0.5); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
   .offer-foot { display: grid; gap: 0.35rem; margin-top: auto; padding-top: 1.6rem; }
   .offer-foot .btn { width: 100%; white-space: normal; text-align: center; }

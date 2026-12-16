@@ -12,8 +12,10 @@ const propio = Astro.props.titulo;
 const texto = Astro.props.texto ?? (es ? `${SITE.responseSla}. Contanos tipo de evento, fecha y ciudad, y te enviamos una cotización a medida.` : `${SITE.responseSlaEn}. Tell us the event type, date and city and we will send a tailored quote.`);
 const largo = (propio ?? '').length > 26;
 ---
-<section class="cta-band" data-spotlight="50 62">
+<section class="cta-band" data-spotlight="50 62" data-kinetic>
   <div class="cta-bg" aria-hidden="true" data-dust>
+    {/* Telón del cierre: dos paños que se recogen al entrar la banda (scripts/gala.ts mueve --kx). Sin JS quedan recogidos. */}
+    <span class="cta-drape cta-drape--l"></span><span class="cta-drape cta-drape--r"></span>
     <span class="cta-beam cta-beam-1"></span>
     <span class="cta-beam cta-beam-2"></span>
     <span class="stage-light"></span>
@@ -58,4 +60,17 @@ const largo = (propio ?? '').length > 26;
     .cta-beam { width: 80vw; }
     .cta-note { align-items: center; }
   }
+  .cta-band { --kx: 1; }
+  .cta-drape { position: absolute; top: 0; bottom: 0; z-index: 1; width: clamp(64px, 13vw, 220px); pointer-events: none;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.6)),
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0, rgba(0, 0, 0, 0.08) 1.6vw, rgba(255, 196, 176, 0.09) 2.4vw, rgba(0, 0, 0, 0.1) 3.2vw, rgba(0, 0, 0, 0.6) 4.6vw),
+      linear-gradient(180deg, #4a121d 0%, #340c14 55%, #1c070b 100%);
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.7); }
+  /* Se recogen mientras la banda sube hasta la mitad de la pantalla y quedan como un marco angosto en el borde. */
+  .cta-drape--l { left: 0; transform-origin: 0 50%; transform: scaleX(calc(1 - min(1, var(--kx) * 1.9) * 0.82)); }
+  .cta-drape--r { right: 0; transform-origin: 100% 50%; transform: scaleX(calc(1 - min(1, var(--kx) * 1.9) * 0.82)); }
+  .cta-drape::after { content: ''; position: absolute; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, rgba(227, 201, 138, 0), var(--gold-2) 20%, var(--gold) 80%, rgba(201, 169, 97, 0)); opacity: 0.6; }
+  .cta-drape--l::after { right: 0; }
+  .cta-drape--r::after { left: 0; }
+  @media (forced-colors: active) { .cta-drape { display: none; } }
 </style>

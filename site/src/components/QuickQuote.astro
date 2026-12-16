@@ -14,7 +14,7 @@ const t = es
   ? { titulo: 'Consultá tu fecha', tipo: 'Tipo de evento', fecha: 'Fecha', ciudad: 'Ciudad', elegir: 'Elegí una opción', ph: 'Ej.: Pilar', enviar: 'Consultar disponibilidad', nota: 'Se abre WhatsApp con tu consulta escrita.' }
   : { titulo: 'Quick enquiry', tipo: 'Event type', fecha: 'Date', ciudad: 'City', elegir: 'Choose an option', ph: 'e.g. Buenos Aires', enviar: 'Ask about availability', nota: 'Opens WhatsApp with your request pre-filled.' };
 ---
-<form class="qq" method="get" action={es ? '/contacto' : '/en/contact'} data-wa={SITE.whatsappNumber} data-lang={lang} aria-labelledby="qq-title">
+<form class="qq" method="get" novalidate action={es ? '/contacto' : '/en/contact'} data-wa={SITE.whatsappNumber} data-lang={lang} aria-labelledby="qq-title">
   <p class="eyebrow" id="qq-title">{t.titulo}</p>
   <div class="qq-field">
     <label for="qq-tipo">{t.tipo}</label>
@@ -33,7 +33,7 @@ const t = es
       <input id="qq-ciudad" name="ciudad" type="text" autocomplete="address-level2" placeholder={t.ph} />
     </div>
   </div>
-  <button class="btn qq-submit" type="submit"><Icons name="whatsapp" />{t.enviar}</button>
+  <button class="btn btn--line qq-submit" type="submit"><Icons name="whatsapp" />{t.enviar}</button>
   <p class="qq-note">{t.nota}</p>
 </form>
 

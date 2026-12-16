@@ -27,7 +27,9 @@ const temas = ELEGIDOS.filter((t) => todos.includes(t));
   .krow span { display: inline-flex; align-items: center; }
   .krow span::after { content: ''; flex: none; width: 0.16em; height: 0.16em; margin: 0 0.5em; border: 1px solid var(--gold); transform: rotate(45deg); }
   /* Renglón de arriba: formatos, en filete dorado. Va hacia la izquierda. */
-  .krow--a { font-size: clamp(3.4rem, 10.5vw, 9.5rem); text-transform: uppercase; color: var(--bg-deep); paint-order: stroke fill; -webkit-text-stroke: 1.5px rgba(201, 169, 97, 0.55); transform: translate3d(calc(var(--kx) * -38%), 0, 0); }
+  .krow--a { font-size: clamp(3.4rem, 10.5vw, 9.5rem); text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(227, 201, 138, 0.7); transform: translate3d(calc(var(--kx) * -38%), 0, 0); }
+  /* Con mouse, las letras se llenan de oro bajo el cursor (scripts/gala.ts mueve --gx / --gy en la fila). */
+  :global(.gala-on) .krow--a { background: radial-gradient(260px circle at var(--gx, -999px) var(--gy, -999px), rgba(255, 244, 214, 0.95), rgba(227, 201, 138, 0.55) 40%, rgba(227, 201, 138, 0) 70%) no-repeat; -webkit-background-clip: text; background-clip: text; }
   /* Renglón de abajo: temas del repertorio, en itálica marfil. Va hacia la derecha. */
   .krow--b { margin-top: clamp(0.4rem, 1.2vw, 1rem); font-size: clamp(2.2rem, 6.4vw, 5.6rem); font-style: italic; font-weight: 400; color: var(--ivory); opacity: 0.86; transform: translate3d(calc(-46% + var(--kx) * 34%), 0, 0); }
   @supports not (-webkit-text-stroke: 1px black) { .krow--a { color: rgba(201, 169, 97, 0.3); } }

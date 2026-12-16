@@ -38,16 +38,16 @@ const { formato: f, index, compact = false } = Astro.props;
   .fmt-name { margin: 0 0 0.45rem; font-size: clamp(2.1rem, 4.3vw, 3.6rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.022em; transition: color 0.4s var(--ease); }
   .fmt--compact .fmt-name { font-size: clamp(1.75rem, 3vw, 2.5rem); }
   .fmt-short { margin: 0; max-width: 44ch; font-size: 0.98rem; line-height: 1.55; color: var(--ivory-2); }
-  .fmt-k { margin: 0 0 0.45rem; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+  .fmt-k { margin: 0 0 0.45rem; font-size: var(--cap); font-weight: 600; letter-spacing: var(--cap-track); text-transform: uppercase; color: var(--gold); }
   .fmt-for ul { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; line-height: 1.6; color: var(--ivory-2); }
   .fmt-dur { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 0.35rem; margin: 0; text-align: right; font-size: 0.9rem; font-weight: 500; color: var(--ivory-2); white-space: nowrap; }
   .fmt-dur .sr-only { left: 0; top: 0; }
   .fmt-dur strong { font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.7rem); font-weight: 500; line-height: 0.9; letter-spacing: -0.01em; font-variant-numeric: lining-nums; color: var(--gold-2); }
-  .fmt-dur small { flex-basis: 100%; margin-top: 0.35rem; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ivory-3); }
+  .fmt-dur small { flex-basis: 100%; margin-top: 0.35rem; font-size: var(--cap-sm); font-weight: 600; letter-spacing: var(--cap-track); text-transform: uppercase; color: var(--ivory-3); }
   .fmt-go { justify-self: end; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--gold-2); transition: background 0.4s var(--ease), border-color 0.4s var(--ease), color 0.4s var(--ease); }
   .fmt-go :global(.icon) { width: 20px; height: 20px; transition: translate 0.4s var(--ease); }
   .fmt a:hover .fmt-name, .fmt a:focus-visible .fmt-name { color: var(--gold-2); }
-  .fmt a:hover .fmt-go, .fmt a:focus-visible .fmt-go { background: var(--gold); border-color: var(--gold); color: #15120a; }
+  .fmt a:hover .fmt-go, .fmt a:focus-visible .fmt-go { background: var(--gold); border-color: var(--gold); color: var(--ink); }
   .fmt a:hover .fmt-go :global(.icon) { translate: 3px 0; }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) { .fmt a:hover .fmt-main { translate: 10px 0; } }
 

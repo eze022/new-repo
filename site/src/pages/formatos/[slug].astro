@@ -126,15 +126,15 @@ const jsonLd = {
 <style>
   /* Ficha */
   .ficha-strip { --over: 2.6rem; position: relative; z-index: 3; margin-top: calc(var(--over) * -1); }
-  .ficha { position: relative; margin: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); border-radius: 16px; background: linear-gradient(180deg, #1e1e27 0%, #121218 100%); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 237, 226, 0.06); }
+  .ficha { position: relative; margin: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); border-radius: var(--radius-lg); background: linear-gradient(180deg, #1e1e27 0%, #121218 100%); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 237, 226, 0.06); }
   /* Canto dorado en degradé, como el del ticket. */
   .ficha::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(155deg, rgba(227, 201, 138, 0.7), rgba(201, 169, 97, 0.2) 42%, rgba(201, 169, 97, 0.38)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
   .ficha > div { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; padding: clamp(1.25rem, 2.4vw, 1.75rem) clamp(1.4rem, 2.8vw, 2.25rem); }
   /* Línea de corte punteada entre columnas. */
   .ficha > div + div::before { content: ''; position: absolute; left: -0.5px; top: 18px; bottom: 18px; width: 1px; background: repeating-linear-gradient(180deg, rgba(227, 201, 138, 0.5) 0 5px, transparent 5px 11px); }
-  .ficha dt { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+  .ficha dt { font-size: var(--cap); font-weight: 600; letter-spacing: var(--cap-track); text-transform: uppercase; color: var(--gold); }
   .ficha dd { margin: 0; font-family: var(--serif); font-size: clamp(1.35rem, 2vw, 1.7rem); font-weight: 500; line-height: 1.12; color: var(--ivory); }
-  .ficha-dur { border-radius: 16px 0 0 16px; background: linear-gradient(180deg, rgba(60, 48, 26, 0.34), rgba(30, 24, 14, 0.3)); }
+  .ficha-dur { border-radius: var(--radius-lg) 0 0 var(--radius-lg); background: linear-gradient(180deg, rgba(60, 48, 26, 0.34), rgba(30, 24, 14, 0.3)); }
   .ficha-dur dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; font-family: var(--sans); font-size: 1rem; font-weight: 500; color: var(--ivory-2); }
   .ficha-dur strong { font-family: var(--serif); font-size: clamp(3rem, 5.4vw, 4.6rem); font-weight: 500; line-height: 0.86; letter-spacing: -0.025em; font-variant-numeric: lining-nums; color: var(--gold-2); }
   .ficha-dur small { flex-basis: 100%; margin-top: 0.6rem; font-size: 0.86rem; font-weight: 400; color: var(--ivory-3); }
@@ -151,7 +151,7 @@ const jsonLd = {
   @supports (overflow: clip) { .det { overflow: clip; } }
   .det .stage-light { --light-size: 680px; --light-a: 0.08; }
   .det-lists { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
-  .det-k { display: flex; align-items: center; gap: 0.85rem; margin: 0 0 1.1rem; font-family: var(--sans); font-size: 0.7rem; font-weight: 600; line-height: 1.6; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+  .det-k { display: flex; align-items: center; gap: 0.85rem; margin: 0 0 1.1rem; font-family: var(--sans); font-size: var(--cap); font-weight: 600; line-height: 1.6; letter-spacing: var(--cap-track); text-transform: uppercase; color: var(--gold); }
   .det-k::before { content: ''; flex: none; width: 32px; height: 1px; background: var(--gold); }
   .det-for { list-style: none; margin: 0; padding: 0; }
   .det-for li { padding: 0.7rem 0; border-top: 1px solid var(--line-soft); font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.016em; }
@@ -185,7 +185,7 @@ const jsonLd = {
   @media (max-width: 760px) {
     .ficha-strip { --over: 1.75rem; }
     .ficha { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .ficha-dur { grid-column: 1 / -1; border-radius: 16px 16px 0 0; }
+    .ficha-dur { grid-column: 1 / -1; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
     /* La línea de corte pasa a horizontal bajo la duración; entre zona y consultas queda la vertical. */
     .ficha > div:nth-child(2)::before { content: none; }
     .ficha-dur::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: -0.5px; height: 1px; background: repeating-linear-gradient(90deg, rgba(227, 201, 138, 0.5) 0 5px, transparent 5px 11px); }

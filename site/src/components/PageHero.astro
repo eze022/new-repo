@@ -36,7 +36,7 @@ const words = titulo.split(/\s+/).filter(Boolean).map((text) => {
     {texto && <p class="lead ph-in" style="--d:3">{texto}</p>}
     {Astro.slots.has('default') && <div class="ph-extra ph-in" style="--d:5" data-cta-anchor={cta ? '' : undefined}><slot /></div>}
   </div>
-  {Astro.slots.has('media') && <div class="ph-media" aria-hidden="true"><slot name="media" /></div>}
+  {Astro.slots.has('media') && <div class="ph-media"><slot name="media" /></div>}
   <span class="ph-rule" aria-hidden="true"></span>
 </section>
 <style>

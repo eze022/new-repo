@@ -121,7 +121,8 @@ const altHref = lang === 'en' ? (alternate?.es ?? '/') : (alternate?.en ?? '/en'
   }
   @media (max-width: 359px) { .brand-sub { display: none; } }
   /* Con un CTA dorado propio de la página a la vista, el del header cede el protagonismo. */
-  :global(html.cta-in-view) .header-cta { --btn-bg: transparent; --btn-fg: var(--ivory); border-color: rgba(243, 237, 226, 0.28); box-shadow: none; }
+  :global(html.cta-in-view) .header-cta { --btn-bg: transparent; --btn-fg: var(--gold-2); border-color: rgba(201, 169, 97, 0.6); box-shadow: none; }
+  :global(html.cta-in-view) .header-cta::after { content: none; }
 </style>
 
 <script>
