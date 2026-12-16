@@ -12,7 +12,7 @@ const jsonLd = {
   '@type': 'FAQPage',
   mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
-const wa = waLink('Hola Luis Rubén, tengo una consulta sobre el show que no encontré en las preguntas frecuentes:', 'faq');
+const wa = waLink('Hola Luis Rubén, tengo una consulta sobre el show que no encontré en las preguntas frecuentes. ¿Te la puedo hacer por acá?', 'faq');
 ---
 <Base
   title="Preguntas Frecuentes · Tributo a Luis Miguel | Luis Rubén Daniele"

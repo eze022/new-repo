@@ -10,13 +10,13 @@ export const FORMATOS_EN: Record<string, FormatoEn> = {
     nombre: 'Dinner Show',
     corto: 'The full experience: dinner, a live show and, depending on the venue, a party to close the night.',
     ideal: ['Casinos and show venues', 'Restaurants and banquet halls', 'Retro parties and themed nights'],
-    incluye: ['Full show with a repertoire by era', 'Audience interaction and photos at the end', 'Technical coordination with the venue'],
+    incluye: ['Full show, with the repertoire arranged by era', 'Audience interaction and photos at the end', 'Technical coordination with the venue'],
     evidencia: ['Sold out at Trilenium Casino (Tigre), 2026', 'Dinner show at Arena Golf Tortugas, 2026'],
   },
   'eventos-corporativos': {
     nombre: 'Corporate Events',
     corto: 'A show that turns a company party into a shared memory.',
-    ideal: ['Year-end parties', 'Women’s Day and internal celebrations', 'Conventions, galas and company anniversaries'],
+    ideal: ['End-of-year parties', 'International Women’s Day and staff celebrations', 'Conventions, galas and company anniversaries'],
     incluye: ['Show adapted to the event schedule', 'Optional surprise entrance', 'Clear technical requirements for the producer'],
     evidencia: ['Women’s Day for Mayorista Oscar David (Mendoza), 2026', '"Our classic": 10th anniversary gala of the Encuentro de Abogados Independientes'],
   },
@@ -29,9 +29,9 @@ export const FORMATOS_EN: Record<string, FormatoEn> = {
   },
   'casinos-y-teatros': {
     nombre: 'Casinos & Theatres',
-    corto: 'Proven box office in casinos; material ready for venue programmers.',
-    ideal: ['Casinos', 'Theatres and cultural centres', 'Show producers'],
-    incluye: ['Press and artwork material', 'Full repertoire by era', 'Technical rider on request'],
+    corto: 'A proven box-office draw in casinos, with press material ready for venue bookers.',
+    ideal: ['Casinos', 'Theatres and cultural centres', 'Promoters'],
+    incluye: ['Press kit and artwork', 'Full repertoire by era', 'Technical rider with the proposal'],
     evidencia: ['Trilenium Casino, Tigre (TL Producciones)', 'Golden Jack Slots, Quilmes'],
   },
   'show-con-mariachi': {
@@ -49,7 +49,7 @@ export const TESTIMONIOS_EN = [
   { cita: 'A true gentleman on stage.', autor: 'Audience comment', contexto: 'Instagram, September 2026' },
   { cita: 'I was really struck by how much you look like my idol.', autor: 'Audience comment', contexto: 'Instagram, March 2026' },
   { cita: 'Our classic.', autor: 'Encuentro de Abogados Independientes', contexto: '10th anniversary gala, 2025' },
-  { cita: 'Sold out.', autor: 'Trilenium Casino', contexto: 'Dinner show, Tigre, 2026' },
+  { cita: 'Sold out.', autor: 'Dinner show at Trilenium Casino', contexto: 'Tigre, 2026' },
 ];
 
 // Mismo orden que REPERTORIO. Los títulos de las canciones no se traducen.
@@ -59,7 +59,7 @@ export const EPOCAS_EN = ['The pop classics', 'Romances and boleros', 'Mexico at
 export const FAQ_EN: Record<string, { q: string; a: string }> = {
   '¿Cuánto dura el show?': {
     q: 'How long is the show?',
-    a: 'It depends on the format: between 30 and 60 minutes for private and corporate events, and up to 90 minutes for dinner shows and venues. It adapts to your event schedule.',
+    a: 'It depends on the format: between 30 and 60 minutes for private and corporate events, and up to 90 minutes for dinner shows and venues. It is tailored to your event’s schedule.',
   },
   '¿De qué depende el precio?': {
     q: 'What does the price depend on?',
@@ -74,7 +74,7 @@ export const FAQ_EN: Record<string, { q: string; a: string }> = {
     a: 'A sound system suited to the room, a wireless microphone and a stage monitor. For dinner shows and venues the technical rider is sent with the proposal. If the venue has no equipment, it can be arranged.',
   },
   '¿Se puede hacer una entrada sorpresa?': {
-    q: 'Can it be a surprise entrance?',
+    q: 'Can he make a surprise entrance?',
     a: 'It is one of the most requested moments: Luis Rubén appears among the guests singing and the mood of the party changes in seconds. We coordinate it with the organiser so nobody finds out beforehand.',
   },
 };

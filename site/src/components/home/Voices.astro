@@ -12,8 +12,8 @@ const es = lang !== 'en';
 const items = TESTIMONIOS.map((x, i) => (es ? { ...x, original: '' } : { ...x, ...TESTIMONIOS_EN[i], original: x.cita }));
 const pad = (n: number) => String(n).padStart(2, '0');
 const t = es
-  ? { id: 'opiniones', eyebrow: 'Opiniones', title: 'Lo que dicen el público, las salas y los clientes', list: 'Opiniones: lista horizontal, se recorre con las flechas', prev: 'Opinión anterior', next: 'Opinión siguiente', ver: 'Ver publicación', de: 'de', all: 'Prensa y más opiniones', allHref: '/prensa-y-opiniones', orig: '' }
-  : { id: 'reviews', eyebrow: 'Reviews', title: 'What audiences, venues and clients say', list: 'Reviews: horizontal list, use the arrow keys', prev: 'Previous review', next: 'Next review', ver: 'View the post', de: 'of', all: 'Press and more reviews (Spanish)', allHref: '/prensa-y-opiniones', orig: 'Translated from Spanish. Original:' };
+  ? { id: 'opiniones', eyebrow: 'Opiniones', title: 'Lo que dicen el público y los clientes', list: 'Opiniones: lista horizontal, se recorre con las flechas', prev: 'Opinión anterior', next: 'Opinión siguiente', ver: 'Ver publicación', de: 'de', all: 'Prensa y más opiniones', allHref: '/prensa-y-opiniones', orig: '' }
+  : { id: 'reviews', eyebrow: 'Reviews', title: 'What audiences and clients say', list: 'Reviews: horizontal list, use the arrow keys', prev: 'Previous review', next: 'Next review', ver: 'View the post', de: 'of', all: 'Press and more reviews (Spanish)', allHref: '/prensa-y-opiniones', orig: 'Translated from Spanish. Original:' };
 ---
 <section class="voices" id={t.id} data-spotlight="50 38" data-voices aria-labelledby="voices-title">
   <span class="stage-light" aria-hidden="true"></span>

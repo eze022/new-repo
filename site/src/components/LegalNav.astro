@@ -10,7 +10,7 @@ const docs = [['aviso-legal', 'Aviso legal'], ['privacidad', 'Política de priva
   <ul class="rows">
     {docs.map(([slug, nombre]) => <li><a href={`/${slug}`} aria-current={slug === actual ? 'page' : undefined}><span>{nombre}</span></a></li>)}
   </ul>
-  <p class="legal-contact">Consultas sobre estos textos: WhatsApp <a href={waLink('Hola Luis Rubén, tengo una consulta sobre el aviso legal o la política de privacidad del sitio:', 'legal')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="legal">{SITE.phoneDisplay}</a>.</p>
+  <p class="legal-contact">Consultas sobre estos textos: WhatsApp <a href={waLink('Hola Luis Rubén, tengo una consulta sobre el aviso legal y la política de privacidad del sitio. ¿Te la puedo hacer por acá?', 'legal')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="legal">{SITE.phoneDisplay}</a>.</p>
 </aside>
 <style>
   .legal-nav .eyebrow { margin-bottom: 0.9rem; }

@@ -208,7 +208,7 @@ p { margin: 0 0 1em; }
 .facts .line-icon { margin-bottom: 0.35rem; color: var(--gold-2); }
 .facts--lg { gap: 2rem clamp(1.5rem, 3.5vw, 3.5rem); }
 .facts--lg > * { gap: 0.55rem; padding-top: 1.5rem; }
-.facts--lg h3, .facts--lg strong { font-size: clamp(1.6rem, 2.3vw, 2rem); }
+.facts--lg strong { font-size: clamp(1.6rem, 2.3vw, 2rem); }
 .facts--lg p, .facts--lg span { font-size: 0.98rem; line-height: 1.6; }
 @media (max-width: 640px) {
   .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }

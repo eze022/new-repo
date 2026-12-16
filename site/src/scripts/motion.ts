@@ -390,7 +390,22 @@ function setup(ctx: gsap.Context) {
     });
   }
 
-  if (desktop && c.tall) {
+  // Al encender o apagar los tramos fijos cambia el alto de la página (varios miles de píxeles): se conserva
+  // en pantalla la sección que se estaba mirando, para que el visitante no aparezca en otra parte.
+  const keepPlace = (fn: () => void) => {
+    const mid = window.innerHeight / 2;
+    const el = window.scrollY > 0 ? $$('main > *').find((sct) => { const r = sct.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }) : undefined;
+    const top = el?.getBoundingClientRect().top ?? 0;
+    fn();
+    if (!el) return;
+    const fix = () => { const d = el.getBoundingClientRect().top - top; if (Math.abs(d) > 1) window.scrollTo({ top: window.scrollY + d, behavior: 'instant' as ScrollBehavior }); };
+    fix();
+    // ScrollTrigger repone la posición anterior al revertir y al recalcular: se corrige otra vez cuando termina.
+    requestAnimationFrame(() => requestAnimationFrame(fix));
+    window.setTimeout(fix, 260);
+  };
+
+  if (desktop && c.tall) keepPlace(() => {
     // -------------------------------------------------------------------------------------------
     // Sección fija cuyo medio crece de tarjeta a pantalla completa (video destacado).
     //   <section class="pin-grow" data-pin-grow>
@@ -455,7 +470,7 @@ function setup(ctx: gsap.Context) {
         if (tab !== null) track.setAttribute('tabindex', tab);
       });
     });
-  }
+  });
 
   // -----------------------------------------------------------------------------------------------
   // Scroll suave (Lenis) solo en escritorio, sincronizado con ScrollTrigger por el ticker de GSAP.
@@ -486,7 +501,7 @@ function setup(ctx: gsap.Context) {
   }
 
   api.desktop = desktop;
-  return () => { cleanups.reverse().forEach((fn) => { try { fn(); } catch { /* nada */ } }); };
+  return () => keepPlace(() => { cleanups.reverse().forEach((fn) => { try { fn(); } catch { /* nada */ } }); });
 }
 
 function init() {

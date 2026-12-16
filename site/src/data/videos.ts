@@ -13,7 +13,7 @@ export interface Video {
 export const VIDEOS: Video[] = [
   { id: 'M1qSkwZNcvs', titulo: 'Tributo a Luis Miguel en Trilenium Casino', nota: 'Show en vivo en Tigre.', fuente: 'TL Producciones', destacado: true, uploadDate: '2019-02-15', frame: 'hq1' },
   { id: 'ZRGOf8AvYNk', titulo: 'Luis Rubén en "Versus" (Telefe)', nota: 'Segmento televisivo con más de 180.000 reproducciones.', fuente: 'Telefe', uploadDate: '2014-04-24', frame: 'hq3' },
-  { id: 'gFSRsleQZos', titulo: '"Como Imaginar" en vivo', nota: 'Una de las interpretaciones más vistas en YouTube.', fuente: 'YouTube', uploadDate: '2014-05-26', frame: 'hq1' },
+  { id: 'gFSRsleQZos', titulo: '"Como Imaginar" en vivo', nota: 'Registro en vivo.', fuente: 'YouTube', uploadDate: '2014-05-26', frame: 'hq1' },
   { id: 'uFEc1xfTDVY', titulo: 'En La Taba con La Banda del Rojo', nota: 'Con La Banda del Rojo.', fuente: 'Fans Club Simplemente LM Córdoba', frame: 'hq2', vertical: true },
   { id: 'k1U7Q-wozCg', titulo: 'Tributo a Luis Miguel por Luis Rubén', nota: 'Registro de una productora de eventos.', fuente: 'Florencia Copoletti Productora', frame: 'hq3', vertical: true },
   { id: 'exrNzkIvEc8', titulo: 'Golden Jack Slots, Quilmes (2019)', nota: 'Show en sala.', fuente: 'Golden Jack Slots', frame: 'hq1' },

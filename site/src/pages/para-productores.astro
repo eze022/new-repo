@@ -31,7 +31,7 @@ const videos = VIDEOS.filter((v) => !v.vertical).slice(0, 6);
   title="Para Productores · EPK Tributo a Luis Miguel | Luis Rubén Daniele"
   description="Material para programadores, casinos y productoras: bio, repertorio, videos, prensa y requerimientos técnicos del tributo a Luis Miguel de Luis Rubén Daniele."
 >
-  <PageHero eyebrow="Para productores" titulo="Un espectáculo con público propio, listo para programar." em="listo para programar." palabra="EPK" texto="Todo lo que necesita un programador para evaluar y anunciar una fecha. El kit con fotos en alta y rider se envía a pedido." cta>
+  <PageHero eyebrow="Para productores" titulo="Un espectáculo con taquilla probada, listo para programar." em="listo para programar." palabra="EPK" texto="Todo lo que necesita un programador para evaluar y anunciar una fecha. El kit con fotos en alta resolución se envía a pedido; el rider técnico, con la propuesta." cta>
     <div class="btn-row">
       <a class="btn" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="epk"><Icons name="whatsapp" />Pedir el kit de prensa</a>
       <a class="btn btn--ghost" href="#bio">Ver el material <Icons name="arrow" /></a>
@@ -51,7 +51,7 @@ const videos = VIDEOS.filter((v) => !v.vertical).slice(0, 6);
     <div class="container">
       {(CIFRAS.anios || CIFRAS.vistas) && (
         <ul class="epk-cifras" data-stagger="0.12">
-          {CIFRAS.anios && <li><strong>+<span data-count>{CIFRAS.anios}</span></strong><span>años de escenario, desde {CIFRAS.desde}</span></li>}
+          {CIFRAS.anios && <li><strong>+<span data-count>{CIFRAS.anios}</span></strong><span>años de escenario, desde mediados de los 90</span></li>}
           {CIFRAS.vistas && <li><strong>+<span data-count data-count-duration="2.2">{CIFRAS.vistas}</span></strong><span>reproducciones del segmento "Versus" (Telefe) en YouTube</span></li>}
           <li><strong data-count>{CIFRAS.salas}</strong><span>salas y clientes documentados públicamente</span></li>
         </ul>
@@ -63,7 +63,7 @@ const videos = VIDEOS.filter((v) => !v.vertical).slice(0, 6);
             <h2 id="bio-title">Lista para <em>gacetillas</em>.</h2>
           </div>
           <div class="sheet reveal">
-            <p id="bio-texto">Luis Rubén Daniele es doble y tributo a Luis Miguel desde mediados de los años 90: más de 25 años de shows en casinos, salones y televisión de la Argentina. Nacido en Mendoza, convirtió un parecido descubierto en 1994 en un espectáculo que recorre las épocas del Sol de México con voz en vivo, puesta elegante y un cierre que levanta al público. Agotó localidades en Trilenium Casino, fue convocado por Telefe y Revista Para Ti le dedicó una nota por sus 28 años de carrera. Luis Rubén Daniele es un artista tributo independiente, sin vinculación con Luis Miguel ni su equipo.</p>
+            <p id="bio-texto">Luis Rubén Daniele es doble y tributo a Luis Miguel desde mediados de los años 90: más de 25 años de shows en casinos, salones y televisión de Argentina. Nacido en Mendoza, convirtió un parecido descubierto en 1994 en un espectáculo que recorre las épocas de Luis Miguel. Voz en vivo, puesta elegante y un cierre que levanta al público. Agotó localidades en Trilenium Casino, fue convocado por Telefe y Revista Para Ti le dedicó una nota por sus 28 años de carrera. Luis Rubén Daniele es un artista tributo independiente, sin vinculación con Luis Miguel ni su equipo.</p>
             <div class="sheet-foot">
               <p>Texto listo para gacetillas. Versión en inglés y variantes más cortas a pedido.</p>
               <button type="button" class="btn btn--ghost btn--sm sheet-copy" data-copy="#bio-texto" data-done="Texto copiado" hidden><LineIcon name="clipboard" size={18} /><span>Copiar el texto</span></button><span class="sr-only" role="status" data-copy-status></span>
@@ -139,7 +139,7 @@ const videos = VIDEOS.filter((v) => !v.vertical).slice(0, 6);
     </div>
   </section>
 
-  <CtaBand titulo="Programemos una fecha." texto="Escribinos con sala, ciudad y fecha tentativa y te enviamos material y condiciones." waText={WA_PROD} />
+  <CtaBand titulo="Programemos una fecha." texto="Escribinos con sala, ciudad y fecha tentativa y te enviamos material y condiciones." waText="Hola Luis Rubén, programo una sala y quiero consultar por una fecha del show. ¿Me pasás disponibilidad y condiciones?" />
 </Base>
 <style>
   /* Índice */

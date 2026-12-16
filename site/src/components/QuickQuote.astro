@@ -8,8 +8,8 @@ const { lang = 'es' } = Astro.props;
 const es = lang !== 'en';
 // [opción visible, cómo se nombra dentro del mensaje]
 const tipos: [string, string][] = es
-  ? [['Cena show', 'una cena show'], ['Evento corporativo', 'un evento corporativo'], ['Casamiento', 'un casamiento'], ['Fiesta de 15', 'una fiesta de 15'], ['Cumpleaños / aniversario', 'un cumpleaños o aniversario'], ['Casino / teatro', 'una fecha en casino o teatro'], ['Otro', 'un evento']]
-  : [['Dinner show', 'a dinner show'], ['Corporate event', 'a corporate event'], ['Wedding', 'a wedding'], ['Quinceañera', 'a quinceañera'], ['Birthday / anniversary', 'a birthday or anniversary'], ['Casino / theatre', 'a casino or theatre date'], ['Other', 'an event']];
+  ? [['Cena show', 'una cena show'], ['Evento corporativo', 'un evento corporativo'], ['Casamiento', 'un casamiento'], ['Fiesta de 15', 'una fiesta de 15'], ['Cumpleaños / aniversario', 'un cumpleaños o aniversario'], ['Casino / teatro', 'un show en un casino o teatro'], ['Otro', 'un evento']]
+  : [['Dinner show', 'a dinner show'], ['Corporate event', 'a corporate event'], ['Wedding', 'a wedding'], ['Quinceañera', 'a quinceañera'], ['Birthday / anniversary', 'a birthday or anniversary'], ['Casino / theatre', 'a show at a casino or theatre'], ['Other', 'an event']];
 const t = es
   ? { titulo: 'Consultá tu fecha', tipo: 'Tipo de evento', fecha: 'Fecha', ciudad: 'Ciudad', elegir: 'Elegí una opción', ph: 'Ej.: Pilar', enviar: 'Consultar disponibilidad', nota: 'Se abre WhatsApp con tu consulta escrita.' }
   : { titulo: 'Quick enquiry', tipo: 'Event type', fecha: 'Date', ciudad: 'City', elegir: 'Choose an option', ph: 'e.g. Buenos Aires', enviar: 'Ask about availability', nota: 'Opens WhatsApp with your request pre-filled.' };
@@ -38,7 +38,7 @@ const t = es
 </form>
 
 <style>
-  .qq { display: grid; gap: 1.1rem; padding: clamp(1.4rem, 2.5vw, 1.9rem); border-radius: 18px; background: linear-gradient(180deg, rgba(26, 26, 34, 0.78), rgba(14, 14, 19, 0.88)); border: 1px solid var(--line); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(243, 237, 226, 0.06); }
+  .qq { display: grid; gap: 1.1rem; padding: clamp(1.4rem, 2.5vw, 1.9rem); border-radius: var(--radius-lg); background: linear-gradient(180deg, rgba(26, 26, 34, 0.78), rgba(14, 14, 19, 0.88)); border: 1px solid var(--line); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(243, 237, 226, 0.06); }
   .qq .eyebrow { margin: 0; }
   .qq-row { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.1rem; }
   .qq-field { display: grid; gap: 0.2rem; min-width: 0; }
@@ -64,7 +64,7 @@ const t = es
 <script>
   const fmt = (iso: string, es: boolean) => {
     const d = new Date(`${iso}T12:00:00`);
-    return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(es ? 'es-AR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+    return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(es ? 'es-AR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   };
   document.querySelectorAll<HTMLFormElement>('.qq').forEach((form) => {
     const fecha = form.querySelector<HTMLInputElement>('input[type=date]');
@@ -90,7 +90,7 @@ const t = es
       const cuando = dia ? (es ? ` el ${fmt(dia, true)}` : ` on ${fmt(dia, false)}`) : '';
       const donde = g('ciudad') ? (es ? ` en ${g('ciudad')}` : ` in ${g('ciudad')}`) : '';
       const text = es
-        ? `Hola Luis Rubén, quiero consultar por el show para ${frase}${cuando}${donde}.${dia ? ' ¿Tenés esa fecha libre y me pasás una cotización?' : ' Todavía no tengo la fecha definida. ¿Me pasás disponibilidad y una cotización?'}`
+        ? `Hola Luis Rubén, estoy organizando ${frase}${cuando}${donde} y quiero consultar por el show.${dia ? ' ¿Tenés esa fecha libre y me pasás una cotización?' : ' Todavía no tengo la fecha definida. ¿Me pasás disponibilidad y una cotización?'}`
         : `Hi Luis Rubén, I'm planning ${frase}${cuando}${donde}.${dia ? ' Is that date free, and could you send me a quote?' : ' The date is not set yet. Could you send me your availability and a quote?'}`;
       const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}&utm_source=hero-form`;
       document.dispatchEvent(new CustomEvent('lrd:track', { detail: { name: 'quote_start', place: 'hero-form' } }));

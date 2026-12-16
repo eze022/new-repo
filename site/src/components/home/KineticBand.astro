@@ -9,7 +9,10 @@ interface Props { lang?: 'es' | 'en' }
 const { lang = 'es' } = Astro.props;
 const es = lang !== 'en';
 const formatos = FORMATOS.map((f) => (es ? f.nombre : (FORMATOS_EN as Record<string, { nombre?: string }>)[f.slug]?.nombre ?? f.nombre));
-const temas = REPERTORIO.flatMap((e) => e.temas).filter((t) => t.length > 3).slice(0, 9);
+// Selección curada: fuera de contexto, títulos como "Ahora te puedes marchar" se leerían como un mensaje al visitante.
+const ELEGIDOS = ['La Incondicional', 'Entrégate', 'No sé tú', 'El día que me quieras', 'Si nos dejan', 'Que seas feliz', 'La Bikina'];
+const todos = REPERTORIO.flatMap((e) => e.temas);
+const temas = ELEGIDOS.filter((t) => todos.includes(t));
 ---
 <div class="kband" data-kinetic aria-hidden="true">
   <p class="krow krow--a">{[...formatos, ...formatos].map((x) => <span>{x}</span>)}</p>

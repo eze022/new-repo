@@ -5,8 +5,8 @@
 interface Props { lang?: 'es' | 'en' }
 const { lang = 'es' } = Astro.props;
 const steps = lang !== 'en'
-  ? [['Nos escribís', 'Con la fecha, la ciudad y el tipo de evento.'], ['Te enviamos la propuesta', 'Con la cotización a medida para tu evento.'], ['Confirmás', 'Y reservamos la fecha.']]
-  : [['You write to us', 'With the date, the city and the type of event.'], ['We send the proposal', 'With a quote tailored to your event.'], ['You confirm', 'And we reserve the date.']];
+  ? [['Nos escribís', 'Con la fecha, la ciudad y el tipo de evento.'], ['Te enviamos la propuesta', 'Con la cotización a medida para tu evento.'], ['Confirmás', 'Con una seña, la fecha queda reservada.']]
+  : [['You write to us', 'With the date, the city and the type of event.'], ['We send the proposal', 'With a quote tailored to your event.'], ['You confirm', 'A deposit secures your date.']];
 ---
 <ol class="steps" data-stagger="0.14">
   {steps.map(([a, b], i) => (
@@ -21,6 +21,6 @@ const steps = lang !== 'en'
   .steps li { display: grid; grid-template-columns: clamp(3.4rem, 6vw, 5rem) 1fr; gap: clamp(1rem, 2vw, 1.75rem); align-items: center; padding: clamp(1.1rem, 2vw, 1.6rem) 0; border-top: 1px solid var(--line); }
   .steps li:last-child { border-bottom: 1px solid var(--line); }
   .step-n { font-family: var(--serif); font-size: clamp(3.6rem, 6.4vw, 5.6rem); font-weight: 400; font-style: italic; line-height: 0.8; font-variant-numeric: lining-nums; color: var(--gold-2); }
-  .steps h3 { margin: 0 0 0.25rem; font-size: clamp(1.45rem, 2.1vw, 1.8rem); font-weight: 500; }
+  .steps h3 { margin: 0 0 0.25rem; font-weight: 500; }
   .steps p { margin: 0; color: var(--ivory-2); }
 </style>

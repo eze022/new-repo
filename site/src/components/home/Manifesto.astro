@@ -10,16 +10,16 @@ const t = es
       facts: [['Por épocas', 'Pop de los 80 y 90, romances y boleros, México.'], ['A medida', 'Formatos de 30 a 90 minutos, con entrada sorpresa opcional.'], ['De cerca', 'Interacción con el público y fotos al cierre.']],
       link: 'Conocer el show', href: '/el-show' }
   : { eyebrow: 'The show',
-      facts: [['By era', '80s and 90s pop, Romances and boleros, Mexican classics.'], ['Made to measure', 'Sets from 30 to 90 minutes, with an optional surprise entrance.'], ['Up close', 'Audience interaction and photos at the end.']],
+      facts: [['By era', '80s and 90s pop, boleros and Mexican classics.'], ['Tailored', 'Sets from 30 to 90 minutes, with an optional surprise entrance.'], ['Up close', 'Audience interaction and photos at the end.']],
       link: '', href: '' };
 ---
 <section class="section man" id="show" aria-labelledby="man-title">
   <div class="container man-grid">
     <h2 class="eyebrow reveal" data-reveal="left" id="man-title">{t.eyebrow}</h2>
     {es ? (
-      <p class="manifesto man-text" data-scrub-text data-scrub-from="0.45" data-start="top 84%" data-end="bottom 60%">Una noche con los clásicos del Sol de México, <em>cantados en vivo</em>. De <em>La Incondicional</em> a <em>No sé tú</em>: un recorrido por las épocas de Luis Miguel, con la voz, el gesto y la elegancia que llenan salas como Trilenium Casino.</p>
+      <p class="manifesto man-text" data-scrub-text data-scrub-from="0.45" data-start="top 84%" data-end="bottom 60%">Una noche con los clásicos de Luis Miguel, <em>cantados en vivo</em>. De <em>La Incondicional</em> a <em>No sé tú</em>: un recorrido por todas sus épocas, con la voz, el gesto y la elegancia que agotaron localidades en Trilenium Casino.</p>
     ) : (
-      <p class="manifesto man-text" data-scrub-text data-scrub-from="0.45" data-start="top 84%" data-end="bottom 60%">An evening with the classics of the Sol de México, <em>sung live</em>. From <em lang="es">La Incondicional</em> to <em lang="es">No sé tú</em>: a journey through every era of Luis Miguel, with the voice, the gestures and the elegance that fill rooms like Trilenium Casino.</p>
+      <p class="manifesto man-text" data-scrub-text data-scrub-from="0.45" data-start="top 84%" data-end="bottom 60%">An evening of Luis Miguel classics, <em>sung live</em>. From <em lang="es">La Incondicional</em> to <em lang="es">No sé tú</em>: a journey through every era, with the voice, the gestures and the elegance that sold out Trilenium Casino.</p>
     )}
     <div class="man-foot">
       <ul class="facts man-facts" data-stagger="0.1">

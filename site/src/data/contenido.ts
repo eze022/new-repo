@@ -25,8 +25,8 @@ export const TESTIMONIOS = [
   },
   {
     cita: 'Localidades agotadas.',
-    autor: 'Trilenium Casino',
-    contexto: 'Cena show, Tigre, 2026',
+    autor: 'Cena show en Trilenium Casino',
+    contexto: 'Tigre, 2026',
     url: 'https://www.instagram.com/reel/Derl5AioF1w/',
   },
 ];
@@ -141,5 +141,5 @@ export const TIMELINE = [
   { anio: '2019', texto: 'Shows en casinos del Gran Buenos Aires: Trilenium (Tigre) y Golden Jack (Quilmes).' },
   { anio: '2023', texto: 'Revista Para Ti le dedica una nota por sus 28 años de carrera. Pará Todo TV lo recibe en Mendoza.' },
   { anio: '2025', texto: 'Gala por los 10 años del Encuentro de Abogados Independientes: "Nuestro clásico".' },
-  { anio: '2026', texto: 'Cena shows con localidades agotadas en Trilenium Casino y gala solidaria "Noche Alumbrar" en Hard Rock Puerto Madero.' },
+  { anio: '2026', texto: 'Cena shows con localidades agotadas en Trilenium Casino y gala solidaria "Noche Alumbrar" en Hard Rock Café Puerto Madero.' },
 ];

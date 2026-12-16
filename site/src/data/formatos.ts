@@ -29,7 +29,7 @@ export const FORMATOS: Formato[] = [
     nombre: 'Cena Show',
     corto: 'La experiencia completa: cena, show en vivo y, según la sala, fiesta al cierre.',
     descripcion:
-      'El formato con el que Luis Rubén agota localidades en casinos y salones de Buenos Aires. Un recorrido por los grandes éxitos de Luis Miguel, con la cercanía de un escenario a metros de la mesa y un cierre que levanta al salón.',
+      'El formato con el que Luis Rubén agotó localidades en Trilenium Casino. Un recorrido por los grandes éxitos de Luis Miguel, con la cercanía de un escenario a metros de la mesa y un cierre que levanta al salón.',
     duracion: '60 a 75 minutos (orientativo)',
     duracionCorta: '60–75 min',
     ideal: ['Casinos y salas de espectáculos', 'Restaurantes y salones con cena', 'Fiestas retro y noches temáticas'],
@@ -72,9 +72,9 @@ export const FORMATOS: Formato[] = [
     incluye: ['Show sorpresa o anunciado', 'Temas a pedido para el momento especial', 'Fotos con los invitados'],
     evidencia: [
       { texto: 'Fiesta de 15, 2025', url: 'https://instagram.com/p/DKLUAiIt5sn' },
-      { texto: 'Aniversario 50 años de un club, entradas agotadas', url: 'https://www.instagram.com/p/DHwlVpbSPI9/' },
+      { texto: 'Aniversario 50 años de un club, con localidades agotadas', url: 'https://www.instagram.com/p/DHwlVpbSPI9/' },
     ],
-    seoTitle: 'Doble de Luis Miguel para Casamientos y 15 Años | Buenos Aires',
+    seoTitle: 'Tributo a Luis Miguel para Casamientos y 15 Años | Luis Rubén Daniele',
     seoDescription:
       'Show sorpresa tributo a Luis Miguel para casamientos, fiestas de 15 y cumpleaños. Más de 25 años de trayectoria. Consultá fecha por WhatsApp.',
   },
@@ -83,11 +83,11 @@ export const FORMATOS: Formato[] = [
     nombre: 'Casinos y Teatros',
     corto: 'Taquilla probada en casinos; material listo para programadores de salas.',
     descripcion:
-      'Un tributo a Luis Miguel con público propio y recorrido en salas de Buenos Aires. Material promocional, repertorio y requerimientos listos para programar una fecha.',
+      'Un tributo a Luis Miguel con taquilla probada y recorrido en salas de Buenos Aires. Material promocional, repertorio y requerimientos listos para programar una fecha.',
     duracion: '60 a 90 minutos (orientativo)',
     duracionCorta: '60–90 min',
     ideal: ['Casinos', 'Teatros y centros culturales', 'Productoras de espectáculos'],
-    incluye: ['Material de prensa y gráfica', 'Repertorio completo por épocas', 'Rider técnico a pedido'],
+    incluye: ['Material de prensa y gráfica', 'Repertorio completo por épocas', 'Rider técnico con la propuesta'],
     evidencia: [
       { texto: 'Trilenium Casino, Tigre (TL Producciones)', url: 'https://www.youtube.com/watch?v=M1qSkwZNcvs' },
       { texto: 'Golden Jack Slots, Quilmes', url: 'https://www.youtube.com/watch?v=exrNzkIvEc8' },
@@ -109,7 +109,7 @@ export const FORMATOS: Formato[] = [
     evidencia: [
       { texto: 'Formato "Sol de México" con Experiencia Guadalupe', url: 'https://experienciaguadalupe.com.ar/corporativos.html' },
     ],
-    seoTitle: 'Show de Mariachi con Doble de Luis Miguel | Sol de México',
+    seoTitle: 'Show con Mariachi y Tributo a Luis Miguel | Luis Rubén Daniele',
     seoDescription:
       'Mariachi en vivo y tributo a Luis Miguel en un solo show para eventos en Buenos Aires. Producción coordinada con Experiencia Guadalupe.',
   },

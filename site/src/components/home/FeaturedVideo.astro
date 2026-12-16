@@ -21,7 +21,7 @@ const t = es
   <div class="pin-grow-stage">
     <div class="container fv-head" data-head data-grow-out>
       <p class="eyebrow">{t.eyebrow}</p>
-      {es ? <h2 id="fv-title">Así se vive <em>el show</em>.</h2> : <h2 id="fv-title">This is how <em>the show</em> feels.</h2>}
+      {es ? <h2 id="fv-title">Así se vive <em>el show</em>.</h2> : <h2 id="fv-title">See <em>the show</em> for yourself.</h2>}
     </div>
     <div class="pin-grow-media fv-media">
       <picture>
@@ -90,7 +90,7 @@ const t = es
   .fv:global(.is-pinned) .fv-head { position: absolute; left: 0; right: 0; top: var(--header-h); z-index: 2; height: calc(var(--grow-y) - var(--header-h) / 2); margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
   /* El titular se va antes de que el borde de la tarjeta lo alcance. */
   .fv:global(.is-pinned) .fv-head { opacity: clamp(0, 1 - var(--p) * 6, 1); transform: translateY(calc(var(--p) * -240px)); }
-  .fv:global(.is-pinned) .fv-head h2 { font-size: clamp(2.2rem, min(4.4vw, 7.4vh), 3.9rem); }
+  .fv:global(.is-pinned) .fv-head h2 { font-size: clamp(2.2rem, min(4.4vw, 7.4vh), 3.7rem); }
   .fv:global(.is-pinned) .fv-media { box-shadow: none; }
   /* La ventana inicial muestra el centro de la imagen: se baja para que entre la cara, y vuelve a su lugar al crecer. */
   .fv:global(.is-pinned) .fv-media img { transform: translateY(calc((1 - var(--p)) * 14vh)) scale(calc(1.16 - 0.16 * var(--p))); }

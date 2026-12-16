@@ -7,8 +7,8 @@ interface Props { lang?: 'es' | 'en'; tipoInicial?: string }
 const { lang = 'es', tipoInicial = '' } = Astro.props;
 const es = lang === 'es';
 const tipos = es
-  ? ['Cena show', 'Evento corporativo', 'Casamiento', 'Fiesta de 15', 'Cumpleaños / aniversario', 'Casino / teatro', 'Gala solidaria', 'Show con mariachi', 'Internacional', 'Otro']
-  : ['Dinner show', 'Corporate event', 'Wedding', 'Quinceañera', 'Birthday / anniversary', 'Casino / theatre', 'Charity gala', 'Show with mariachi', 'International', 'Other'];
+  ? ['Cena show', 'Evento corporativo', 'Casamiento', 'Fiesta de 15', 'Cumpleaños / aniversario', 'Casino / teatro', 'Gala solidaria', 'Show con mariachi', 'Evento en el exterior', 'Otro']
+  : ['Dinner show', 'Corporate event', 'Wedding', 'Quinceañera', 'Birthday / anniversary', 'Casino / theatre', 'Charity gala', 'Show with mariachi', 'Event outside Argentina', 'Other'];
 const t = es
   ? { nombre: 'Nombre', wa: 'WhatsApp', tipo: 'Tipo de evento', fecha: 'Fecha del evento', ciudad: 'Ciudad / lugar', invitados: 'Cantidad de invitados', mensaje: 'Contanos sobre tu evento', enviar: ['Pedir cotización', ' por WhatsApp'], nota: 'Al enviar se abre WhatsApp con tu consulta ya escrita. Sin registro, sin spam.', elegir: 'Elegí una opción', ph: 'Horario, momento del show, si querés entrada sorpresa, etc.', pasos: ['Tus datos', 'El evento', 'Los detalles'], opcional: 'opcional' }
   : { nombre: 'Name', wa: 'WhatsApp / phone', tipo: 'Event type', fecha: 'Event date', ciudad: 'City / venue', invitados: 'Number of guests', mensaje: 'Tell us about your event', enviar: ['Request a quote', ' on WhatsApp'], nota: 'Sending opens WhatsApp with your request pre-filled. No sign-up, no spam.', elegir: 'Choose an option', ph: 'Timing, surprise entrance, special songs, etc.', pasos: ['Your details', 'The event', 'The details'], opcional: 'optional' };
@@ -67,7 +67,7 @@ const t = es
   const form = document.querySelector<HTMLFormElement>('.contact-form');
   const fmtDate = (iso: string, es: boolean) => {
     const d = new Date(`${iso}T12:00:00`);
-    return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(es ? 'es-AR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+    return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(es ? 'es-AR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   };
   // Enlaces con parámetros (?tipo=…&fecha=…&ciudad=…) completan los campos. Un tipo desconocido no se aplica.
   if (form) {
